@@ -154,12 +154,12 @@ function S2(){
   // Akku mit -F1
   w+=wl([480,190,760,190,760,238],'12')+wl([480,230,660,230,660,300,760,300,760,262],'0');
   s+=fuseH(580,190)+L(742,238,778,238)+L(751,246,769,246,'thick')+L(742,254,778,254)+L(751,262,769,262,'thick');
-  t+=T(580,176,'-F1',{a:'middle',c:'tbm'})+T(580,212,'5 A',{a:'middle',c:'ts'});
+  t+=T(580,176,'-F1',{a:'middle',c:'tbm'})+T(580,212,'3 A',{a:'middle',c:'ts'});
   t+=T(736,236,'+',{a:'end',c:'tn'})+T(736,274,'−',{a:'end',c:'tn'})+T(790,242,'-G2',{c:'tbm'})+T(790,258,'Akku LiFePO4 12,8 V')+T(790,274,'6–12 Ah, mit BMS',{c:'ts'});
   // LOAD-Ausgang -> -X1
   w+=wl([480,310,1100,310],'12')+wl([480,350,1100,350],'0');
   s+=fuseH(580,310)+term(860,310)+term(860,350);
-  t+=T(580,296,'-F2',{a:'middle',c:'tbm'})+T(580,334,'3 A',{a:'middle',c:'ts'})+T(848,302,'-X1:1',{a:'end',c:'tn'})+T(848,342,'-X1:2',{a:'end',c:'tn'});
+  t+=T(580,296,'-F2',{a:'middle',c:'tbm'})+T(580,334,'2 A',{a:'middle',c:'ts'})+T(848,302,'-X1:1',{a:'end',c:'tn'})+T(848,342,'-X1:2',{a:'end',c:'tn'});
   t+=brk(1100,310,'r','L+ 12 V',ref(4,110),'12')+brk(1100,350,'r','M 0 V',ref(4,110),'0');
   // Spannungsteiler Akkumessung
   w+=wl([720,310,720,430],'12')+wl([720,430,720,590])+wl([720,590,720,650,800,650,800,350],'0')+wl([720,520,600,520]);
@@ -173,8 +173,10 @@ function S2(){
   t+=T(980,508,'-T2',{a:'middle',c:'tbm'})+T(980,524,'DC/DC 12 → 5 V',{a:'middle',c:'ts'});
   t+=brk(1100,640,'r','M',ref(3,240),'0')+brk(1100,690,'r','+5V',ref(3,240),'5');
   // Hinweise
-  t+=T(70,690,'Hinweise',{c:'tbm'})+T(70,708,'• Alle Massen (M / GND) sind miteinander verbunden.',{c:'ts'})
-    +T(70,724,'• -F1 möglichst nah am Pluspol des Akkus.',{c:'ts'})+T(70,740,'• Reihenfolge: erst Akku an -T1, dann Solarmodul.',{c:'ts'});
+  t+=T(70,662,'Hinweise',{c:'tbm'})+T(70,680,'• Alle Massen (M / GND) sind miteinander verbunden.',{c:'ts'})
+    +T(70,696,'• -F1 höchstens 20 cm vom Pluspol des Akkus, -F2 direkt am LOAD+.',{c:'ts'})
+    +T(70,712,'• Pumpen über 1 A: -F1 5 A, -F2 3 A. PV-Leitung braucht keine Sicherung.',{c:'ts'})
+    +T(70,728,'• Reihenfolge: erst Akku an -T1, dann Solarmodul.',{c:'ts'});
   return svgSheet(2,w+s+t);
 }
 
@@ -268,7 +270,7 @@ function S7(){
 }
 
 function S8(){
-  const r=[['-G1','1','Solarmodul 20 W','12-V-System, Vmp ≈ 18 V','2'],['-T1','1','Solar-Laderegler','Victron SmartSolar MPPT 75/10','2'],['-G2','1','Akku','LiFePO4 12,8 V, 6–12 Ah, mit BMS','2'],['-F1','1','Flachsicherung mit Halter','5 A','2'],['-F2','1','Flachsicherung mit Halter','3 A','2'],
+  const r=[['-G1','1','Solarmodul 20 W','12-V-System, Vmp ≈ 18 V','2'],['-T1','1','Solar-Laderegler','Victron SmartSolar MPPT 75/10','2'],['-G2','1','Akku','LiFePO4 12,8 V, 6–12 Ah, mit BMS','2'],['-F1','1','Flachsicherung mit Halter (Akku)','3 A, bei Pumpen über 1 A: 5 A','2'],['-F2','1','Flachsicherung mit Halter (LOAD)','2 A, bei Pumpen über 1 A: 3 A','2'],
     ['-X1','1','Verteilerklemme','2 Potenziale, z. B. WAGO 221','2'],['-T2','1','DC/DC-Step-down-Wandler','12 V → 5 V, ≥ 1 A','2'],['-R1','1','Widerstand','100 kΩ, 1 %','2'],['-R2','1','Widerstand','22 kΩ, 1 %','2'],['-A1','1','Mikrocontroller','ESP32 DevKit V1 (ESP32-WROOM-32)','3'],
     ['-A2','1','4-Kanal-MOSFET-Modul','LR7843 oder AOD4184, Ansteuerung ab 3,3 V, ≥ 2 A je Kanal','4'],['-M1 … -M4','4','Pumpe','12 V DC, Membran- oder Tauchpumpe','4'],['-V1 … -V4','4','Schottky-Diode','1N5819 oder SS34','4'],['-R3 … -R6','4','Widerstand (Pull-down)','10 kΩ, nur falls nicht auf -A2','4'],
     ['-X2','1','Klemmleiste','8-polig, Pumpenanschluss','4'],['-B1 … -B4','4','Bodenfeuchtesensor','kapazitiv v1.2 mit TLC555','5'],['-P1','1','E-Paper-Modul','Waveshare 2,9″ V2, 296 × 128, schwarz/weiß','5'],

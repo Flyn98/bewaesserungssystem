@@ -18,7 +18,8 @@ Ein ESP32 wacht jede Stunde auf und misst die Bodenfeuchte in 4 Kübeln. Ist ein
 | Step-down-Wandler 12 V → 5 V | 1 | Versorgt den ESP32 über den 5V/VIN-Pin |
 | Widerstände 100 kΩ + 22 kΩ | je 1 | Spannungsteiler für die Akkumessung |
 | Widerstände 10 kΩ | 4 | Pull-down an den MOSFET-Eingängen (falls nicht auf dem Modul) |
-| Sicherung 5 A + Halter | 1 | Zwischen Akku und Laderegler |
+| Flachsicherung 3 A + Halter (-F1) | 1 | Am Akku-Pluspol, siehe [Sicherungen](#sicherungen) |
+| Flachsicherung 2 A + Halter (-F2) | 1 | Am LOAD-Ausgang des Reglers |
 | Wassertank, Schlauch, Tropfer | | |
 
 ## Verdrahtung
@@ -47,11 +48,23 @@ E-Paper:  VCC 3V3 | GND | DIN 23 | CLK 18 | CS 5 | DC 17 | RST 16 | BUSY 4
 Stromversorgung:
 
 ```
-Solarmodul ──> Victron MPPT ──> Akku (über Sicherung)
+Solarmodul ──> Victron MPPT ──[-F1 3 A]──> Akku +
                     │
-                    └─ Load-Ausgang ──┬──> Step-down 5 V ──> ESP32 (5V/VIN + GND)
-                                      └──> MOSFET-Modul (Pumpen-Versorgung 12 V)
+                    └─ LOAD+ ──[-F2 2 A]──┬──> Step-down 5 V ──> ESP32 (5V/VIN + GND)
+                                          └──> MOSFET-Modul (Pumpen-Versorgung 12 V)
 ```
+
+### Sicherungen
+
+| BMK | Wo | Wert | Schützt |
+|---|---|---|---|
+| -F1 | Plusleitung Akku ↔ Regler, **höchstens 20 cm vom Akku-Pluspol** | 3 A (Pumpen über 1 A: 5 A) | Akkuleitung bei Kurzschluss |
+| -F2 | Direkt am **LOAD+** des Reglers | 2 A (Pumpen über 1 A: 3 A) | Verteilung, Pumpen, Elektronik |
+| – | Solarmodul ↔ Regler | keine | Ein 20-W-Modul liefert höchstens ≈ 1,3 A Kurzschlussstrom |
+
+- -F2 ist immer kleiner als -F1. So brennt bei einem Fehler auf der Lastseite zuerst -F2 durch, und der Akku bleibt am Regler.
+- Für die Größe gilt etwa: Pumpenstrom × 2 (wegen des Anlaufstroms). Der Strom steht auf dem Typenschild oder im Angebot der Pumpe.
+- Es läuft immer nur eine Pumpe gleichzeitig, deshalb zählt nur der Strom **einer** Pumpe plus etwa 0,1 A für die Elektronik.
 
 **Wichtig:**
 - Die Masse (GND) von ESP32, Step-down, MOSFET-Modul und Akku muss verbunden sein.
