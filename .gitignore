@@ -1,3 +1,9 @@
 .pio/
 .vscode/
 *.bak
+hardware/kicad/*-backups/
+hardware/kicad/*.kicad_prl
+hardware/kicad/fp-info-cache
+hardware/kicad/*.lck
+hardware/kicad/erc.json
+hardware/kicad/drc.json

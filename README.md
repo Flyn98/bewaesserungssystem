@@ -2,6 +2,16 @@
 
 Ein ESP32 wacht jede Stunde auf und misst die Bodenfeuchte in 4 Kübeln. Danach zeigt er alle Werte auf einem E-Paper-Display an und legt sich wieder schlafen. Strom liefern ein 20-W-Solarmodul, ein Victron-Laderegler und ein Lithium-Akku.
 
+## Eigene Trägerplatine (Alternative)
+
+Statt MOSFET-Modul, Step-down-Wandler, WAGO-Klemmen und Kabelverhau gibt es eine fertige Platine zum Bestellen bei JLCPCB.
+Das ESP32 DevKit wird aufgesteckt, alles andere kommt an Schraubklemmen. Details, Bestellanleitung und Prüfpunkte stehen in
+[hardware/README.md](hardware/README.md).
+
+![Trägerplatine](hardware/vorschau_oben.png)
+
+Mit der Platine entfallen in der Stückliste: MOSFET-Modul, Step-down-Wandler, Widerstände, Freilaufdioden und WAGO-Klemmen.
+
 ## Stückliste
 
 | Teil | Anzahl | Hinweis |
