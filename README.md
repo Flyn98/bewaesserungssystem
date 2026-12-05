@@ -10,7 +10,8 @@ Ein ESP32 wacht jede Stunde auf und misst die Bodenfeuchte in 4 Kübeln. Danach 
 | Kapazitiver Bodenfeuchtesensor v1.2 | 4 | Auf den Chip achten: **TLC555** läuft mit 3,3 V, **NE555** nicht |
 | 4-fach-MOSFET-**Leistungs**modul | 1 | Muss mit 3,3-V-Signal schalten und je Kanal ≥ 2 A können (z. B. mit LR7843/AOD4184). Ein reiner Optokoppler-Signalwandler (PC817, ca. 50 mA) reicht **nicht** |
 | 12-V-Pumpe (Membran- oder Tauchpumpe) | 4 | |
-| Freilaufdiode 1N5819 oder 1N4007 | 4 | Je eine an jede Pumpe, falls das Modul keine hat |
+| Freilaufdiode 1N5819 (bedrahtet) | 4 | Je eine an jede Pumpe, in die WAGO-Klemmen geklemmt (Strich an +) |
+| WAGO 221-413 (3 Leiter) | 8 | 2 pro Pumpe: Zuleitung + Pumpenader + Diodenbein, kein Löten |
 | Waveshare-E-Paper 2,9″ V2 (296×128, s/w) mit SPI-Adapter | 1 | Anderes Modell → `src/display.cpp` anpassen |
 | Solarmodul 20 W | 1 | |
 | Victron SmartSolar MPPT 75/10 | 1 | Der Load-Ausgang schaltet bei leerem Akku automatisch ab |

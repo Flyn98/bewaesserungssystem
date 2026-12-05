@@ -85,6 +85,7 @@ const D=(x,y,k='')=>`<circle cx="${x}" cy="${y}" r="3.3" class="f${k}"/>`;
 const wl=(p,k='')=>{let s='';for(let i=0;i<p.length;i+=2)s+=p[i]+','+p[i+1]+' ';return `<polyline points="${s.trim()}" class="w k${k}"/>`;};
 const rect=(x,y,w,h,c='box')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"/>`;
 const term=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" class="box"/>`;
+const wago=(x,y)=>rect(x-6,y-6,12,12)+L(x-6,y+6,x+6,y-6);
 const res=(x,y)=>rect(x-6,y-18,12,36);
 const fuseH=(x,y)=>rect(x-18,y-6,36,12)+L(x-18,y,x+18,y);
 const diode=(x,y)=>`<polygon points="${x-9},${y+8} ${x+9},${y+8} ${x},${y-8}" class="f"/>`+L(x-10,y-8,x+10,y-8);
@@ -202,10 +203,10 @@ function S4(){
   let w=wl([110,100,1120,100],'12')+wl([110,720,1120,720],'0'),s='',t=brk(110,100,'l','L+ 12 V',ref(2,1100),'12')+brk(110,720,'l','M 0 V',ref(2,1100),'0');
   CH.forEach((x,i)=>{const n=i+1;
     w+=wl([x,100,x,206],'12')+wl([x,254,x,420])+wl([x,170,x+56,170,x+56,290,x,290])+wl([x,540,x,620])+wl([x,580,x+50,580,x+50,720]);
-    s+=D(x,100,'12')+term(x,150)+motor(x,230)+term(x,310)+D(x,170,'12')+D(x,290)+diode(x+56,230)+D(x,580)+res(x+50,650)+D(x+50,720,'0');
+    s+=D(x,100,'12')+motor(x,230)+wago(x,170)+wago(x,290)+diode(x+56,230)+D(x,580)+res(x+50,650)+D(x+50,720,'0');
     t+=T(x-34,222,'-M'+n,{a:'end',c:'tbm'})+T(x-34,238,'Pumpe',{a:'end',c:'ts'})+T(x-34,254,'Kübel '+n,{a:'end',c:'ts'});
     t+=T(x+68,226,'-V'+n,{c:'tbm'})+T(x+68,242,'1N5819',{c:'ts'});
-    t+=T(x+9,146,'-X2:'+(2*i+1),{c:'tn'})+T(x+9,328,'-X2:'+(2*i+2),{c:'tn'});
+    t+=T(x-10,166,'-X2:'+(2*i+1),{a:'end',c:'tn'})+T(x-10,302,'-X2:'+(2*i+2),{a:'end',c:'tn'});
     t+=T(x+62,646,'-R'+(i+3),{c:'tbm'})+T(x+62,662,'10 kΩ',{c:'ts'});
     t+=brk(x,620,'d','PUMPE_'+n,ref(3,940));
   });
@@ -215,7 +216,8 @@ function S4(){
   t+=T(1000,438,'VIN+',{a:'middle',c:'tn'})+T(1050,438,'VIN−',{a:'middle',c:'tn'})+T(960,532,'GND',{a:'middle',c:'tn'})+T(200,412,'-A2',{c:'tbm'});
   t+=T(610,482,'4-Kanal-MOSFET-Modul · LR7843 / AOD4184 · Ansteuerung ab 3,3 V',{a:'middle'})
     +T(610,500,'OUTx− schaltet den Minuspol der Pumpe gegen M (Low-Side)',{a:'middle',c:'ts'});
-  t+=T(250,752,'-R3…-R6 nur nötig, wenn das Modul keine Pull-down-Widerstände hat. -V1…-V4 (Strich an +) direkt an die Pumpen löten.',{c:'ts'});
+  t+=T(250,740,'-X2: WAGO 221 (3 Leiter) direkt an jeder Pumpe, je Klemme Zuleitung + Pumpenader + Diodenbein. Kein Löten nötig.',{c:'ts'})
+    +T(250,754,'-V1…-V4: 1N5819 bedrahtet, Strich an + (-X2:1/3/5/7). -R3…-R6 nur, wenn das Modul keine Pull-down-Widerstände hat.',{c:'ts'});
   return svgSheet(4,w+s+t);
 }
 
@@ -258,8 +260,8 @@ function S7(){
   const r=[['-G1:+','-T1:PV+','PV+','2,5 mm²','rot','2'],['-G1:−','-T1:PV−','PV−','2,5 mm²','schwarz','2'],['-T1:BAT+','-F1','BAT+','2,5 mm²','rot','2'],['-F1','-G2:+','BAT+','2,5 mm²','rot','2'],['-T1:BAT−','-G2:−','BAT−','2,5 mm²','schwarz','2'],
     ['-T1:LOAD+','-F2','L+','1,5 mm²','rot','2'],['-F2','-X1:1','L+','1,5 mm²','rot','2'],['-T1:LOAD−','-X1:2','M','1,5 mm²','schwarz','2'],['-X1:1','-T2:IN+','L+','0,75 mm²','rot','2'],['-X1:2','-T2:IN−','M','0,75 mm²','schwarz','2'],
     ['-X1:1','-R1','L+','0,25 mm²','rot','2'],['-R1 / -R2','-A1:GPIO36','BAT_SENSE','0,25 mm²','gelb','2, 3'],['-R2','-X1:2','M','0,25 mm²','schwarz','2'],['-T2:OUT+','-A1:VIN','+5V','0,5 mm²','rot','2, 3'],['-T2:OUT−','-A1:GND','M','0,5 mm²','schwarz','2, 3'],
-    ['-X1:1','-A2:VIN+','L+','1,5 mm²','rot','4'],['-X1:2','-A2:VIN−','M','1,5 mm²','schwarz','4'],['-X1:1','-X2:1 / 3 / 5 / 7','L+ (Pumpe +)','0,75 mm²','rot','4'],['-X2:2 / 4 / 6 / 8','-A2:OUT1− … OUT4−','Pumpe −','0,75 mm²','schwarz','4'],
-    ['-X2:1 … 8','-M1 … -M4','Pumpenkabel','0,75 mm²','rot / schwarz','4'],['-M1 … -M4 (+ / −)','-V1 … -V4','Freilaufdiode, Strich an +','direkt angelötet','–','4']]
+    ['-X1:1','-A2:VIN+','L+','1,5 mm²','rot','4'],['-X1:2','-A2:VIN−','M','1,5 mm²','schwarz','4'],['-X1:1','-X2:1 / 3 / 5 / 7 (WAGO)','L+ (Pumpe +)','0,75 mm²','rot','4'],['-X2:2 / 4 / 6 / 8 (WAGO)','-A2:OUT1− … OUT4−','Pumpe −','0,75 mm²','schwarz','4'],
+    ['-X2:1 … 8 (WAGO)','-M1 … -M4','Pumpenader','0,75 mm²','rot / schwarz','4'],['-X2:1 / 3 / 5 / 7 (WAGO)','-V1 … -V4 Strich (Kathode)','Freilaufdiode','Diodenbein geklemmt','–','4'],['-X2:2 / 4 / 6 / 8 (WAGO)','-V1 … -V4 Anode','Freilaufdiode','Diodenbein geklemmt','–','4']]
    .concat(GP_P.map((g,i)=>[`-A1:GPIO${g}`,`-A2:IN${i+1}`,'PUMPE_'+(i+1),'0,25 mm²','grün','3, 4']))
    .concat([['-A1:GND','-A2:GND','M','0,25 mm²','schwarz','3, 4'],['-A2:IN1 … IN4','-R3 … -R6 → M','Pull-down','0,25 mm²','–','4'],['-A1:GPIO21','-B1 … -B4:VCC','SENSOR_VCC','0,25 mm²','rot','3, 5'],['-A1:GND','-B1 … -B4:GND','M','0,25 mm²','schwarz','3, 5']])
    .concat(GP_SEN.map((g,i)=>[`-B${i+1}:AOUT`,`-A1:GPIO${g}`,'FEUCHTE_'+(i+1),'0,25 mm²','gelb','3, 5']))
@@ -272,8 +274,8 @@ function S7(){
 function S8(){
   const r=[['-G1','1','Solarmodul 20 W','12-V-System, Vmp ≈ 18 V','2'],['-T1','1','Solar-Laderegler','Victron SmartSolar MPPT 75/10','2'],['-G2','1','Akku','LiFePO4 12,8 V, 6–12 Ah, mit BMS','2'],['-F1','1','Flachsicherung mit Halter (Akku)','3 A, bei Pumpen über 1 A: 5 A','2'],['-F2','1','Flachsicherung mit Halter (LOAD)','2 A, bei Pumpen über 1 A: 3 A','2'],
     ['-X1','1','Verteilerklemme','2 Potenziale, z. B. WAGO 221','2'],['-T2','1','DC/DC-Step-down-Wandler','12 V → 5 V, ≥ 1 A','2'],['-R1','1','Widerstand','100 kΩ, 1 %','2'],['-R2','1','Widerstand','22 kΩ, 1 %','2'],['-A1','1','Mikrocontroller','ESP32 DevKit V1 (ESP32-WROOM-32)','3'],
-    ['-A2','1','4-Kanal-MOSFET-Modul','LR7843 oder AOD4184, Ansteuerung ab 3,3 V, ≥ 2 A je Kanal','4'],['-M1 … -M4','4','Pumpe','12 V DC, Membran- oder Tauchpumpe','4'],['-V1 … -V4','4','Schottky-Diode','1N5819 oder SS34','4'],['-R3 … -R6','4','Widerstand (Pull-down)','10 kΩ, nur falls nicht auf -A2','4'],
-    ['-X2','1','Klemmleiste','8-polig, Pumpenanschluss','4'],['-B1 … -B4','4','Bodenfeuchtesensor','kapazitiv v1.2 mit TLC555','5'],['-P1','1','E-Paper-Modul','Waveshare 2,9″ V2, 296 × 128, schwarz/weiß','5'],
+    ['-A2','1','4-Kanal-MOSFET-Modul','LR7843 oder AOD4184, Ansteuerung ab 3,3 V, ≥ 2 A je Kanal','4'],['-M1 … -M4','4','Pumpe','12 V DC, Membran- oder Tauchpumpe','4'],['-V1 … -V4','4','Schottky-Diode','1N5819, bedrahtet (zum Klemmen)','4'],['-R3 … -R6','4','Widerstand (Pull-down)','10 kΩ, nur falls nicht auf -A2','4'],
+    ['-X2:1 … 8','8','Verbindungsklemme','WAGO 221-413 (3 Leiter), 2 pro Pumpe','4'],['-B1 … -B4','4','Bodenfeuchtesensor','kapazitiv v1.2 mit TLC555','5'],['-P1','1','E-Paper-Modul','Waveshare 2,9″ V2, 296 × 128, schwarz/weiß','5'],
     ['–','1','Gehäuse','IP65, mit Kabelverschraubungen','–'],['–','1','Wassertank, Schlauch, Tropfer','nach Bedarf','–']];
   return htmlSheet(8,'Stückliste','Sortiert nach Betriebsmittelkennzeichen.',table(['Pos.','BMK','Anz.','Benennung','Typ / Daten','Blatt'],r.map((x,i)=>[i+1].concat(x)),[0,1]));
 }
