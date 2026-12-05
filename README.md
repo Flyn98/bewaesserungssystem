@@ -1,0 +1,109 @@
+# Bewässerungssystem – 4 Kübel, Solar, E-Paper
+
+Ein ESP32 wacht jede Stunde auf und misst die Bodenfeuchte in 4 Kübeln. Ist ein Kübel zu trocken, gießt er ihn mit der zugehörigen Pumpe. Danach zeigt er alle Werte auf einem E-Paper-Display an und legt sich wieder schlafen. Strom liefern ein 20-W-Solarmodul, ein Victron-Laderegler und ein Lithium-Akku.
+
+## Stückliste
+
+| Teil | Anzahl | Hinweis |
+|---|---|---|
+| ESP32 DevKit (ESP32-WROOM-32) | 1 | |
+| Kapazitiver Bodenfeuchtesensor v1.2 | 4 | Auf den Chip achten: **TLC555** läuft mit 3,3 V, **NE555** nicht |
+| 4-fach-MOSFET-**Leistungs**modul | 1 | Muss mit 3,3-V-Signal schalten und je Kanal ≥ 2 A können (z. B. mit LR7843/AOD4184). Ein reiner Optokoppler-Signalwandler (PC817, ca. 50 mA) reicht **nicht** |
+| 12-V-Pumpe (Membran- oder Tauchpumpe) | 4 | |
+| Freilaufdiode 1N5819 oder 1N4007 | 4 | Je eine an jede Pumpe, falls das Modul keine hat |
+| Waveshare-E-Paper 2,9″ V2 (296×128, s/w) mit SPI-Adapter | 1 | Anderes Modell → `src/display.cpp` anpassen |
+| Solarmodul 20 W | 1 | |
+| Victron SmartSolar MPPT 75/10 | 1 | Der Load-Ausgang schaltet bei leerem Akku automatisch ab |
+| LiFePO4-Akku 12,8 V (z. B. 6–12 Ah) | 1 | |
+| Step-down-Wandler 12 V → 5 V | 1 | Versorgt den ESP32 über den 5V/VIN-Pin |
+| Widerstände 100 kΩ + 22 kΩ | je 1 | Spannungsteiler für die Akkumessung |
+| Widerstände 10 kΩ | 4 | Pull-down an den MOSFET-Eingängen (falls nicht auf dem Modul) |
+| Sicherung 5 A + Halter | 1 | Zwischen Akku und Laderegler |
+| Wassertank, Schlauch, Tropfer | | |
+
+## Verdrahtung
+
+```
+ESP32            Anschluss
+-----            ---------
+GPIO 32  <----  Sensor Kübel 1  (AOUT)
+GPIO 33  <----  Sensor Kübel 2  (AOUT)
+GPIO 34  <----  Sensor Kübel 3  (AOUT)
+GPIO 35  <----  Sensor Kübel 4  (AOUT)
+GPIO 21  ---->  VCC aller 4 Sensoren (nur während der Messung an)
+GND      -----  GND aller Sensoren
+
+GPIO 25  ---->  MOSFET-Modul IN1  -> Pumpe 1
+GPIO 26  ---->  MOSFET-Modul IN2  -> Pumpe 2
+GPIO 27  ---->  MOSFET-Modul IN3  -> Pumpe 3
+GPIO 13  ---->  MOSFET-Modul IN4  -> Pumpe 4
+                (je 10 kΩ von INx nach GND)
+
+GPIO 36 (VP) <- Mitte Spannungsteiler:  Akku+ --100k--+--22k-- GND
+
+E-Paper:  VCC 3V3 | GND | DIN 23 | CLK 18 | CS 5 | DC 17 | RST 16 | BUSY 4
+```
+
+Stromversorgung:
+
+```
+Solarmodul ──> Victron MPPT ──> Akku (über Sicherung)
+                    │
+                    └─ Load-Ausgang ──┬──> Step-down 5 V ──> ESP32 (5V/VIN + GND)
+                                      └──> MOSFET-Modul (Pumpen-Versorgung 12 V)
+```
+
+**Wichtig:**
+- Die Masse (GND) von ESP32, Step-down, MOSFET-Modul und Akku muss verbunden sein.
+- Ohne Pull-down-Widerstände an den MOSFET-Eingängen können die Pumpen beim Einschalten kurz anlaufen.
+- Der ADC-Pin darf nie mehr als 3,3 V sehen. Mit 100k/22k ergibt ein voller Akku (14,6 V) etwa 2,6 V.
+
+## Software einrichten
+
+1. [VS Code](https://code.visualstudio.com/) installieren, dort die Erweiterung **PlatformIO IDE** hinzufügen.
+2. Diesen Ordner in VS Code öffnen (*Datei → Ordner öffnen*).
+3. ESP32 per USB anschließen und unten in der blauen Leiste auf **→ (Upload)** klicken.
+4. Mit dem **Stecker-Symbol (Serial Monitor)** die Ausgaben ansehen.
+
+Alle Einstellungen stehen in [`include/config.h`](include/config.h).
+
+### Sensoren kalibrieren (einmalig)
+
+1. In `config.h` `CALIBRATION_MODE = true` setzen und hochladen.
+2. Im Serial Monitor die Rohwerte ablesen:
+   - Sensor **trocken in der Luft** → Wert bei `SENSOR_DRY` eintragen
+   - Sensor **bis zur Markierung in einem Glas Wasser** → Wert bei `SENSOR_WET` eintragen
+3. `CALIBRATION_MODE = false` setzen und wieder hochladen.
+
+### Testen nur am USB-Kabel
+
+Ohne Akku misst der ESP32 0 V und lässt die Pumpen deshalb aus. Zum Testen `BATTERY_MONITOR_ENABLED = false` setzen. Zum Schluss wieder auf `true` stellen.
+
+## Was das Display zeigt
+
+```
+Messung 42                     Akku 13.2V
+------------------------------------------
+Kuebel 1     41%  [██████|▒▒▒▒▒▒▒▒]
+Kuebel 2     28%  [████  |        ]  💧 1x
+Kuebel 3     55%  [██████|███     ]
+Kuebel 4  Fehler  [      |        ]
+```
+
+- Der senkrechte Strich im Balken markiert die Gießschwelle.
+- 💧 bedeutet, dass der Kübel in dieser Runde gegossen wurde. `1x` zählt die Gießvorgänge der letzten 24 h.
+- `!` hinter der Akkuspannung bedeutet, dass der Akku zu schwach ist. Dann laufen keine Pumpen.
+
+## Sicherheitsfunktionen
+
+- Es läuft immer nur eine Pumpe, und jede nur eine feste Zeit (`PUMP_SECONDS`).
+- Pro Kübel wird höchstens `MAX_WATERINGS_PER_DAY`-mal am Tag gegossen.
+- Liefert ein Sensor einen unplausiblen Wert, wird der Kübel nicht gegossen und das Display zeigt „Fehler“.
+- Bei schwachem Akku wird nicht gegossen.
+- Die Pumpen-Pins werden im Deep Sleep fest auf LOW gehalten.
+
+## Ideen für später
+
+- Füllstand im Wassertank überwachen (Trockenlaufschutz für die Pumpen)
+- Akkustand direkt vom Victron-Regler über VE.Direct auslesen
+- WLAN: Uhrzeit per NTP holen, Werte an Home Assistant oder MQTT senden
