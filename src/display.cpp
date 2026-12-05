@@ -84,9 +84,15 @@ void displayShow(const DisplayData& d) {
       const int16_t tx = barX + barW * MOISTURE_THRESHOLD[i] / 100;
       display.drawFastVLine(tx, top - 3, barH + 6, GxEPD_BLACK);
 
-      // gegossen heute: Tropfen + Anzahl
+      // gesperrt: "!" / gerade gegossen: Tropfen / heute gegossen: Anzahl
+      if (d.blocked[i]) {
+        display.setFont(&FreeSansBold9pt7b);
+        display.setCursor(barX + barW + 8, y);
+        display.print("!");
+      } else if (d.watered[i]) {
+        drawDrop(barX + barW + 12, y);
+      }
       if (d.wateringsToday[i] > 0) {
-        if (d.watered[i]) drawDrop(barX + barW + 12, y);
         display.setFont(&FreeSans9pt7b);
         snprintf(buf, sizeof buf, "%ux", d.wateringsToday[i]);
         printRightAligned(buf, W - 4, y);

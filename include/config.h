@@ -51,14 +51,24 @@ constexpr uint8_t  SENSOR_SAMPLES   = 16;
 // ---------------------------------------------------------------------
 //  Gießen
 // ---------------------------------------------------------------------
+// Ablauf: Kübel unter MOISTURE_THRESHOLD -> gießen -> SOAK_MINUTES warten
+// -> neu messen -> immer noch darunter? -> nochmal gießen, sonst fertig.
+
 // Unter diesem Feuchtewert (%) wird gegossen
-constexpr uint8_t MOISTURE_THRESHOLD[NUM_POTS] = {35, 35, 35, 35};
+constexpr uint8_t MOISTURE_THRESHOLD[NUM_POTS] = {50, 50, 50, 50};
 
 // So lange läuft die Pumpe pro Gießvorgang (Sekunden)
 constexpr uint16_t PUMP_SECONDS[NUM_POTS] = {8, 8, 8, 8};
 
-// Sicherheitsgrenze: höchstens so oft pro Kübel und Tag gießen
-constexpr uint8_t MAX_WATERINGS_PER_DAY = 3;
+// Wartezeit nach dem Gießen, bis das Wasser eingezogen ist (Minuten)
+constexpr uint32_t SOAK_MINUTES = 10;
+
+// Sicherheitsgrenzen: Ist ein Kübel nach so vielen Gießvorgängen am Stück
+// immer noch zu trocken, stimmt etwas nicht (Tank leer, Schlauch ab,
+// Sensor nicht in der Erde). Dann wird er gesperrt, bis er wieder feucht
+// ist oder ein neuer Tag beginnt. Das Display zeigt dann "!".
+constexpr uint8_t MAX_CYCLES_IN_A_ROW   = 4;
+constexpr uint8_t MAX_WATERINGS_PER_DAY = 8;
 
 // Pause zwischen zwei Pumpen (immer nur eine Pumpe gleichzeitig)
 constexpr uint16_t PUMP_PAUSE_MS = 2000;
@@ -66,7 +76,7 @@ constexpr uint16_t PUMP_PAUSE_MS = 2000;
 // ---------------------------------------------------------------------
 //  Zeitplan
 // ---------------------------------------------------------------------
-constexpr uint32_t SLEEP_MINUTES = 60;  // messen + Display alle 60 min
+constexpr uint32_t SLEEP_MINUTES = 60;  // normaler Messabstand (ohne Gießen)
 
 // ---------------------------------------------------------------------
 //  Akku (12 V LiFePO4 angenommen)

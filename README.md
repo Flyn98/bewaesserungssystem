@@ -1,6 +1,6 @@
 # Bewässerungssystem – 4 Kübel, Solar, E-Paper
 
-Ein ESP32 wacht jede Stunde auf und misst die Bodenfeuchte in 4 Kübeln. Ist ein Kübel zu trocken, gießt er ihn mit der zugehörigen Pumpe. Danach zeigt er alle Werte auf einem E-Paper-Display an und legt sich wieder schlafen. Strom liefern ein 20-W-Solarmodul, ein Victron-Laderegler und ein Lithium-Akku.
+Ein ESP32 wacht jede Stunde auf und misst die Bodenfeuchte in 4 Kübeln. Danach zeigt er alle Werte auf einem E-Paper-Display an und legt sich wieder schlafen. Strom liefern ein 20-W-Solarmodul, ein Victron-Laderegler und ein Lithium-Akku.
 
 ## Stückliste
 
@@ -92,25 +92,41 @@ Alle Einstellungen stehen in [`include/config.h`](include/config.h).
 
 Ohne Akku misst der ESP32 0 V und lässt die Pumpen deshalb aus. Zum Testen `BATTERY_MONITOR_ENABLED = false` setzen. Zum Schluss wieder auf `true` stellen.
 
+## Gießregel
+
+```
+Kübel unter 50 %?
+   ├─ nein → nichts tun, nach 60 min wieder messen
+   └─ ja   → gießen (8 s) → 10 min warten → neu messen
+                                            ├─ jetzt ≥ 50 % → fertig
+                                            └─ immer noch < 50 % → nochmal gießen …
+```
+
+Alle Werte stehen in [`include/config.h`](include/config.h): `MOISTURE_THRESHOLD` (50 %), `PUMP_SECONDS` (8 s) und `SOAK_MINUTES` (10 min).
+
+Ist ein Kübel nach `MAX_CYCLES_IN_A_ROW` (4) Gießvorgängen am Stück immer noch zu trocken, stimmt etwas nicht: Der Tank ist leer, der Schlauch ist ab oder der Sensor steckt nicht in der Erde. Dann wird der Kübel **gesperrt** und das Display zeigt `!`. Die Sperre endet, sobald der Kübel wieder feucht ist oder nach 24 h.
+
 ## Was das Display zeigt
 
 ```
 Messung 42                     Akku 13.2V
 ------------------------------------------
-Kuebel 1     41%  [██████|▒▒▒▒▒▒▒▒]
-Kuebel 2     28%  [████  |        ]  💧 1x
-Kuebel 3     55%  [██████|███     ]
-Kuebel 4  Fehler  [      |        ]
+Kuebel 1     62%  [██████|█████   ]
+Kuebel 2     38%  [████  |        ]  💧 1x
+Kuebel 3     55%  [██████|█       ]
+Kuebel 4     21%  [██    |        ]  !  4x
 ```
 
 - Der senkrechte Strich im Balken markiert die Gießschwelle.
 - 💧 bedeutet, dass der Kübel in dieser Runde gegossen wurde. `1x` zählt die Gießvorgänge der letzten 24 h.
+- `!` hinter dem Balken: Der Kübel ist gesperrt (siehe Gießregel).
+- „Fehler“ statt Prozentwert: Der Sensor liefert unplausible Werte.
 - `!` hinter der Akkuspannung bedeutet, dass der Akku zu schwach ist. Dann laufen keine Pumpen.
 
 ## Sicherheitsfunktionen
 
 - Es läuft immer nur eine Pumpe, und jede nur eine feste Zeit (`PUMP_SECONDS`).
-- Pro Kübel wird höchstens `MAX_WATERINGS_PER_DAY`-mal am Tag gegossen.
+- Pro Kübel wird höchstens `MAX_CYCLES_IN_A_ROW`-mal am Stück (4) und `MAX_WATERINGS_PER_DAY`-mal am Tag (8) gegossen.
 - Liefert ein Sensor einen unplausiblen Wert, wird der Kübel nicht gegossen und das Display zeigt „Fehler“.
 - Bei schwachem Akku wird nicht gegossen.
 - Die Pumpen-Pins werden im Deep Sleep fest auf LOW gehalten.

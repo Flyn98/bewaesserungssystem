@@ -7,6 +7,7 @@ struct DisplayData {
   bool     batteryLow;
   int      percent[NUM_POTS];      // -1 = Sensorfehler
   bool     watered[NUM_POTS];      // in dieser Runde gegossen
+  bool     blocked[NUM_POTS];      // gesperrt (zu oft ohne Erfolg gegossen)
   uint8_t  wateringsToday[NUM_POTS];
 };
 

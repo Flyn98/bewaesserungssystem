@@ -1,10 +1,11 @@
 // =====================================================================
 //  Bewässerungssystem – ESP32
 //
-//  Ablauf (jede Stunde):
+//  Ablauf:
 //    aufwachen -> Akku messen -> 4 Bodenfeuchtesensoren messen
 //    -> trockene Kübel nacheinander gießen -> E-Paper aktualisieren
-//    -> Deep Sleep
+//    -> Deep Sleep: 10 min, wenn gegossen wurde (dann Nachkontrolle
+//       und ggf. nochmal gießen), sonst 60 min
 //
 //  Das E-Paper behält sein Bild ohne Strom, der ESP32 schläft fast
 //  die ganze Zeit. So reicht ein kleines Solarmodul.
@@ -18,7 +19,17 @@
 
 // Überlebt den Deep Sleep (geht nur bei Stromausfall verloren)
 RTC_DATA_ATTR static uint32_t bootCount = 0;
+RTC_DATA_ATTR static uint32_t minutesToday = 0;      // Minuten seit Tagesbeginn
+RTC_DATA_ATTR static uint32_t lastSleepMinutes = 0;  // Länge des letzten Schlafs
 RTC_DATA_ATTR static uint8_t wateringsToday[NUM_POTS] = {0};
+RTC_DATA_ATTR static uint8_t cyclesInRow[NUM_POTS] = {0};  // Gießvorgänge am Stück
+RTC_DATA_ATTR static bool blocked[NUM_POTS] = {false};
+
+static void resetDay() {
+  memset(wateringsToday, 0, sizeof wateringsToday);
+  memset(cyclesInRow, 0, sizeof cyclesInRow);
+  memset(blocked, 0, sizeof blocked);
+}
 
 // ---------------------------------------------------------------------
 //  Pumpen
@@ -122,14 +133,17 @@ void setup() {
   // Kaltstart (Strom an / Reset) -> Zähler zurücksetzen
   if (esp_sleep_get_wakeup_cause() != ESP_SLEEP_WAKEUP_TIMER) {
     bootCount = 0;
-    memset(wateringsToday, 0, sizeof wateringsToday);
+    minutesToday = 0;
+    lastSleepMinutes = 0;
+    resetDay();
   }
   bootCount++;
 
-  // Nach 24 h Tageszähler zurücksetzen
-  const uint32_t wakesPerDay = (24UL * 60UL) / SLEEP_MINUTES;
-  if (bootCount > 1 && (bootCount - 1) % wakesPerDay == 0) {
-    memset(wateringsToday, 0, sizeof wateringsToday);
+  // Nach 24 h Tageszähler und Sperren zurücksetzen
+  minutesToday += lastSleepMinutes;
+  if (minutesToday >= 24UL * 60UL) {
+    minutesToday %= 24UL * 60UL;
+    resetDay();
   }
 
   Serial.printf("\n=== Messung %lu ===\n", (unsigned long)bootCount);
@@ -141,6 +155,7 @@ void setup() {
   readAllSensors(raw, percent);
 
   bool watered[NUM_POTS] = {false};
+  bool anyWatered = false;
   for (uint8_t i = 0; i < NUM_POTS; i++) {
     Serial.printf("Kuebel %u: roh %d -> %d%%\n", i + 1, raw[i], percent[i]);
 
@@ -148,9 +163,18 @@ void setup() {
       Serial.println("  Sensorfehler -> nicht gießen");
       continue;
     }
-    if (percent[i] >= MOISTURE_THRESHOLD[i]) continue;
-    if (wateringsToday[i] >= MAX_WATERINGS_PER_DAY) {
-      Serial.println("  Tageslimit erreicht -> nicht gießen");
+    if (percent[i] >= MOISTURE_THRESHOLD[i]) {
+      cyclesInRow[i] = 0;  // feucht genug -> Serie beendet
+      blocked[i] = false;
+      continue;
+    }
+    if (blocked[i]) {
+      Serial.println("  gesperrt -> nicht gießen (Tank/Schlauch/Sensor prüfen)");
+      continue;
+    }
+    if (cyclesInRow[i] >= MAX_CYCLES_IN_A_ROW || wateringsToday[i] >= MAX_WATERINGS_PER_DAY) {
+      Serial.println("  trotz Gießen zu trocken -> gesperrt");
+      blocked[i] = true;
       continue;
     }
     if (!batteryOkForPumps(vbat)) {
@@ -158,9 +182,12 @@ void setup() {
       continue;
     }
 
+    if (cyclesInRow[i] > 0) Serial.println("  nach Wartezeit immer noch zu trocken");
     runPump(i);
+    cyclesInRow[i]++;
     wateringsToday[i]++;
     watered[i] = true;
+    anyWatered = true;
     delay(PUMP_PAUSE_MS);
     vbat = readBatteryVolts();  // nach jeder Pumpe neu prüfen
   }
@@ -172,14 +199,19 @@ void setup() {
   for (uint8_t i = 0; i < NUM_POTS; i++) {
     d.percent[i] = percent[i];
     d.watered[i] = watered[i];
+    d.blocked[i] = blocked[i];
     d.wateringsToday[i] = wateringsToday[i];
   }
   displayShow(d);
 
+  // Nach dem Gießen kurz warten und nachmessen, sonst normaler Abstand
+  const uint32_t sleepMinutes = anyWatered ? SOAK_MINUTES : SLEEP_MINUTES;
+  lastSleepMinutes = sleepMinutes;
+
   holdPumpsOffDuringSleep();
-  Serial.printf("Schlafe %lu min\n", (unsigned long)SLEEP_MINUTES);
+  Serial.printf("Schlafe %lu min\n", (unsigned long)sleepMinutes);
   Serial.flush();
-  esp_sleep_enable_timer_wakeup((uint64_t)SLEEP_MINUTES * 60ULL * 1000000ULL);
+  esp_sleep_enable_timer_wakeup((uint64_t)sleepMinutes * 60ULL * 1000000ULL);
   esp_deep_sleep_start();
 }
 
