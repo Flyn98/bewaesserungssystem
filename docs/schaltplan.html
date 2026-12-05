@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schaltplan Bewässerungssystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<style>
+/* VOICE: nüchtern und technisch, wie ein ausgedruckter EPLAN-Plansatz
+   IDEA: Stapel von A4-quer-Blättern mit Rahmen, Spaltenraster, Schriftfeld und Querverweisen (/Blatt.Spalte)
+   PICTURE: die Stromlaufpläne selbst, weißes Papier auf grauem Leuchttisch
+   COLOUR and TYPE: schwarze Tusche, Potenzialfarben rot (L+), blau (M), orange (+5V), violett (+3V3); IBM Plex Sans Condensed + Plex Mono
+   LAYOUT: Blattverzeichnis als Leiste, Blätter untereinander bis 1500px breit */
+:root{color-scheme:light dark;--bg:light-dark(#d6d9dd,#1b1e22);--ink:light-dark(#15181c,#e8eaed);--mut:light-dark(#4a5058,#a4aab2);--c12:#c1121f;--c0:#0b4f8a;--c5:#d06000;--c3:#7a3fb0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans Condensed','Arial Narrow',sans-serif;overflow-x:clip}
+header{padding:28px max(4vw,16px) 10px;max-width:1540px;margin:auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 6px;font-weight:600;text-wrap:balance}
+header p{margin:0;color:var(--mut);max-width:70ch}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+nav .scroll{display:flex;gap:2px;max-width:1540px;margin:auto;padding:6px max(4vw,16px);overflow-x:auto}
+nav a{flex:none;padding:0 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:color-mix(in srgb,var(--ink) 11%,transparent);outline:2px solid transparent}
+nav a:focus-visible{outline-color:var(--ink)}
+nav a b{font:500 13px 'IBM Plex Mono',monospace;margin-right:6px;color:var(--mut)}
+main{padding:18px max(4vw,16px) 64px;max-width:1540px;margin:auto;display:grid;gap:28px}
+.sheet{background:#fff;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.2),0 10px 30px rgba(0,0,0,.18);scroll-margin-top:68px}
+.sheet svg{display:block;width:100%;height:auto}
+.sv text{font-family:'IBM Plex Sans Condensed','Arial Narrow',sans-serif;fill:#111}
+.sv .gt{font-size:11px}.sv .t{font-size:12.5px}.sv .ts{font-size:11px;fill:#4a4f57}.sv .tbm{font-size:13px;font-weight:600}
+.sv .tn{font-family:'IBM Plex Mono',monospace;font-size:10.5px}
+.sv .sn{font-size:11.5px;font-weight:500}.sv .rf{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#555}
+.sv .big{font-size:22px;font-weight:600}.sv .huge{font-size:46px;font-weight:600}.sv .g{fill:#c9ccd1}
+.sv .h1{font-size:46px;font-weight:600}.sv .h2{font-size:20px;fill:#4a4f57}.sv .h3{font-size:16px;font-weight:600}
+.sv .tbv{font-size:16px;font-weight:600}
+.fr{fill:none;stroke:#111;stroke-width:1.6}.fr2{fill:none;stroke:#111;stroke-width:.8}
+.ln{stroke:#111;stroke-width:1.4;fill:none}.thick{stroke:#111;stroke-width:4}.dl{stroke:#bbb;stroke-width:.8;stroke-dasharray:1 3}
+.w{fill:none;stroke:#111;stroke-width:1.5;stroke-linejoin:round}
+.k12{stroke:var(--c12)}.k0{stroke:var(--c0)}.k5{stroke:var(--c5)}.k3{stroke:var(--c3)}
+.f{fill:#111}.sv .f12{fill:var(--c12)}.sv .f0{fill:var(--c0)}.sv .f5{fill:var(--c5)}.sv .f3{fill:var(--c3)}
+.box{fill:#fff;stroke:#111;stroke-width:1.5}.bb{fill:#fff;stroke:#111;stroke-width:1.3;stroke-dasharray:12 3 2 3}
+/* HTML-Blätter (Listen) */
+.hs{padding:clamp(6px,1.4vw,17px)}
+.hs .frm{border:1.5px solid #111;display:flex;flex-direction:column;min-height:min(66vw,980px)}
+.hs .cnt{padding:clamp(12px,2vw,28px);flex:1}
+.hs h2{font-size:22px;line-height:1.2;margin:0 0 4px;font-weight:600}
+.hs .sub{margin:0 0 16px;color:#4a4f57;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;border-bottom:1.5px solid #111;padding:6px 8px;white-space:nowrap}
+td{border-bottom:1px solid #d5d8dc;padding:5px 8px;vertical-align:top}
+td.m{font:13px 'IBM Plex Mono',monospace;white-space:nowrap}td.r{text-align:right}
+.note{font-size:14px;color:#333;margin:16px 0 0;max-width:90ch}
+.tbh{display:grid;grid-template-columns:2.8fr 2.2fr 3.8fr 1.4fr 1.3fr;border-top:1.5px solid #111;font-size:13px}
+.tbh>div{border-left:1px solid #111;padding:6px 10px}.tbh>div:first-child{border-left:0}
+.tbh small{display:block;color:#555;font-size:11px}.tbh b{font-size:16px;font-weight:600}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:0 10px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){.tbh{grid-template-columns:1fr 1fr}.tbh>div{border-left:0;border-top:1px solid #111}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #d5d8dc}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:#555;font:12px 'IBM Plex Sans Condensed',sans-serif}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<h1>Schaltplan Bewässerungssystem</h1>
+<p>8 Blätter: Stromversorgung, Steuerung, Pumpen, Sensoren und Display, Pinbelegung, Verbindungsliste und Stückliste. Querverweise wie <b>/4.2</b> bedeuten Blatt 4, Spalte 2. Betriebsmittel sind nach IEC 81346 gekennzeichnet (-A1, -M1 …).</p>
+</header>
+<nav><div class="scroll" id="nav"></div></nav>
+<main id="main"></main>
+<script>
+{
+const NC=10,NR=6,X0=40,Y0=40,CW=112,RH=120,DATE='05.12.2026';
+const SHEETS=['Deckblatt','Stromversorgung','Steuerung ESP32','Pumpen (Laststromkreis)','Sensoren und Display','Pinbelegung ESP32','Verbindungsliste','Stückliste'];
+const TOTAL=SHEETS.length;
+const CH=[260,460,660,860], SEN=[170,290,410,530], GP_SEN=[32,33,34,35], GP_P=[25,26,27,13];
+const col=x=>Math.min(NC,Math.max(1,Math.floor((x-X0)/CW)+1));
+const ref=(s,x)=>`/${s}.${col(x)}`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=(x1,y1,x2,y2,c='ln')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" class="${o.c||'t'}" text-anchor="${o.a||'start'}">${esc(s)}</text>`;
+const D=(x,y,k='')=>`<circle cx="${x}" cy="${y}" r="3.3" class="f${k}"/>`;
+const wl=(p,k='')=>{let s='';for(let i=0;i<p.length;i+=2)s+=p[i]+','+p[i+1]+' ';return `<polyline points="${s.trim()}" class="w k${k}"/>`;};
+const rect=(x,y,w,h,c='box')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"/>`;
+const term=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" class="box"/>`;
+const res=(x,y)=>rect(x-6,y-18,12,36);
+const fuseH=(x,y)=>rect(x-18,y-6,36,12)+L(x-18,y,x+18,y);
+const diode=(x,y)=>`<polygon points="${x-9},${y+8} ${x+9},${y+8} ${x},${y-8}" class="f"/>`+L(x-10,y-8,x+10,y-8);
+const motor=(x,y)=>`<circle cx="${x}" cy="${y}" r="24" class="box"/>`+T(x,y+5,'M',{a:'middle',c:'big'})+L(x-8,y+12,x+8,y+12);
+const arw=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8,w=4,bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),px=-Math.sin(a)*w,py=Math.cos(a)*w;
+  return L(x1,y1,bx.toFixed(1),by.toFixed(1))+`<polygon class="f" points="${x2},${y2} ${(bx+px).toFixed(1)},${(by+py).toFixed(1)} ${(bx-px).toFixed(1)},${(by-py).toFixed(1)}"/>`;};
+// Unterbrechungspunkt mit Signalname und Querverweis
+const brk=(x,y,dir,name,rf,k='')=>{let tri,nm,rt;
+  if(dir==='r'){tri=`${x},${y-5} ${x},${y+5} ${x+9},${y}`;nm=T(x-4,y-6,name,{a:'end',c:'sn f'+k});rt=T(x+13,y+4,rf,{c:'rf'});}
+  else if(dir==='l'){tri=`${x},${y-5} ${x},${y+5} ${x-9},${y}`;nm=T(x+4,y-6,name,{c:'sn f'+k});rt=T(x-13,y+4,rf,{a:'end',c:'rf'});}
+  else{tri=`${x-5},${y} ${x+5},${y} ${x},${y+9}`;nm=T(x,y+24,name,{a:'middle',c:'sn f'+k});rt=T(x,y+38,rf,{a:'middle',c:'rf'});}
+  return `<polygon points="${tri}" class="f${k}"/>`+nm+rt;};
+
+function frame(n){
+  let s=rect(20,20,1148,800,'fr')+rect(X0,Y0,NC*CW,NR*RH,'fr2');
+  for(let i=0;i<NC;i++){const x=X0+i*CW;if(i)s+=L(x,20,x,40,'fr2');s+=T(x+CW/2,34,i+1,{a:'middle',c:'gt'});}
+  for(let j=0;j<NR;j++){const y=Y0+j*RH;if(j)s+=L(20,y,40,y,'fr2');s+=T(30,y+RH/2+4,'ABCDEF'[j],{a:'middle',c:'gt'});}
+  const y=760;
+  s+=L(300,y,300,820,'fr2')+L(520,y,520,820,'fr2')+L(900,y,900,820,'fr2')+L(1040,y,1040,820,'fr2')+L(300,780,520,780,'fr2')+L(300,800,520,800,'fr2')+L(360,y,360,820,'fr2');
+  s+=T(32,786,'Bewässerungssystem',{c:'tbm'})+T(32,806,'4 Kübel · Solar · E-Paper',{c:'ts'});
+  s+=T(306,774,'Datum',{c:'ts'})+T(368,774,DATE,{c:'t'})+T(306,794,'Bearb.',{c:'ts'})+T(368,794,'Flyn98',{c:'t'})+T(306,814,'Rev.',{c:'ts'})+T(368,814,'A – Neuaufbau',{c:'t'});
+  s+=T(528,774,'Benennung',{c:'ts'})+T(528,806,SHEETS[n-1],{c:'tbv'});
+  s+=T(908,774,'Anlage / Ort',{c:'ts'})+T(908,804,'=BWS +GARTEN',{c:'t'});
+  s+=T(1048,774,'Blatt',{c:'ts'})+T(1104,806,`${n} / ${TOTAL}`,{a:'middle',c:'tbv'});
+  return s;
+}
+const svgSheet=(n,body)=>`<svg class="sv" viewBox="0 0 1188 840" role="img" aria-label="Blatt ${n}: ${esc(SHEETS[n-1])}">${frame(n)}${body}</svg>`;
+
+// ---------- Blatt 1: Deckblatt ----------
+function S1(){
+  let s=T(80,150,'Bewässerungssystem',{c:'h1'})+T(80,188,'Schaltplan mit Pinbelegung und Stromversorgung',{c:'h2'});
+  s+=T(80,290,'Übersicht',{c:'h3'});
+  const bx=(x,y,b,n)=>rect(x,y,120,44)+T(x+6,y+13,b,{c:'tn'})+T(x+60,y+33,n,{a:'middle'});
+  s+=arw(200,342,260,342)+T(230,334,'PV',{a:'middle',c:'ts'});
+  s+=arw(380,342,440,342)+arw(440,342,380,342)+T(410,334,'laden',{a:'middle',c:'ts'});
+  s+=arw(320,364,320,420)+T(326,398,'12 V',{c:'ts'});
+  s+=L(360,364,360,392)+L(360,392,500,392)+arw(500,392,500,420)+T(440,386,'LOAD 12 V',{a:'middle',c:'ts'});
+  s+=arw(320,464,320,520)+T(326,498,'5 V',{c:'ts'});
+  s+=arw(200,542,260,542)+T(230,534,'analog',{a:'middle',c:'ts'});
+  s+=L(380,542,410,542)+L(410,542,410,442)+arw(410,442,440,442)+T(416,498,'4× GPIO',{c:'ts'});
+  s+=arw(500,464,500,520)+arw(320,564,320,620)+T(326,598,'SPI',{c:'ts'});
+  s+=bx(80,320,'-G1','Solarmodul 20 W')+bx(260,320,'-T1','Laderegler')+bx(440,320,'-G2','Akku 12,8 V')+bx(260,420,'-T2','DC/DC 12→5 V')+bx(440,420,'-A2','MOSFET-Modul')
+    +bx(80,520,'-B1…B4','4× Feuchtesensor')+bx(260,520,'-A1','ESP32')+bx(440,520,'-M1…M4','4× Pumpe 12 V')+bx(260,620,'-P1','E-Paper 2,9″');
+  s+=T(680,150,'Inhalt',{c:'h3'})+T(680,180,'Blatt',{c:'tbm'})+T(730,180,'Benennung',{c:'tbm'})+T(1120,180,'Stand',{a:'end',c:'tbm'})+L(680,188,1120,188);
+  SHEETS.forEach((t,i)=>{const y=212+i*28;s+=T(680,y,i+1,{c:'tn'})+T(730,y,t)+T(1120,y,DATE,{a:'end',c:'ts'})+L(680,y+9,1120,y+9,'dl');});
+  const info=[['Projekt','Automatische Bewässerung für 4 Kübel'],['Steuerung','ESP32, misst und gießt 1× pro Stunde, sonst Deep Sleep'],['Versorgung','20-W-PV, Victron MPPT 75/10, LiFePO4 12,8 V'],['Anzeige','E-Paper, Bild bleibt ohne Strom erhalten'],['Firmware','github.com/Flyn98/bewaesserungssystem']];
+  info.forEach(([k,v],i)=>{const y=470+i*24;s+=T(680,y,k,{c:'ts'})+T(770,y,v);});
+  s+=T(680,630,'Potenziale und Leitungsfarben',{c:'h3'});
+  [['12','L+ 12 V (LOAD)',680,656],['0','M 0 V / GND',680,680],['5','+5 V',680,704],['3','+3,3 V',900,656],['','Signal',900,680]]
+    .forEach(([k,n,x,y])=>{s+=L(x,y-4,x+40,y-4,'w k'+k)+T(x+50,y,n);});
+  return svgSheet(1,s);
+}
+
+// ---------- Blatt 2: Stromversorgung ----------
+function S2(){
+  let w='',s='',t='';
+  // Solarmodul
+  w+=wl([170,190,300,190])+wl([170,230,300,230]);
+  s+=rect(70,160,100,100)+arw(88,112,108,148)+arw(116,112,136,148);
+  t+=T(120,218,'PV',{a:'middle',c:'big'})+T(162,194,'+',{a:'end',c:'tn'})+T(162,234,'−',{a:'end',c:'tn'});
+  t+=T(70,284,'-G1',{c:'tbm'})+T(70,300,'Solarmodul 20 W')+T(70,316,'Vmp ≈ 18 V',{c:'ts'});
+  // Laderegler
+  s+=rect(300,150,180,240);
+  t+=T(300,140,'-T1',{c:'tbm'})+T(390,278,'MPPT',{a:'middle',c:'big g'});
+  t+=T(308,194,'PV+',{c:'tn'})+T(308,234,'PV−',{c:'tn'})+T(472,194,'BAT+',{a:'end',c:'tn'})+T(472,234,'BAT−',{a:'end',c:'tn'})+T(472,314,'LOAD+',{a:'end',c:'tn'})+T(472,354,'LOAD−',{a:'end',c:'tn'});
+  t+=T(300,412,'Victron SmartSolar MPPT 75/10')+T(300,428,'LOAD-Ausgang mit Tiefentladeschutz',{c:'ts'});
+  // Akku mit -F1
+  w+=wl([480,190,760,190,760,238],'12')+wl([480,230,660,230,660,300,760,300,760,262],'0');
+  s+=fuseH(580,190)+L(742,238,778,238)+L(751,246,769,246,'thick')+L(742,254,778,254)+L(751,262,769,262,'thick');
+  t+=T(580,176,'-F1',{a:'middle',c:'tbm'})+T(580,212,'5 A',{a:'middle',c:'ts'});
+  t+=T(736,236,'+',{a:'end',c:'tn'})+T(736,274,'−',{a:'end',c:'tn'})+T(790,242,'-G2',{c:'tbm'})+T(790,258,'Akku LiFePO4 12,8 V')+T(790,274,'6–12 Ah, mit BMS',{c:'ts'});
+  // LOAD-Ausgang -> -X1
+  w+=wl([480,310,1100,310],'12')+wl([480,350,1100,350],'0');
+  s+=fuseH(580,310)+term(860,310)+term(860,350);
+  t+=T(580,296,'-F2',{a:'middle',c:'tbm'})+T(580,334,'3 A',{a:'middle',c:'ts'})+T(848,302,'-X1:1',{a:'end',c:'tn'})+T(848,342,'-X1:2',{a:'end',c:'tn'});
+  t+=brk(1100,310,'r','L+ 12 V',ref(4,110),'12')+brk(1100,350,'r','M 0 V',ref(4,110),'0');
+  // Spannungsteiler Akkumessung
+  w+=wl([720,310,720,430],'12')+wl([720,430,720,590])+wl([720,590,720,650,800,650,800,350],'0')+wl([720,520,600,520]);
+  s+=res(720,430)+res(720,590)+D(720,310,'12')+D(800,350,'0')+D(720,520);
+  t+=T(734,426,'-R1',{c:'tbm'})+T(734,442,'100 kΩ',{c:'ts'})+T(734,586,'-R2',{c:'tbm'})+T(734,602,'22 kΩ',{c:'ts'});
+  t+=brk(600,520,'l','BAT_SENSE',ref(3,240))+T(604,544,'max. ≈ 2,6 V an GPIO36',{c:'ts'});
+  // DC/DC-Wandler
+  w+=wl([940,310,940,460],'12')+wl([1020,350,1020,460],'0')+wl([1020,560,1020,640,1100,640],'0')+wl([940,560,940,690,1100,690],'5');
+  s+=rect(900,460,160,100)+D(940,310,'12')+D(1020,350,'0');
+  t+=T(940,478,'IN+',{a:'middle',c:'tn'})+T(1020,478,'IN−',{a:'middle',c:'tn'})+T(940,552,'OUT+',{a:'middle',c:'tn'})+T(1020,552,'OUT−',{a:'middle',c:'tn'});
+  t+=T(980,508,'-T2',{a:'middle',c:'tbm'})+T(980,524,'DC/DC 12 → 5 V',{a:'middle',c:'ts'});
+  t+=brk(1100,640,'r','M',ref(3,240),'0')+brk(1100,690,'r','+5V',ref(3,240),'5');
+  // Hinweise
+  t+=T(70,690,'Hinweise',{c:'tbm'})+T(70,708,'• Alle Massen (M / GND) sind miteinander verbunden.',{c:'ts'})
+    +T(70,724,'• -F1 möglichst nah am Pluspol des Akkus.',{c:'ts'})+T(70,740,'• Reihenfolge: erst Akku an -T1, dann Solarmodul.',{c:'ts'});
+  return svgSheet(2,w+s+t);
+}
+
+// ---------- Blatt 3: ESP32 ----------
+function S3(){
+  let w='',s=rect(420,90,340,590),t='';
+  t+=T(420,80,'-A1',{c:'tbm'})+T(450,80,'ESP32 DevKit V1 (ESP32-WROOM-32)')+T(590,400,'ESP32',{a:'middle',c:'huge g'});
+  const LP=[[130,'VIN (5V)','+5V',ref(2,1100),'5'],[170,'GND','M',ref(2,1100),'0'],[230,'3V3','+3V3',ref(5,700),'3'],[300,'GPIO36 (VP)','BAT_SENSE',ref(2,600),'']]
+    .concat(SEN.map((x,i)=>[370+40*i,'GPIO'+GP_SEN[i],'FEUCHTE_'+(i+1),ref(5,x+20),'']))
+    .concat([[560,'GPIO21','SENSOR_VCC',ref(5,90),'3'],[620,'GND','M',ref(4,960)+' '+ref(5,90),'0']]);
+  LP.forEach(([y,pin,name,rf,k])=>{w+=wl([420,y,240,y],k);t+=brk(240,y,'l',name,rf,k)+T(428,y+4,pin,{c:'tn'});});
+  const RP=CH.map((x,i)=>[130+40*i,'GPIO'+GP_P[i],'PUMPE_'+(i+1),ref(4,x)])
+    .concat([['23','DIN'],['18','CLK'],['5','CS'],['17','DC'],['16','RST'],['4','BUSY']].map(([g,n],i)=>[340+40*i,'GPIO'+g,'EPD_'+n,ref(5,700)]));
+  RP.forEach(([y,pin,name,rf])=>{w+=wl([760,y,940,y]);t+=brk(940,y,'r',name,rf)+T(752,y+4,pin,{a:'end',c:'tn'});});
+  t+=T(790,610,'Hinweise',{c:'tbm'})+T(790,628,'• Pumpen-Pins im Deep Sleep per gpio_hold auf LOW.',{c:'ts'})
+    +T(790,644,'• Analogwerte nur an ADC1 (ADC2 stört sich mit WLAN).',{c:'ts'})+T(790,660,'• GPIO 34, 35, 36 sind reine Eingänge.',{c:'ts'})
+    +T(790,676,'• Frei für Erweiterungen: GPIO 39 (ADC), 19, 22.',{c:'ts'});
+  return svgSheet(3,w+s+t);
+}
+
+// ---------- Blatt 4: Pumpen ----------
+function S4(){
+  let w=wl([110,100,1120,100],'12')+wl([110,720,1120,720],'0'),s='',t=brk(110,100,'l','L+ 12 V',ref(2,1100),'12')+brk(110,720,'l','M 0 V',ref(2,1100),'0');
+  CH.forEach((x,i)=>{const n=i+1;
+    w+=wl([x,100,x,206],'12')+wl([x,254,x,420])+wl([x,170,x+56,170,x+56,290,x,290])+wl([x,540,x,620])+wl([x,580,x+50,580,x+50,720]);
+    s+=D(x,100,'12')+term(x,150)+motor(x,230)+term(x,310)+D(x,170,'12')+D(x,290)+diode(x+56,230)+D(x,580)+res(x+50,650)+D(x+50,720,'0');
+    t+=T(x-34,222,'-M'+n,{a:'end',c:'tbm'})+T(x-34,238,'Pumpe',{a:'end',c:'ts'})+T(x-34,254,'Kübel '+n,{a:'end',c:'ts'});
+    t+=T(x+68,226,'-V'+n,{c:'tbm'})+T(x+68,242,'1N5819',{c:'ts'});
+    t+=T(x+9,146,'-X2:'+(2*i+1),{c:'tn'})+T(x+9,328,'-X2:'+(2*i+2),{c:'tn'});
+    t+=T(x+62,646,'-R'+(i+3),{c:'tbm'})+T(x+62,662,'10 kΩ',{c:'ts'});
+    t+=brk(x,620,'d','PUMPE_'+n,ref(3,940));
+  });
+  w+=wl([1000,100,1000,420],'12')+wl([1050,420,1050,380,1110,380,1110,720],'0')+wl([960,540,960,720],'0');
+  s+=rect(200,420,880,120,'bb')+D(1000,100,'12')+D(1110,720,'0')+D(960,720,'0');
+  CH.forEach((x,i)=>{t+=T(x,438,'OUT'+(i+1)+'−',{a:'middle',c:'tn'})+T(x,532,'IN'+(i+1),{a:'middle',c:'tn'});});
+  t+=T(1000,438,'VIN+',{a:'middle',c:'tn'})+T(1050,438,'VIN−',{a:'middle',c:'tn'})+T(960,532,'GND',{a:'middle',c:'tn'})+T(200,412,'-A2',{c:'tbm'});
+  t+=T(610,482,'4-Kanal-MOSFET-Modul · LR7843 / AOD4184 · Ansteuerung ab 3,3 V',{a:'middle'})
+    +T(610,500,'OUTx− schaltet den Minuspol der Pumpe gegen M (Low-Side)',{a:'middle',c:'ts'});
+  t+=T(250,752,'-R3…-R6 nur nötig, wenn das Modul keine Pull-down-Widerstände hat. -V1…-V4 (Strich an +) direkt an die Pumpen löten.',{c:'ts'});
+  return svgSheet(4,w+s+t);
+}
+
+// ---------- Blatt 5: Sensoren und Display ----------
+function S5(){
+  let w=wl([90,110,600,110],'3')+wl([90,700,600,700],'0'),s='',t=brk(90,110,'l','SENSOR_VCC (GPIO21)',ref(3,240),'3')+brk(90,700,'l','M',ref(3,240),'0');
+  SEN.forEach((x,i)=>{const n=i+1;
+    w+=wl([x,110,x,250],'3')+wl([x-20,370,x-20,700],'0')+wl([x+20,370,x+20,560]);
+    s+=D(x,110,'3')+rect(x-40,250,80,120,'bb')+D(x-20,700,'0');
+    t+=T(x,266,'VCC',{a:'middle',c:'tn'})+T(x,306,'-B'+n,{a:'middle',c:'tbm'})+T(x,322,'kapazitiv',{a:'middle',c:'ts'})+T(x,338,'Kübel '+n,{a:'middle',c:'ts'})
+      +T(x-20,362,'GND',{a:'middle',c:'tn'})+T(x+20,362,'AOUT',{a:'middle',c:'tn'})+brk(x+20,560,'d','FEUCHTE_'+n,ref(3,240));
+  });
+  t+=T(250,740,'Kapazitive Sensoren v1.2 mit TLC555 (läuft mit 3,3 V). Strom nur während der Messung, 4 × ≈ 5 mA.',{c:'ts'});
+  s+=rect(860,180,180,360,'bb');
+  [['VCC','+3V3',ref(3,240),'3'],['GND','M',ref(3,240),'0'],['DIN','EPD_DIN',ref(3,940),''],['CLK','EPD_CLK',ref(3,940),''],['CS','EPD_CS',ref(3,940),''],['DC','EPD_DC',ref(3,940),''],['RST','EPD_RST',ref(3,940),''],['BUSY','EPD_BUSY',ref(3,940),'']]
+    .forEach(([pin,name,rf,k],i)=>{const y=220+40*i;w+=wl([860,y,700,y],k);t+=brk(700,y,'l',name,rf,k)+T(868,y+4,pin,{c:'tn'});});
+  t+=T(970,330,'-P1',{a:'middle',c:'tbm'})+T(970,348,'E-Paper 2,9″',{a:'middle'})+T(970,364,'Waveshare V2',{a:'middle',c:'ts'})+T(970,380,'296 × 128, s/w',{a:'middle',c:'ts'});
+  t+=T(860,568,'SPI-Bus (VSPI): DIN = MOSI, CLK = SCK',{c:'ts'})+T(860,584,'Das Bild bleibt ohne Strom erhalten.',{c:'ts'});
+  return svgSheet(5,w+s+t);
+}
+
+// ---------- HTML-Blätter ----------
+const tbh=n=>`<div class="tbh"><div><b>Bewässerungssystem</b><small>4 Kübel · Solar · E-Paper</small></div><div class="kv"><small>Datum</small><span>${DATE}</span><small>Bearb.</small><span>Flyn98</span><small>Rev.</small><span>A – Neuaufbau</span></div><div><small>Benennung</small><b>${esc(SHEETS[n-1])}</b></div><div><small>Anlage / Ort</small>=BWS +GARTEN</div><div><small>Blatt</small><b>${n} / ${TOTAL}</b></div></div>`;
+const table=(head,rows,mono=[])=>`<div class="scroll"><table class="stack"><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${mono.includes(i)?' class="m"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const htmlSheet=(n,h,sub,body)=>`<div class="hs"><div class="frm"><div class="cnt"><h2>${esc(h)}</h2><p class="sub">${esc(sub)}</p>${body}</div>${tbh(n)}</div></div>`;
+
+function S6(){
+  const r=[['VIN','Versorgung 5 V','Eingang','+5V','-T2:OUT+','/2.10'],['GND','Masse','–','M','-T2:OUT−, -A2:GND, -B1…B4, -P1','/2.10'],['3V3','Versorgung Display','Ausgang','+3V3','-P1:VCC',ref(5,700)],
+    ['GPIO36 (VP)','Akkuspannung, ADC1_CH0','Eingang analog','BAT_SENSE','-R1 / -R2',ref(2,600)]]
+   .concat(SEN.map((x,i)=>['GPIO'+GP_SEN[i],`Feuchte Kübel ${i+1}, ADC1_CH${i+4}`,'Eingang analog','FEUCHTE_'+(i+1),`-B${i+1}:AOUT`,ref(5,x+20)]))
+   .concat([['GPIO21','Sensorversorgung, nur während der Messung an','Ausgang','SENSOR_VCC','-B1…B4:VCC',ref(5,90)]])
+   .concat(CH.map((x,i)=>['GPIO'+GP_P[i],`Pumpe Kübel ${i+1}`,'Ausgang','PUMPE_'+(i+1),`-A2:IN${i+1}`,ref(4,x)]))
+   .concat([['GPIO23','SPI MOSI','Ausgang','EPD_DIN','-P1:DIN'],['GPIO18','SPI SCK','Ausgang','EPD_CLK','-P1:CLK'],['GPIO5','SPI Chip Select','Ausgang','EPD_CS','-P1:CS'],['GPIO17','Display Daten/Befehl','Ausgang','EPD_DC','-P1:DC'],['GPIO16','Display Reset','Ausgang','EPD_RST','-P1:RST'],['GPIO4','Display Busy','Eingang','EPD_BUSY','-P1:BUSY']].map(a=>a.concat(ref(5,700))));
+  return htmlSheet(6,'Pinbelegung ESP32 (-A1)','Entspricht include/config.h in der Firmware.',
+    table(['Pin','Funktion','Art','Signal','Ziel','Blatt'],r,[0,3,5])+
+    `<p class="note"><b>Frei für Erweiterungen:</b> GPIO 39 (VN, ADC1, nur Eingang), zum Beispiel für einen Füllstandssensor im Wassertank. Außerdem GPIO 19 und 22. GPIO 0, 2, 12 und 15 sind Boot-Pins und sollten frei bleiben.</p>`);
+}
+
+function S7(){
+  const r=[['-G1:+','-T1:PV+','PV+','2,5 mm²','rot','2'],['-G1:−','-T1:PV−','PV−','2,5 mm²','schwarz','2'],['-T1:BAT+','-F1','BAT+','2,5 mm²','rot','2'],['-F1','-G2:+','BAT+','2,5 mm²','rot','2'],['-T1:BAT−','-G2:−','BAT−','2,5 mm²','schwarz','2'],
+    ['-T1:LOAD+','-F2','L+','1,5 mm²','rot','2'],['-F2','-X1:1','L+','1,5 mm²','rot','2'],['-T1:LOAD−','-X1:2','M','1,5 mm²','schwarz','2'],['-X1:1','-T2:IN+','L+','0,75 mm²','rot','2'],['-X1:2','-T2:IN−','M','0,75 mm²','schwarz','2'],
+    ['-X1:1','-R1','L+','0,25 mm²','rot','2'],['-R1 / -R2','-A1:GPIO36','BAT_SENSE','0,25 mm²','gelb','2, 3'],['-R2','-X1:2','M','0,25 mm²','schwarz','2'],['-T2:OUT+','-A1:VIN','+5V','0,5 mm²','rot','2, 3'],['-T2:OUT−','-A1:GND','M','0,5 mm²','schwarz','2, 3'],
+    ['-X1:1','-A2:VIN+','L+','1,5 mm²','rot','4'],['-X1:2','-A2:VIN−','M','1,5 mm²','schwarz','4'],['-X1:1','-X2:1 / 3 / 5 / 7','L+ (Pumpe +)','0,75 mm²','rot','4'],['-X2:2 / 4 / 6 / 8','-A2:OUT1− … OUT4−','Pumpe −','0,75 mm²','schwarz','4'],
+    ['-X2:1 … 8','-M1 … -M4','Pumpenkabel','0,75 mm²','rot / schwarz','4'],['-M1 … -M4 (+ / −)','-V1 … -V4','Freilaufdiode, Strich an +','direkt angelötet','–','4']]
+   .concat(GP_P.map((g,i)=>[`-A1:GPIO${g}`,`-A2:IN${i+1}`,'PUMPE_'+(i+1),'0,25 mm²','grün','3, 4']))
+   .concat([['-A1:GND','-A2:GND','M','0,25 mm²','schwarz','3, 4'],['-A2:IN1 … IN4','-R3 … -R6 → M','Pull-down','0,25 mm²','–','4'],['-A1:GPIO21','-B1 … -B4:VCC','SENSOR_VCC','0,25 mm²','rot','3, 5'],['-A1:GND','-B1 … -B4:GND','M','0,25 mm²','schwarz','3, 5']])
+   .concat(GP_SEN.map((g,i)=>[`-B${i+1}:AOUT`,`-A1:GPIO${g}`,'FEUCHTE_'+(i+1),'0,25 mm²','gelb','3, 5']))
+   .concat([['3V3','VCC','+3V3','grau'],['GND','GND','M','braun'],['GPIO23','DIN','EPD_DIN','blau'],['GPIO18','CLK','EPD_CLK','gelb'],['GPIO5','CS','EPD_CS','orange'],['GPIO17','DC','EPD_DC','grün'],['GPIO16','RST','EPD_RST','weiß'],['GPIO4','BUSY','EPD_BUSY','violett']]
+     .map(([a,b,sg,f])=>['-A1:'+a,'-P1:'+b,sg,'Flachbandkabel',f,'3, 5']));
+  return htmlSheet(7,'Verbindungsliste','Jede Leitung mit Querschnitt und Aderfarbe. Beim Display ist es die Farbe des mitgelieferten Waveshare-Kabels, bitte am eigenen Kabel prüfen.',
+    table(['Nr.','Von','Nach','Potenzial / Signal','Querschnitt','Farbe','Blatt'],r.map((x,i)=>[i+1].concat(x)),[0,1,2]));
+}
+
+function S8(){
+  const r=[['-G1','1','Solarmodul 20 W','12-V-System, Vmp ≈ 18 V','2'],['-T1','1','Solar-Laderegler','Victron SmartSolar MPPT 75/10','2'],['-G2','1','Akku','LiFePO4 12,8 V, 6–12 Ah, mit BMS','2'],['-F1','1','Flachsicherung mit Halter','5 A','2'],['-F2','1','Flachsicherung mit Halter','3 A','2'],
+    ['-X1','1','Verteilerklemme','2 Potenziale, z. B. WAGO 221','2'],['-T2','1','DC/DC-Step-down-Wandler','12 V → 5 V, ≥ 1 A','2'],['-R1','1','Widerstand','100 kΩ, 1 %','2'],['-R2','1','Widerstand','22 kΩ, 1 %','2'],['-A1','1','Mikrocontroller','ESP32 DevKit V1 (ESP32-WROOM-32)','3'],
+    ['-A2','1','4-Kanal-MOSFET-Modul','LR7843 oder AOD4184, Ansteuerung ab 3,3 V, ≥ 2 A je Kanal','4'],['-M1 … -M4','4','Pumpe','12 V DC, Membran- oder Tauchpumpe','4'],['-V1 … -V4','4','Schottky-Diode','1N5819 oder SS34','4'],['-R3 … -R6','4','Widerstand (Pull-down)','10 kΩ, nur falls nicht auf -A2','4'],
+    ['-X2','1','Klemmleiste','8-polig, Pumpenanschluss','4'],['-B1 … -B4','4','Bodenfeuchtesensor','kapazitiv v1.2 mit TLC555','5'],['-P1','1','E-Paper-Modul','Waveshare 2,9″ V2, 296 × 128, schwarz/weiß','5'],
+    ['–','1','Gehäuse','IP65, mit Kabelverschraubungen','–'],['–','1','Wassertank, Schlauch, Tropfer','nach Bedarf','–']];
+  return htmlSheet(8,'Stückliste','Sortiert nach Betriebsmittelkennzeichen.',table(['Pos.','BMK','Anz.','Benennung','Typ / Daten','Blatt'],r.map((x,i)=>[i+1].concat(x)),[0,1]));
+}
+
+const builders=[S1,S2,S3,S4,S5,S6,S7,S8];
+document.getElementById('nav').innerHTML=SHEETS.map((t,i)=>`<a href="#blatt-${i+1}"><b>${i+1}</b>${esc(t)}</a>`).join('');
+document.getElementById('main').innerHTML=builders.map((f,i)=>{let h;try{h=f();}catch(e){h=`<p style="padding:20px">Blatt ${i+1} konnte nicht gezeichnet werden.</p>`;}return `<section class="sheet" id="blatt-${i+1}">${h}</section>`;}).join('');
+}
+</script>
+</body>
+</html>
