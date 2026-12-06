@@ -86,8 +86,9 @@ Die Versorgung **V** kommt von GPIO21. Die Sensoren sind also nur während der M
 Die Platine passt auf ein **ESP32 DevKit V1 (DOIT) mit 30 Pins** und **25,4 mm Reihenabstand**.
 Die Nachbauten unterscheiden sich beim Reihenabstand (0,9″, 1,0″ oder 1,1″). Deshalb erst das Board kaufen, nachmessen, dann die Platine bestellen.
 
-**Vorschlag:** ESP-32DEVKIT USB-C CP2102 von RT-Electronics, 30 Pins, laut Shop „passt auf das Standard Expansion Board“.
-Am besten 2 Stück kaufen, eins als Ersatz.
+**Vorschlag:** [eBay: Nodemcu ESP32 WROOM-32 DEVKIT V1, 30 Pin](https://www.ebay.de/itm/266490363591)
+(Stand Dezember 2026: ca. 12 € pro Stück, Versand aus Spanien, ca. 1 Woche). Jedes andere Angebot mit „DevKit V1“ und „30 Pin“ geht genauso.
+Am besten 2 Stück kaufen, eins als Ersatz. **Das Board vor der Platine kaufen**, damit du vor der Bestellung nachmessen kannst.
 
 | Muss passen | Finger weg |
 |---|---|
