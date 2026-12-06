@@ -17,12 +17,12 @@ Mit der Platine entfallen in der Stückliste: MOSFET-Modul, Step-down-Wandler, W
 | Teil | Anzahl | Hinweis |
 |---|---|---|
 | ESP32 DevKit (ESP32-WROOM-32) | 1 | |
-| Kapazitiver Bodenfeuchtesensor v1.2 | 4 | Auf den Chip achten: **TLC555** läuft mit 3,3 V, **NE555** nicht |
+| Kapazitiver Bodenfeuchtesensor DFRobot Gravity **SEN0193** | 4 | Offiziell 3,3–5,5 V. Billige „v1.2“-Klone haben oft einen NE555 und liefern bei 3,3 V kein Signal. Anschluss nach Farbe: rot → V, schwarz → G, blau → S |
 | 4-fach-MOSFET-**Leistungs**modul | 1 | Muss mit 3,3-V-Signal schalten und je Kanal ≥ 2 A können (z. B. mit LR7843/AOD4184). Ein reiner Optokoppler-Signalwandler (PC817, ca. 50 mA) reicht **nicht** |
 | 12-V-Tauchpumpe, bürstenlos | 4 (+1 Ersatz) | z. B. DC30A-1230: 240 L/h, 3 m Förderhöhe, max. 0,4 A, IP68. **Keine** großen Membranpumpen (bis 5 A) |
 | Freilaufdiode 1N5819 (bedrahtet) | 4 | Je eine an jede Pumpe, in die WAGO-Klemmen geklemmt (Strich an +) |
 | WAGO 221-413 (3 Leiter) | 8 | 2 pro Pumpe: Zuleitung + Pumpenader + Diodenbein, kein Löten |
-| Waveshare-E-Paper 2,9″ V2 (296×128, s/w) mit SPI-Adapter | 1 | Anderes Modell → `src/display.cpp` anpassen |
+| Waveshare 2,9″ e-Paper Module V2 (296×128, s/w), Art.-Nr. 12956 | 1 | Nicht „(B)“ (dreifarbig), nicht „Raw“. Anderes Modell → `src/display.cpp` anpassen |
 | Solarmodul 20 W mono, 12 V | 1 | z. B. Offgridtec 20 W MONO (Art.-Nr. 3-01-001560): Vmp 20 V, Voc 24 V, 42 × 36 cm. Nach Süden, steil (~60°), schattenfrei. Im Dezember/Januar kann das System bei langem Grau pausieren, es läuft danach von selbst wieder an |
 | Solarkabel 2 × 2,5 mm² | 1 | Falls am Modul kein Kabel dran ist, z. B. mit Aderendhülsen für den Regler |
 | Victron SmartSolar MPPT 75/10 | 1 | Der Load-Ausgang schaltet bei leerem Akku automatisch ab |
@@ -127,6 +127,9 @@ Dann `PUMP_SECONDS` in `config.h` an die Kübelgröße anpassen, typisch sind 5�
 Alle Einstellungen stehen in [`include/config.h`](include/config.h).
 
 ### Sensoren kalibrieren (einmalig)
+
+Die Sensoren nur bis zur Markierung in die Erde stecken. Die Elektronik oben ist nicht wasserdicht: gegen Regen abdecken,
+z. B. mit einem Schrumpfschlauch oder einer kleinen Kappe, oder mit klarem Nagellack oder Silikon versiegeln.
 
 1. In `config.h` `CALIBRATION_MODE = true` setzen und hochladen.
 2. Im Serial Monitor die Rohwerte ablesen:
