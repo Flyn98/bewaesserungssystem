@@ -23,7 +23,8 @@ Mit der Platine entfallen in der Stückliste: MOSFET-Modul, Step-down-Wandler, W
 | Freilaufdiode 1N5819 (bedrahtet) | 4 | Je eine an jede Pumpe, in die WAGO-Klemmen geklemmt (Strich an +) |
 | WAGO 221-413 (3 Leiter) | 8 | 2 pro Pumpe: Zuleitung + Pumpenader + Diodenbein, kein Löten |
 | Waveshare-E-Paper 2,9″ V2 (296×128, s/w) mit SPI-Adapter | 1 | Anderes Modell → `src/display.cpp` anpassen |
-| Solarmodul 20 W | 1 | |
+| Solarmodul 20 W mono, 12 V | 1 | z. B. Offgridtec 20 W MONO (Art.-Nr. 3-01-001560): Vmp 20 V, Voc 24 V, 42 × 36 cm. Nach Süden, steil (~60°), schattenfrei. Im Dezember/Januar kann das System bei langem Grau pausieren, es läuft danach von selbst wieder an |
+| Solarkabel 2 × 2,5 mm² | 1 | Falls am Modul kein Kabel dran ist, z. B. mit Aderendhülsen für den Regler |
 | Victron SmartSolar MPPT 75/10 | 1 | Der Load-Ausgang schaltet bei leerem Akku automatisch ab |
 | LiFePO4-Akku 12,8 V mit BMS | 1 | z. B. Offgridtec 12/18 (18 Ah, Art.-Nr. 2-01-020670). Verbrauch ca. 0,8 Ah/Tag (ESP32-Board ~0,35 Ah + Victron-Eigenverbrauch ~0,45 Ah), reicht ohne Sonne ca. 3 Wochen |
 | Step-down-Wandler 12 V → 5 V | 1 | Versorgt den ESP32 über den 5V/VIN-Pin |
