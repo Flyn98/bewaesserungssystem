@@ -272,11 +272,11 @@ function S7(){
 }
 
 function S8(){
-  const r=[['-G1','1','Solarmodul 20 W','12-V-System, Vmp ≈ 18 V','2'],['-T1','1','Solar-Laderegler','Victron SmartSolar MPPT 75/10','2'],['-G2','1','Akku','LiFePO4 12,8 V, 6–12 Ah, mit BMS','2'],['-F1','1','Flachsicherung mit Halter (Akku)','3 A, bei Pumpen über 1 A: 5 A','2'],['-F2','1','Flachsicherung mit Halter (LOAD)','2 A, bei Pumpen über 1 A: 3 A','2'],
+  const r=[['-G1','1','Solarmodul 20 W','12-V-System, Vmp ≈ 18 V','2'],['-T1','1','Solar-Laderegler','Victron SmartSolar MPPT 75/10','2'],['-G2','1','Akku','LiFePO4 12,8 V mit BMS, z. B. Offgridtec 12/18 (18 Ah)','2'],['-F1','1','Flachsicherung mit Halter (Akku)','3 A, bei Pumpen über 1 A: 5 A','2'],['-F2','1','Flachsicherung mit Halter (LOAD)','2 A, bei Pumpen über 1 A: 3 A','2'],
     ['-X1','1','Verteilerklemme','2 Potenziale, z. B. WAGO 221','2'],['-T2','1','DC/DC-Step-down-Wandler','12 V → 5 V, ≥ 1 A','2'],['-R1','1','Widerstand','100 kΩ, 1 %','2'],['-R2','1','Widerstand','22 kΩ, 1 %','2'],['-A1','1','Mikrocontroller','ESP32 DevKit V1 (ESP32-WROOM-32)','3'],
-    ['-A2','1','4-Kanal-MOSFET-Modul','LR7843 oder AOD4184, Ansteuerung ab 3,3 V, ≥ 2 A je Kanal','4'],['-M1 … -M4','4','Pumpe','12 V DC, Membran- oder Tauchpumpe','4'],['-V1 … -V4','4','Schottky-Diode','1N5819, bedrahtet (zum Klemmen)','4'],['-R3 … -R6','4','Widerstand (Pull-down)','10 kΩ, nur falls nicht auf -A2','4'],
+    ['-A2','1','4-Kanal-MOSFET-Modul','LR7843 oder AOD4184, Ansteuerung ab 3,3 V, ≥ 2 A je Kanal','4'],['-M1 … -M4','4','Tauchpumpe, bürstenlos','12 V DC, z. B. DC30A-1230, 240 L/h, max. 0,4 A','4'],['-V1 … -V4','4','Schottky-Diode','1N5819, bedrahtet (zum Klemmen)','4'],['-R3 … -R6','4','Widerstand (Pull-down)','10 kΩ, nur falls nicht auf -A2','4'],
     ['-X2:1 … 8','8','Verbindungsklemme','WAGO 221-413 (3 Leiter), 2 pro Pumpe','4'],['-B1 … -B4','4','Bodenfeuchtesensor','kapazitiv v1.2 mit TLC555','5'],['-P1','1','E-Paper-Modul','Waveshare 2,9″ V2, 296 × 128, schwarz/weiß','5'],
-    ['–','1','Gehäuse','IP65, mit Kabelverschraubungen','–'],['–','1','Wassertank, Schlauch, Tropfer','nach Bedarf','–']];
+    ['–','1','Gehäuse','IP65, mit Kabelverschraubungen','–'],['–','1','Wassertank','mit lichtdichtem Deckel, 30–60 L','–'],['–','4','Netzbeutel / Filterbeutel','je einer um jede Pumpe, gegen Dreck','–'],['–','4','Schlauch','passend zum Pumpenausgang, offenes Ende im Kübel','–']];
   return htmlSheet(8,'Stückliste','Sortiert nach Betriebsmittelkennzeichen.',table(['Pos.','BMK','Anz.','Benennung','Typ / Daten','Blatt'],r.map((x,i)=>[i+1].concat(x)),[0,1]));
 }
 

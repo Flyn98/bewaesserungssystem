@@ -19,19 +19,21 @@ Mit der Platine entfallen in der Stückliste: MOSFET-Modul, Step-down-Wandler, W
 | ESP32 DevKit (ESP32-WROOM-32) | 1 | |
 | Kapazitiver Bodenfeuchtesensor v1.2 | 4 | Auf den Chip achten: **TLC555** läuft mit 3,3 V, **NE555** nicht |
 | 4-fach-MOSFET-**Leistungs**modul | 1 | Muss mit 3,3-V-Signal schalten und je Kanal ≥ 2 A können (z. B. mit LR7843/AOD4184). Ein reiner Optokoppler-Signalwandler (PC817, ca. 50 mA) reicht **nicht** |
-| 12-V-Pumpe (Membran- oder Tauchpumpe) | 4 | |
+| 12-V-Tauchpumpe, bürstenlos | 4 (+1 Ersatz) | z. B. DC30A-1230: 240 L/h, 3 m Förderhöhe, max. 0,4 A, IP68. **Keine** großen Membranpumpen (bis 5 A) |
 | Freilaufdiode 1N5819 (bedrahtet) | 4 | Je eine an jede Pumpe, in die WAGO-Klemmen geklemmt (Strich an +) |
 | WAGO 221-413 (3 Leiter) | 8 | 2 pro Pumpe: Zuleitung + Pumpenader + Diodenbein, kein Löten |
 | Waveshare-E-Paper 2,9″ V2 (296×128, s/w) mit SPI-Adapter | 1 | Anderes Modell → `src/display.cpp` anpassen |
 | Solarmodul 20 W | 1 | |
 | Victron SmartSolar MPPT 75/10 | 1 | Der Load-Ausgang schaltet bei leerem Akku automatisch ab |
-| LiFePO4-Akku 12,8 V (z. B. 6–12 Ah) | 1 | |
+| LiFePO4-Akku 12,8 V mit BMS | 1 | z. B. Offgridtec 12/18 (18 Ah, Art.-Nr. 2-01-020670), reicht ohne Sonne ca. 7 Wochen |
 | Step-down-Wandler 12 V → 5 V | 1 | Versorgt den ESP32 über den 5V/VIN-Pin |
 | Widerstände 100 kΩ + 22 kΩ | je 1 | Spannungsteiler für die Akkumessung |
 | Widerstände 10 kΩ | 4 | Pull-down an den MOSFET-Eingängen (falls nicht auf dem Modul) |
 | Flachsicherung 3 A + Halter (-F1) | 1 | Am Akku-Pluspol, siehe [Sicherungen](#sicherungen) |
 | Flachsicherung 2 A + Halter (-F2) | 1 | Am LOAD-Ausgang des Reglers |
-| Wassertank, Schlauch, Tropfer | | |
+| Wassertank mit **lichtdichtem Deckel** | 1 | Regentonne oder Kanister, 30–60 L |
+| Netzbeutel / Filterbeutel für Pumpen | 4 | Teichpumpen-Filterbeutel oder feines Netz, siehe [Wassertank und Pumpen](#wassertank-und-pumpen) |
+| Schlauch | 4 Stränge | Durchmesser passend zum Pumpenausgang (meist 8 mm), offenes Ende im Kübel, **keine** feinen Tropfer |
 
 ## Verdrahtung
 
@@ -77,10 +79,42 @@ Solarmodul ──> Victron MPPT ──[-F1 3 A]──> Akku +
 - Für die Größe gilt etwa: Pumpenstrom × 2 (wegen des Anlaufstroms). Der Strom steht auf dem Typenschild oder im Angebot der Pumpe.
 - Es läuft immer nur eine Pumpe gleichzeitig, deshalb zählt nur der Strom **einer** Pumpe plus etwa 0,1 A für die Elektronik.
 
+Mit den empfohlenen Pumpen (max. 0,4 A) passen -F1 3 A und -F2 2 A.
+
 **Wichtig:**
 - Die Masse (GND) von ESP32, Step-down, MOSFET-Modul und Akku muss verbunden sein.
 - Ohne Pull-down-Widerstände an den MOSFET-Eingängen können die Pumpen beim Einschalten kurz anlaufen.
 - Der ADC-Pin darf nie mehr als 3,3 V sehen. Mit 100k/22k ergibt ein voller Akku (14,6 V) etwa 2,6 V.
+
+## Wassertank und Pumpen
+
+```
+        Deckel (lichtdicht)
+   ┌──────────────────────────┐
+   │   o  <- Luftloch 1–2 mm im Schlauch, knapp über dem Wasserspiegel
+   │ ~~~~~~~~~~~~~~~~~~~~~~~~ │  Wasserspiegel
+   │                          │
+   │   [Pumpe im Netzbeutel]  │  4 Pumpen, je ein Schlauch zu ihrem Kübel
+   │   ▓▓ Ziegelstein ▓▓      │  5–10 cm über dem Boden
+   │ ...Schlamm/Sand.......... │
+   └──────────────────────────┘
+```
+
+- **Deckel drauf:** Ohne Licht wachsen keine Algen, und Laub und Mücken bleiben draußen.
+- **Pumpen in Netzbeutel:** Jede Pumpe kommt in einen eigenen Netz- oder Filterbeutel, z. B. einen Teichpumpen-Filterbeutel.
+  Der Beutel hält Blätter, Algenfäden und groben Dreck vom Ansauggitter fern.
+- **Pumpen nicht auf den Boden legen:** Auf einen Ziegelstein stellen oder aufhängen. Sand und Schlamm setzen sich unten ab.
+- **Saugheber verhindern:** Liegt das Schlauchende im Kübel tiefer als der Wasserspiegel im Tank, läuft der Tank nach dem Abschalten leer.
+  Abhilfe: ein **1–2-mm-Loch in den Schlauch**, im Tank knapp über dem Wasserspiegel. Dann kommt Luft rein und der Fluss reißt ab.
+- **Regentonne am Fallrohr:** Einen Laubfilter oder Regensammler mit Sieb davor setzen, dann kommt Laub vom Dach gar nicht erst in die Tonne.
+
+**Pflege**
+- **Netzbeutel alle 4–8 Wochen ausspülen.** Ein zugesetzter Beutel lässt kaum Wasser durch, dann läuft die Pumpe fast trocken.
+- **Tank leer werden lassen vermeiden.** Bürstenlose Tauchpumpen werden vom Wasser gekühlt und geschmiert.
+- **Vor dem Frost** die Pumpen herausnehmen, den Tank leeren und spülen.
+
+**Wassermenge einstellen:** Jede Pumpe einmal 8 s in einen Messbecher laufen lassen.
+Dann `PUMP_SECONDS` in `config.h` an die Kübelgröße anpassen, typisch sind 5–20 s.
 
 ## Software einrichten
 
