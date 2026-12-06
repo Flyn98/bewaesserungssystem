@@ -257,10 +257,10 @@ function S6(){
 }
 
 function S7(){
-  const r=[['-G1:+','-T1:PV+','PV+','2,5 mm²','rot','2'],['-G1:−','-T1:PV−','PV−','2,5 mm²','schwarz','2'],['-T1:BAT+','-F1','BAT+','2,5 mm²','rot','2'],['-F1','-G2:+','BAT+','2,5 mm²','rot','2'],['-T1:BAT−','-G2:−','BAT−','2,5 mm²','schwarz','2'],
-    ['-T1:LOAD+','-F2','L+','1,5 mm²','rot','2'],['-F2','-X1:1','L+','1,5 mm²','rot','2'],['-T1:LOAD−','-X1:2','M','1,5 mm²','schwarz','2'],['-X1:1','-T2:IN+','L+','0,75 mm²','rot','2'],['-X1:2','-T2:IN−','M','0,75 mm²','schwarz','2'],
+  const r=[['-G1:+','-T1:PV+','PV+','2 × 2,5 mm² (Ader 1)','rot','2'],['-G1:−','-T1:PV−','PV−','2 × 2,5 mm² (Ader 2)','schwarz','2'],['-T1:BAT+','-F1','BAT+','1 × 2,5 mm² (1 Ader)','rot','2'],['-F1','-G2:+','BAT+','1 × 2,5 mm² (1 Ader)','rot','2'],['-T1:BAT−','-G2:−','BAT−','1 × 2,5 mm² (1 Ader)','schwarz','2'],
+    ['-T1:LOAD+','-F2','L+','1 × 1,5 mm² (1 Ader)','rot','2'],['-F2','-X1:1','L+','1 × 1,5 mm² (1 Ader)','rot','2'],['-T1:LOAD−','-X1:2','M','1 × 1,5 mm² (1 Ader)','schwarz','2'],['-X1:1','-T2:IN+','L+','0,75 mm²','rot','2'],['-X1:2','-T2:IN−','M','0,75 mm²','schwarz','2'],
     ['-X1:1','-R1','L+','0,25 mm²','rot','2'],['-R1 / -R2','-A1:GPIO36','BAT_SENSE','0,25 mm²','gelb','2, 3'],['-R2','-X1:2','M','0,25 mm²','schwarz','2'],['-T2:OUT+','-A1:VIN','+5V','0,5 mm²','rot','2, 3'],['-T2:OUT−','-A1:GND','M','0,5 mm²','schwarz','2, 3'],
-    ['-X1:1','-A2:VIN+','L+','1,5 mm²','rot','4'],['-X1:2','-A2:VIN−','M','1,5 mm²','schwarz','4'],['-X1:1','-X2:1 / 3 / 5 / 7 (WAGO)','L+ (Pumpe +)','0,75 mm²','rot','4'],['-X2:2 / 4 / 6 / 8 (WAGO)','-A2:OUT1− … OUT4−','Pumpe −','0,75 mm²','schwarz','4'],
+    ['-X1:1','-A2:VIN+','L+','1 × 1,5 mm² (1 Ader)','rot','4'],['-X1:2','-A2:VIN−','M','1 × 1,5 mm² (1 Ader)','schwarz','4'],['-X1:1','-X2:1 / 3 / 5 / 7 (WAGO)','L+ (Pumpe +)','0,75 mm²','rot','4'],['-X2:2 / 4 / 6 / 8 (WAGO)','-A2:OUT1− … OUT4−','Pumpe −','0,75 mm²','schwarz','4'],
     ['-X2:1 … 8 (WAGO)','-M1 … -M4','Pumpenader','0,75 mm²','rot / schwarz','4'],['-X2:1 / 3 / 5 / 7 (WAGO)','-V1 … -V4 Strich (Kathode)','Freilaufdiode','Diodenbein geklemmt','–','4'],['-X2:2 / 4 / 6 / 8 (WAGO)','-V1 … -V4 Anode','Freilaufdiode','Diodenbein geklemmt','–','4']]
    .concat(GP_P.map((g,i)=>[`-A1:GPIO${g}`,`-A2:IN${i+1}`,'PUMPE_'+(i+1),'0,25 mm²','grün','3, 4']))
    .concat([['-A1:GND','-A2:GND','M','0,25 mm²','schwarz','3, 4'],['-A2:IN1 … IN4','-R3 … -R6 → M','Pull-down','0,25 mm²','–','4'],['-A1:GPIO21','-B1 … -B4:VCC','SENSOR_VCC','0,25 mm²','rot','3, 5'],['-A1:GND','-B1 … -B4:GND','M','0,25 mm²','schwarz','3, 5']])
@@ -278,7 +278,7 @@ function S8(){
     ['-X2:1 … 8','8','Verbindungsklemme','WAGO 221-413 (3 Leiter), 2 pro Pumpe','4'],['-B1 … -B4','4','Bodenfeuchtesensor','kapazitiv, DFRobot Gravity SEN0193 (3,3–5,5 V)','5'],['-P1','1','E-Paper-Modul','Waveshare 2,9″ V2, 296 × 128, schwarz/weiß','5'],
     ['–','1','Gehäuse','IP65, mit Kabelverschraubungen','–'],['–','1','Wassertank','mit lichtdichtem Deckel, 30–60 L','–'],['–','4','Netzbeutel / Filterbeutel','je einer um jede Pumpe, gegen Dreck','–'],['–','4','Schlauch','passend zum Pumpenausgang, offenes Ende im Kübel','–'],
     ['–','4','Sensorkabel','LiYCY 3 × 0,25 mm², geschirmt (Schirm an G), Weg zum Kübel + 0,5 m','5, 7'],['–','n. B.','Pumpen-Verlängerung','H05RN-F 2 × 0,75 mm², nur falls das Pumpenkabel nicht reicht','4, 7'],
-    ['–','je 1 m','Leitung Akku / Regler','2,5 mm² rot + schwarz, Ringkabelschuhe passend zum Akkupol','2, 7'],['–','je 1 m','Leitung LOAD','1,5 mm² rot + schwarz','2, 7'],['–','1','Solarkabel','2 × 2,5 mm² oder MC4-Verlängerung mit offenem Ende','2, 7'],
+    ['–','je 1 m','Leitung Akku / Regler','2 Einzeladern H07V-K 1 × 2,5 mm², rot + schwarz, Ringkabelschuhe passend zum Akkupol','2, 7'],['–','je 1 m','Leitung LOAD','2 Einzeladern H07V-K 1 × 1,5 mm², rot + schwarz','2, 7'],['–','1','Solarkabel','2 × 2,5 mm² (2 Adern in einem Mantel) oder MC4-Verlängerung 1 × 4 mm² (Einzeladern rot + schwarz) mit offenem Ende','2, 7'],
     ['–','1','Aderendhülsen-Set + Crimpzange','für alle Schraubklemmen','–'],['–','n. B.','Abzweigdose IP65','für Verlängerungen mit WAGO 221, außerhalb des Tanks','–'],['–','ca. 10','Kabelverschraubung','M16, eine pro Kabel ins Gehäuse','–']];
   return htmlSheet(8,'Stückliste','Sortiert nach Betriebsmittelkennzeichen.',table(['Pos.','BMK','Anz.','Benennung','Typ / Daten','Blatt'],r.map((x,i)=>[i+1].concat(x)),[0,1]));
 }
