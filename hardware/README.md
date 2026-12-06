@@ -18,6 +18,8 @@ Sie ersetzt das MOSFET-Modul, den Spannungsregler, die WAGO-Klemmen und die Kabe
 
 ## Was auf der Platine ist
 
+Ausführliche Erklärung jedes Bauteils und welches ESP32-Board passt: [BAUTEILE.md](BAUTEILE.md).
+
 | Block | Bauteile | Funktion |
 |---|---|---|
 | Eingang 12 V | J1, C10, D5 (SS34) | Akku/Laderegler-LOAD anschließen; D5 schützt die Elektronik vor Verpolung |
