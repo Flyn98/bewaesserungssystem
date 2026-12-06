@@ -24,7 +24,7 @@ Mit der Platine entfallen in der Stückliste: MOSFET-Modul, Step-down-Wandler, W
 | WAGO 221-413 (3 Leiter) | 8 | 2 pro Pumpe: Zuleitung + Pumpenader + Diodenbein, kein Löten |
 | Waveshare 2,9″ e-Paper Module V2 (296×128, s/w), Art.-Nr. 12956 | 1 | Nicht „(B)“ (dreifarbig), nicht „Raw“. Anderes Modell → `src/display.cpp` anpassen |
 | Solarmodul 20 W mono, 12 V | 1 | z. B. Offgridtec 20 W MONO (Art.-Nr. 3-01-001560): Vmp 20 V, Voc 24 V, 42 × 36 cm. Nach Süden, steil (~60°), schattenfrei. Im Dezember/Januar kann das System bei langem Grau pausieren, es läuft danach von selbst wieder an |
-| Solarkabel 2 × 2,5 mm² | 1 | Falls am Modul kein Kabel dran ist, z. B. mit Aderendhülsen für den Regler |
+| Solarkabel 2 × 2,5 mm² | 1 | Falls am Modul kein Kabel dran ist, z. B. mit Aderendhülsen für den Regler. Hat das Modul MC4-Stecker: MC4-Verlängerung mit einem offenen Ende |
 | Victron SmartSolar MPPT 75/10 | 1 | Der Load-Ausgang schaltet bei leerem Akku automatisch ab |
 | LiFePO4-Akku 12,8 V mit BMS | 1 | z. B. Offgridtec 12/18 (18 Ah, Art.-Nr. 2-01-020670). Verbrauch ca. 0,8 Ah/Tag (ESP32-Board ~0,35 Ah + Victron-Eigenverbrauch ~0,45 Ah), reicht ohne Sonne ca. 3 Wochen |
 | Step-down-Wandler 12 V → 5 V | 1 | Versorgt den ESP32 über den 5V/VIN-Pin |
@@ -35,6 +35,13 @@ Mit der Platine entfallen in der Stückliste: MOSFET-Modul, Step-down-Wandler, W
 | Wassertank mit **lichtdichtem Deckel** | 1 | Regentonne oder Kanister, 30–60 L |
 | Netzbeutel / Filterbeutel für Pumpen | 4 | Teichpumpen-Filterbeutel oder feines Netz, siehe [Wassertank und Pumpen](#wassertank-und-pumpen) |
 | Schlauch | 4 Stränge | Durchmesser passend zum Pumpenausgang (meist 8 mm), offenes Ende im Kübel, **keine** feinen Tropfer |
+| Sensorkabel LiYCY 3 × 0,25 mm² (geschirmt) | 4 Stück | Je Kübel eins: Weg Gehäuse ↔ Kübel + 0,5 m, siehe [Kabel](#kabel-und-verlängerungen) |
+| Gummikabel H05RN-F 2 × 0,75 mm² | nach Bedarf | Nur falls das Pumpenkabel (meist ca. 1 m) nicht bis zum Gehäuse reicht |
+| Kabel 2,5 mm² rot + schwarz | je ca. 1 m | Akku ↔ Regler, mit Ringkabelschuhen passend zur Polschraube des Akkus |
+| Kabel 1,5 mm² rot + schwarz | je ca. 1 m | LOAD des Reglers → Platine (J1) |
+| Aderendhülsen-Set + Crimpzange | 1 | Für alle Kabelenden an Schraubklemmen, Quetschen statt Löten |
+| Abzweigdose IP65 + WAGO 221 | nach Bedarf | Für Verlängerungsstellen, **außerhalb** des Tanks |
+| Kabelverschraubungen M16 | ca. 10 | Eine pro Kabel ins Gehäuse |
 
 ## Verdrahtung
 
@@ -86,6 +93,24 @@ Mit den empfohlenen Pumpen (max. 0,4 A) passen -F1 3 A und -F2 2 A.
 - Die Masse (GND) von ESP32, Step-down, MOSFET-Modul und Akku muss verbunden sein.
 - Ohne Pull-down-Widerstände an den MOSFET-Eingängen können die Pumpen beim Einschalten kurz anlaufen.
 - Der ADC-Pin darf nie mehr als 3,3 V sehen. Mit 100k/22k ergibt ein voller Akku (14,6 V) etwa 2,6 V.
+
+## Kabel und Verlängerungen
+
+| Verbindung | Kabel | Hinweis |
+|---|---|---|
+| Sensoren → Platine (J6–J9) | LiYCY 3 × 0,25 mm², geschirmt | Pro Kübel ein eigenes Kabel. Den Schirm nur auf der Platinenseite mit an **G** klemmen |
+| Pumpen → Platine (J2–J5) | H05RN-F 2 × 0,75 mm² | 0,4 A: auf 10 m nur ca. 0,2 V Verlust, reicht bis ca. 15 m |
+| Akku ↔ Victron (mit -F1) | 2,5 mm² | So kurz wie möglich |
+| Victron LOAD → Platine J1 (mit -F2) | 1,5 mm² | Die Schraubklemmen der Platine nehmen bis 2,5 mm² |
+| Solarmodul → Victron | Solarkabel 2,5 oder 4 mm² | |
+| Display | **nicht verlängern** | Mitgeliefertes Kabel (ca. 20 cm). Über 30–50 cm wird die Datenleitung unzuverlässig, Display in den Gehäusedeckel |
+
+- **Länge:** den echten Kabelweg messen (am Boden, an der Wand), nicht die Luftlinie, plus ca. 0,5 m Reserve.
+- **Verbinden ohne Löten:** Aderendhülsen an alle Enden, Verlängerungen mit WAGO 221 in einer Abzweigdose IP65.
+  Die Verbindung zur Pumpe liegt außerhalb des Tanks, über dem Rand, **nie im Wasser**.
+- Sensor- und Pumpenkabel nicht im selben Mantel führen, sonst stört das Pumpen die Messung.
+- PVC-Kabel (LiYCY) werden in der Sonne mit den Jahren spröde: draußen in ein Kabelschutzrohr oder in den Schatten.
+- Die Sensoren erst **mit** der fertigen Verlängerung kalibrieren (siehe [Sensoren kalibrieren](#sensoren-kalibrieren-einmalig)).
 
 ## Wassertank und Pumpen
 
