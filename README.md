@@ -41,7 +41,11 @@ Mit der Platine entfallen in der Stückliste: MOSFET-Modul, Step-down-Wandler, W
 | Einzelader H07V-K 1 × 1,5 mm² (1 Ader), rot + schwarz | je ca. 1 m | LOAD des Reglers → Platine (J1) |
 | Aderendhülsen-Set + Crimpzange | 1 | Für alle Kabelenden an Schraubklemmen, Quetschen statt Löten |
 | Abzweigdose IP65 + WAGO 221 | nach Bedarf | Für Verlängerungsstellen, **außerhalb** des Tanks |
-| Box IKEA SAMLA 22 l, transparent (Art.-Nr. 801.029.76) + Deckel (904.550.86) | 1 | 39 × 28 × 28 cm, ca. 6 €. Akku, Victron, Platine und Sicherungen passen hinein, das Display sieht man durch die Wand. Nicht wasserdicht: **unter ein Dach** stellen, siehe [Gehäuse](#gehäuse) |
+| Box IKEA SAMLA 22 l, transparent (Art.-Nr. 801.029.76) + Deckel (904.550.86) | 1 | 39 × 28 × 28 cm, ca. 6 €. Akku, Victron, Platine und Sicherungen passen hinein, das Display sieht man durch die Wand. Nicht wasserdicht, steht im **Gewächshaus**, siehe [Gehäuse](#gehäuse) |
+| Kabelverschraubungen M12 / M16 | 9–10 | Optional, mit großen Unterlegscheiben. Größe nach Kabeldurchmesser, siehe [Gehäuse](#gehäuse) |
+| Schutzlack, z. B. Kontakt Chemie „Plastik 70“ (Spray) | 1 | Gegen Kondenswasser auf der Platine, Stecker und Klemmen vorher abkleben |
+| Polfett | 1 | Für Akkupole und Kabelschuhe, gegen Korrosion |
+| Min/Max-Thermometer | 1 | Optional: ein paar Tage in die Box legen, um die Temperatur im Gewächshaus zu prüfen |
 
 ## Verdrahtung
 
@@ -115,6 +119,7 @@ Mit den empfohlenen Pumpen (max. 0,4 A) passen -F1 3 A und -F2 2 A.
 ## Gehäuse
 
 Das System läuft nur **von April bis September**. Dafür reicht eine durchsichtige Kunststoffbox: IKEA SAMLA 22 l mit Deckel (39 × 28 × 28 cm).
+Die Box steht **im Gewächshaus**, dort ist sie vor Regen geschützt. Dafür gibt es Kondenswasser und Hitze, siehe [Im Gewächshaus](#im-gewächshaus).
 
 ```
           Deckel oben
@@ -129,12 +134,45 @@ Das System läuft nur **von April bis September**. Dafür reicht eine durchsicht
       Kabellöcher unten in der Seitenwand, 1 Loch im Boden zum Ablaufen
 ```
 
-- **Regen:** Die Box ist nicht dicht. Sie gehört **unter ein Dach**: Dachüberstand, Gartenhaus, unter eine Bank oder unter ein Brett als Regenschutz.
+- **Regen:** Die Box ist nicht dicht. Im Gewächshaus ist das kein Problem. Steht sie doch einmal draußen, muss sie **unter ein Dach**.
   Auf zwei Ziegelsteine stellen, damit sie nicht im Wasser steht.
 - **Kabel** durch gebohrte Löcher **unten** in der Seitenwand führen (Stufenbohrer), dann läuft kein Wasser an den Kabeln hinein.
-  Kabelverschraubungen M16 sind möglich, aber nicht nötig.
+  Mit Kabelverschraubungen wird es sauberer (9 Stück, mit MC4-Einzeladern 10). An einer glatten Stelle ohne Rippen bohren und
+  innen und außen eine große Unterlegscheibe unterlegen, die Wand ist dünn. Der Kabeldurchmesser muss in den Klemmbereich passen:
+
+  | Kabel | Durchmesser ca. | Verschraubung |
+  |---|---|---|
+  | Sensorkabel LiYCY 3 × 0,25 mm² | 5–6 mm | M12 oder M16 |
+  | Pumpenkabel H05RN-F 2 × 0,75 mm² | 6–8 mm | M16 |
+  | Solarkabel 2 × 2,5 mm² (2 Adern in einem Mantel) | 8–10 mm | M16 oder M20 |
+  | Solarkabel 2 Einzeladern 1 × 4 mm² (MC4) | je 5–6 mm | 2 × M12 |
 - **Schatten:** In der Sonne wird es in der Box schnell über 45 °C, das schadet dem Akku. Polypropylen wird in der Sonne außerdem spröde.
 - Victron und Platine mit kurzen Schrauben oder doppelseitigem Montageband an die Wand, den Akku mit einem Klettband sichern.
+
+### Im Gewächshaus
+
+**Kondenswasser:** Nachts kühlt es ab, morgens ist die Luft feucht, und kalte Teile beschlagen. Der schlafende ESP32 wärmt sich nicht selbst.
+
+- Den Deckel **nicht abdichten**. Feuchte Luft muss auch wieder hinaus können. Kabelverschraubungen sind in Ordnung.
+- Ein Ablaufloch (ca. 5 mm) im Boden lassen.
+- Die Platine **senkrecht** an die Wand, damit Tropfen ablaufen.
+- **Schutzlack** auf die Platine sprühen (z. B. Kontakt Chemie „Plastik 70“). Vorher Schraubklemmen, ESP32-Buchsenleisten und Display-Stecker mit Klebeband abdecken.
+- **Polfett** auf die Akkupole und die Kabelschuhe, gegen Korrosion.
+- Nicht neben den Gießschlauch oder dahin, wo gesprüht wird.
+- Silicagel hilft in einer Box mit losem Deckel kaum, es ist nach wenigen Tagen voll.
+
+**Hitze:** Im Sommer wird es im Gewächshaus schnell 45–50 °C warm.
+
+| Teil | verträgt bis ca. |
+|---|---|
+| LiFePO4-Akku, Laden | 45 °C, darüber schaltet das BMS ab oder er altert schnell |
+| E-Paper-Display | 50 °C |
+| ESP32, Victron | 60 °C und mehr, unkritisch |
+
+- Die Box **unter einen Tisch** stellen, im Schatten und auf Ziegelsteinen. Unten ist es am kühlsten, oben unter dem Dach am heißesten.
+- Ein weißes Tuch oder Alufolie über die Box legen. Die Seite mit dem Display bleibt frei.
+- Für ein paar Tage ein **Min/Max-Thermometer** in die Box legen. Wird es regelmäßig über 45 °C, die Box besser **draußen an die Nordseite** unter ein Dach hängen und die Kabel ins Gewächshaus führen.
+- Das **Solarmodul gehört nach draußen**. Hinter Glas oder Folie liefert es deutlich weniger, und Hitze senkt die Leistung zusätzlich.
 
 ### Winterpause (Oktober bis März)
 
