@@ -27,7 +27,7 @@ Ausführliche Erklärung jedes Bauteils und welches ESP32-Board passt: [BAUTEILE
 | Akkumessung | R13 100k, R14 22k, C5 | 12 V → max. 2,6 V an GPIO36, passt zu `BATTERY_DIVIDER` in `config.h` |
 | 4 Pumpenkanäle | Q1–Q4 AO3400A, D1–D4 SS34, R1–R8, LED D6–D9 | Low-Side-Schalter, Freilaufdiode, grüne LED leuchtet, wenn die Pumpe läuft |
 | 4 Sensoren | J6–J9, R15–R18 1k, C6–C9 100 nF | Klemme V / G / S; Versorgung über GPIO21, Filter vor dem ADC |
-| Display | J10 (Stiftleiste 1×8) | Waveshare 2,9″ V2 mit dem mitgelieferten Kabel |
+| Display | J10 (Stiftleiste 1×9) | Waveshare 2,9″ V2 mit dem mitgelieferten Kabel. Pin 9 **PWR** liegt fest an 3,3 V, für neuere Module mit 9-adrigem Kabel. Bei 8 Adern bleibt er frei |
 | ESP32 | J11, J12 (Buchsenleisten 1×15) | DevKit V1 30 Pins aufstecken, USB zeigt nach rechts |
 
 Die Pinbelegung ist dieselbe wie in `include/config.h`, an der Firmware ändert sich nichts.
@@ -52,7 +52,7 @@ Die Sicherungen F1 (3 A) und F2 (2 A) bleiben wie im Schaltplan **außerhalb** d
 3. `bewaesserung_bom.csv` als BOM und `bewaesserung_cpl.csv` als CPL hochladen.
 4. Im BOM-Schritt sind die LCSC-Nummern schon eingetragen. Für folgende Teile selbst ein Bauteil auswählen oder sie abwählen und selbst stecken:
    - **J11, J12** Buchsenleiste 1×15, 2,54 mm (Female Header)
-   - **J10** Stiftleiste 1×8, 2,54 mm
+   - **J10** Stiftleiste 1×9, 2,54 mm
    - Die Schraubklemmen J1–J9 (KF301) sind Durchsteckteile. JLCPCB lötet sie mit, wenn du *Through-hole* zulässt (kostet etwas Aufpreis).
 5. **In der Bestückungs-Vorschau die Drehung kontrollieren**, vor allem bei D1–D5 (Strich = Kathode), den LEDs D6–D9, Q1–Q4 und U1.
    Steht ein Teil falsch, kannst du es dort direkt drehen.

@@ -58,7 +58,7 @@ Die Versorgung **V** kommt von GPIO21. Die Sensoren sind also nur während der M
 
 | Teil | Wofür |
 |---|---|
-| **J10** | Stiftleiste 8-polig für das Waveshare-Kabel (Belegung steht aufgedruckt) |
+| **J10** | Stiftleiste 9-polig für das Waveshare-Kabel (Belegung steht aufgedruckt). Pin 9 **PWR** ist fest mit 3,3 V verbunden, für neuere Displays mit 9-adrigem Kabel. Hat dein Kabel nur 8 Adern, bleibt PWR einfach frei |
 | **J11, J12** | Buchsenleisten 15-polig: ESP32 DevKit wird eingesteckt und ist leicht tauschbar |
 
 ## 7. Sonstiges

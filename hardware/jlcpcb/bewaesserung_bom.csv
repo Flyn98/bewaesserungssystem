@@ -5,7 +5,7 @@ Comment,Designator,Footprint,LCSC Part #,Hersteller-Teil
 SS34,"D1,D2,D3,D4,D5",D_SMA,C8678,SS34
 grün,"D6,D7,D8,D9",LED_0603_1608Metric,C965804,XL-1608UGC-04
 12V IN,J1,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,C474881,KF301-5.0-2P
-DISPLAY,J10,PinHeader_1x08_P2.54mm_Vertical,,"Stiftleiste 1x8 2,54 mm"
+DISPLAY,J10,PinHeader_1x09_P2.54mm_Vertical,,"Stiftleiste 1x9 2,54 mm"
 ESP32 EN..VIN,J11,PinSocket_1x15_P2.54mm_Vertical,,"Buchsenleiste 1x15 2,54 mm"
 ESP32 D23..3V3,J12,PinSocket_1x15_P2.54mm_Vertical,,"Buchsenleiste 1x15 2,54 mm"
 PUMPE 1,J2,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,C474881,KF301-5.0-2P

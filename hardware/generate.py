@@ -20,6 +20,7 @@ import copy, csv, json, os, re, shutil, subprocess, sys, uuid, zipfile
 DEVKIT_ROW_SPACING = 25.4
 
 BOARD_W, BOARD_H = 100.0, 80.0
+J10_X = 76.46  # Display-Stiftleiste, Pin 1 (9 Pins bis x = 96,78)
 BX, BY = 100.0, 100.0  # Lage der Platine im KiCad-Koordinatensystem
 
 KICAD = r"C:\Users\rathe\AppData\Local\Programs\KiCad\10.0"
@@ -99,9 +100,10 @@ for i in range(4):
     C(f"C{n+5}", "100nF", f"FEUCHTE_{n}", "GND", (x0 + 8, 64.5, 0))
 
 # --- Display ------------------------------------------------------------------
-EPD = ["+3V3", "GND", "EPD_DIN", "EPD_CLK", "EPD_CS", "EPD_DC", "EPD_RST", "EPD_BUSY"]
-part("J10", "Connector_Generic:Conn_01x08", "DISPLAY", "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical", "",
-     {str(k + 1): EPD[k] for k in range(8)}, (79, 66, 90), "Stiftleiste 1x8 2,54 mm")
+# Pin 9 = PWR (neuere Waveshare-Module, Rev 2.3): laut Waveshare fest an 3,3 V. Bei 8-adrigem Kabel bleibt er frei.
+EPD = ["+3V3", "GND", "EPD_DIN", "EPD_CLK", "EPD_CS", "EPD_DC", "EPD_RST", "EPD_BUSY", "+3V3"]
+part("J10", "Connector_Generic:Conn_01x09", "DISPLAY", "Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical", "",
+     {str(k + 1): EPD[k] for k in range(9)}, (J10_X, 66, 90), "Stiftleiste 1x9 2,54 mm")
 
 # --- ESP32 DevKit V1 (30 Pins), USB zeigt nach rechts ---------------------------
 # J11 = Pinreihe EN ... VIN, J12 = Pinreihe D23 ... 3V3 (jeweils von der Antenne zum USB)
@@ -299,7 +301,7 @@ def build_schematic():
         (152.4, 38.1, "4 Pumpenkanäle: AO3400A Low-Side, SS34 Freilaufdiode, LED zeigt 'Pumpe an'"),
         (152.4, 180.34, "4 Bodenfeuchtesensoren (kapazitiv), 1k/100nF Filter"),
         (419.1, 38.1, "ESP32 DevKit V1 (30 Pins), gesteckt. J11: EN..VIN, J12: D23..3V3"),
-        (419.1, 180.34, "E-Paper Waveshare 2,9 Zoll V2 (VCC GND DIN CLK CS DC RST BUSY)"),
+        (419.1, 180.34, "E-Paper Waveshare 2,9 Zoll V2 (VCC GND DIN CLK CS DC RST BUSY PWR), PWR an 3V3"),
     ]
     for (x, y, t) in notes:
         body.append(["text", q(t), ["exclude_from_sim", "no"], ["at", x, y, 0], ["effects", ["font", ["size", 2, 2]], ["justify", "left", "bottom"]], ["uuid", q(uid("note", t))]])
@@ -418,9 +420,9 @@ def build_pcb():
         txt(f"J{i+2} PUMPE {i+1}  +  -", 28.5 + 18 * i, 1.6, 0.9)
     for i in range(4):
         txt(f"SENSOR {i+1}: V  G  S", 16 + 17.5 * i, 78.6, 0.9)
-    txt("DISPLAY", 76, 66, 0.8, rot=90)
-    for k, t in enumerate(["VCC", "GND", "DIN", "CLK", "CS", "DC", "RST", "BUSY"]):
-        txt(t, 79 + 2.54 * k, 61.3, 0.8, rot=90)
+    txt("DISPLAY", J10_X - 3, 66, 0.8, rot=90)
+    for k, t in enumerate(["VCC", "GND", "DIN", "CLK", "CS", "DC", "RST", "BUSY", "PWR"]):
+        txt(t, J10_X + 2.54 * k, 61.3, 0.8, rot=90)
     txt("ESP32 DevKit V1 hier aufstecken  (USB ->)", 73, 42.7, 1.0)
     txt("Bewaesserung v1.0", 22, 50, 1.2)
     # GND-Flächen oben und unten

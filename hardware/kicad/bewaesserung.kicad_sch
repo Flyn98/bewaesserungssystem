@@ -292,7 +292,7 @@
 			(embedded_fonts no)
 		)
 		(symbol
-			"Connector_Generic:Conn_01x08"
+			"Connector_Generic:Conn_01x09"
 			(pin_names (offset 1.016) (hide yes))
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -302,14 +302,14 @@
 			(property
 				"Reference"
 				"J"
-				(at 0 10.16 0)
+				(at 0 12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects (font (size 1.27 1.27)))
 			)
 			(property
 				"Value"
-				"Conn_01x08"
+				"Conn_01x09"
 				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -335,7 +335,7 @@
 			)
 			(property
 				"Description"
-				"Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				"Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -361,12 +361,18 @@
 				(effects (font (size 1.27 1.27)))
 			)
 			(symbol
-				"Conn_01x08_1_1"
+				"Conn_01x09_1_1"
 				(rectangle
-					(start -1.27 8.89)
+					(start -1.27 11.43)
 					(end 1.27 -11.43)
 					(stroke (width 0.254) (type default))
 					(fill (type background))
+				)
+				(rectangle
+					(start -1.27 10.287)
+					(end 0 10.033)
+					(stroke (width 0.1524) (type default))
+					(fill (type none))
 				)
 				(rectangle
 					(start -1.27 7.747)
@@ -419,7 +425,7 @@
 				(pin
 					passive
 					line
-					(at -5.08 7.62 0)
+					(at -5.08 10.16 0)
 					(length 3.81)
 					(name "Pin_1" (effects (font (size 1.27 1.27))))
 					(number "1" (effects (font (size 1.27 1.27))))
@@ -427,7 +433,7 @@
 				(pin
 					passive
 					line
-					(at -5.08 5.08 0)
+					(at -5.08 7.62 0)
 					(length 3.81)
 					(name "Pin_2" (effects (font (size 1.27 1.27))))
 					(number "2" (effects (font (size 1.27 1.27))))
@@ -435,7 +441,7 @@
 				(pin
 					passive
 					line
-					(at -5.08 2.54 0)
+					(at -5.08 5.08 0)
 					(length 3.81)
 					(name "Pin_3" (effects (font (size 1.27 1.27))))
 					(number "3" (effects (font (size 1.27 1.27))))
@@ -443,7 +449,7 @@
 				(pin
 					passive
 					line
-					(at -5.08 0 0)
+					(at -5.08 2.54 0)
 					(length 3.81)
 					(name "Pin_4" (effects (font (size 1.27 1.27))))
 					(number "4" (effects (font (size 1.27 1.27))))
@@ -451,7 +457,7 @@
 				(pin
 					passive
 					line
-					(at -5.08 -2.54 0)
+					(at -5.08 0 0)
 					(length 3.81)
 					(name "Pin_5" (effects (font (size 1.27 1.27))))
 					(number "5" (effects (font (size 1.27 1.27))))
@@ -459,7 +465,7 @@
 				(pin
 					passive
 					line
-					(at -5.08 -5.08 0)
+					(at -5.08 -2.54 0)
 					(length 3.81)
 					(name "Pin_6" (effects (font (size 1.27 1.27))))
 					(number "6" (effects (font (size 1.27 1.27))))
@@ -467,7 +473,7 @@
 				(pin
 					passive
 					line
-					(at -5.08 -7.62 0)
+					(at -5.08 -5.08 0)
 					(length 3.81)
 					(name "Pin_7" (effects (font (size 1.27 1.27))))
 					(number "7" (effects (font (size 1.27 1.27))))
@@ -475,10 +481,18 @@
 				(pin
 					passive
 					line
-					(at -5.08 -10.16 0)
+					(at -5.08 -7.62 0)
 					(length 3.81)
 					(name "Pin_8" (effects (font (size 1.27 1.27))))
 					(number "8" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					passive
+					line
+					(at -5.08 -10.16 0)
+					(length 3.81)
+					(name "Pin_9" (effects (font (size 1.27 1.27))))
+					(number "9" (effects (font (size 1.27 1.27))))
 				)
 			)
 			(embedded_fonts no)
@@ -5783,7 +5797,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x08")
+		(lib_id "Connector_Generic:Conn_01x09")
 		(at 419.1 190.5 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5795,7 +5809,7 @@
 		(property "Value" "DISPLAY" (at 421.64 196.85 0) (effects (font (size 1.27 1.27))))
 		(property
 			"Footprint"
-			"Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
+			"Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical"
 			(at 419.1 190.5 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5813,7 +5827,7 @@
 		)
 		(property
 			"MPN"
-			"Stiftleiste 1x8 2,54 mm"
+			"Stiftleiste 1x9 2,54 mm"
 			(at 419.1 190.5 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5825,6 +5839,7 @@
 		(pin "6" (uuid "48217b2a-45ce-52bc-ad6b-cd9afc543f5d"))
 		(pin "7" (uuid "8fcb632a-df4a-5e9f-b596-e19c9d077783"))
 		(pin "8" (uuid "b130ed86-7cba-5fb1-b269-b292c9caf8fb"))
+		(pin "9" (uuid "99eefc7b-160f-5b80-a79b-8a6a1a618b3a"))
 		(instances
 			(project
 				"bewaesserung"
@@ -5835,10 +5850,24 @@
 	(global_label
 		"+3V3"
 		(shape passive)
-		(at 414.02 182.88 180)
+		(at 414.02 180.34 180)
 		(fields_autoplaced yes)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "50e574e0-31ea-5457-90f0-64dd18758a37")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 414.02 180.34 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 414.02 182.88 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "1e1e0f5b-1dee-54ff-8366-5448f452bf1b")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -5847,12 +5876,12 @@
 		)
 	)
 	(global_label
-		"GND"
+		"EPD_DIN"
 		(shape passive)
 		(at 414.02 185.42 180)
 		(fields_autoplaced yes)
 		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "1e1e0f5b-1dee-54ff-8366-5448f452bf1b")
+		(uuid "c605b209-225f-5c8b-9b83-60d7b1f0fa5f")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -5861,12 +5890,12 @@
 		)
 	)
 	(global_label
-		"EPD_DIN"
+		"EPD_CLK"
 		(shape passive)
 		(at 414.02 187.96 180)
 		(fields_autoplaced yes)
 		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "c605b209-225f-5c8b-9b83-60d7b1f0fa5f")
+		(uuid "609c4d37-abcb-5c7f-84a1-87b454f1135a")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -5875,12 +5904,12 @@
 		)
 	)
 	(global_label
-		"EPD_CLK"
+		"EPD_CS"
 		(shape passive)
 		(at 414.02 190.5 180)
 		(fields_autoplaced yes)
 		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "609c4d37-abcb-5c7f-84a1-87b454f1135a")
+		(uuid "a77b48bf-26c3-51c9-a5a9-47ff16825021")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -5889,12 +5918,12 @@
 		)
 	)
 	(global_label
-		"EPD_CS"
+		"EPD_DC"
 		(shape passive)
 		(at 414.02 193.04 180)
 		(fields_autoplaced yes)
 		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "a77b48bf-26c3-51c9-a5a9-47ff16825021")
+		(uuid "cc22a7fa-56c3-5927-b680-aef5df1eadc8")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -5903,12 +5932,12 @@
 		)
 	)
 	(global_label
-		"EPD_DC"
+		"EPD_RST"
 		(shape passive)
 		(at 414.02 195.58 180)
 		(fields_autoplaced yes)
 		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "cc22a7fa-56c3-5927-b680-aef5df1eadc8")
+		(uuid "8df7373d-8c73-548c-a2ee-1de35134b9b2")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -5917,12 +5946,12 @@
 		)
 	)
 	(global_label
-		"EPD_RST"
+		"EPD_BUSY"
 		(shape passive)
 		(at 414.02 198.12 180)
 		(fields_autoplaced yes)
 		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "8df7373d-8c73-548c-a2ee-1de35134b9b2")
+		(uuid "4df2fe0c-fdd0-506e-8154-00725166c76c")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -5931,12 +5960,12 @@
 		)
 	)
 	(global_label
-		"EPD_BUSY"
+		"+3V3"
 		(shape passive)
 		(at 414.02 200.66 180)
 		(fields_autoplaced yes)
 		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "4df2fe0c-fdd0-506e-8154-00725166c76c")
+		(uuid "c13399e1-69a6-5d52-8f24-2a8c4c2b1ab5")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -6623,11 +6652,11 @@
 		(uuid "9f9255da-d603-5924-ae5d-185992f7383f")
 	)
 	(text
-		"E-Paper Waveshare 2,9 Zoll V2 (VCC GND DIN CLK CS DC RST BUSY)"
+		"E-Paper Waveshare 2,9 Zoll V2 (VCC GND DIN CLK CS DC RST BUSY PWR), PWR an 3V3"
 		(exclude_from_sim no)
 		(at 419.1 180.34 0)
 		(effects (font (size 2 2)) (justify left bottom))
-		(uuid "8811f13f-989f-5d3a-8d19-31f4b659ce18")
+		(uuid "e9cc9b67-5981-5884-9391-3010aa89498f")
 	)
 	(text
 		"EN"

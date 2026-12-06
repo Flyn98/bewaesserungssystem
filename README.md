@@ -67,7 +67,7 @@ GPIO 13  ---->  MOSFET-Modul IN4  -> Pumpe 4
 
 GPIO 36 (VP) <- Mitte Spannungsteiler:  Akku+ --100k--+--22k-- GND
 
-E-Paper:  VCC 3V3 | GND | DIN 23 | CLK 18 | CS 5 | DC 17 | RST 16 | BUSY 4
+E-Paper:  VCC 3V3 | GND | DIN 23 | CLK 18 | CS 5 | DC 17 | RST 16 | BUSY 4 | PWR 3V3 (nur bei 9-adrigem Kabel)
 ```
 
 Stromversorgung:

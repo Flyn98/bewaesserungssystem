@@ -265,7 +265,7 @@ function S7(){
    .concat(GP_P.map((g,i)=>[`-A1:GPIO${g}`,`-A2:IN${i+1}`,'PUMPE_'+(i+1),'0,25 mm²','grün','3, 4']))
    .concat([['-A1:GND','-A2:GND','M','0,25 mm²','schwarz','3, 4'],['-A2:IN1 … IN4','-R3 … -R6 → M','Pull-down','0,25 mm²','–','4'],['-A1:GPIO21','-B1 … -B4:VCC','SENSOR_VCC','0,25 mm²','rot','3, 5'],['-A1:GND','-B1 … -B4:GND','M','0,25 mm²','schwarz','3, 5']])
    .concat(GP_SEN.map((g,i)=>[`-B${i+1}:AOUT`,`-A1:GPIO${g}`,'FEUCHTE_'+(i+1),'0,25 mm²','gelb','3, 5']))
-   .concat([['3V3','VCC','+3V3','grau'],['GND','GND','M','braun'],['GPIO23','DIN','EPD_DIN','blau'],['GPIO18','CLK','EPD_CLK','gelb'],['GPIO5','CS','EPD_CS','orange'],['GPIO17','DC','EPD_DC','grün'],['GPIO16','RST','EPD_RST','weiß'],['GPIO4','BUSY','EPD_BUSY','violett']]
+   .concat([['3V3','VCC','+3V3','grau'],['GND','GND','M','braun'],['GPIO23','DIN','EPD_DIN','blau'],['GPIO18','CLK','EPD_CLK','gelb'],['GPIO5','CS','EPD_CS','orange'],['GPIO17','DC','EPD_DC','grün'],['GPIO16','RST','EPD_RST','weiß'],['GPIO4','BUSY','EPD_BUSY','violett'],['3V3','PWR','+3V3 (nur bei 9-adrigem Kabel)','am Stecker prüfen']]
      .map(([a,b,sg,f])=>['-A1:'+a,'-P1:'+b,sg,'Flachbandkabel',f,'3, 5']));
   return htmlSheet(7,'Verbindungsliste','Jede Leitung mit Querschnitt und Aderfarbe. Beim Display ist es die Farbe des mitgelieferten Waveshare-Kabels, bitte am eigenen Kabel prüfen.',
     table(['Nr.','Von','Nach','Potenzial / Signal','Querschnitt','Farbe','Blatt'],r.map((x,i)=>[i+1].concat(x)),[0,1,2]));
