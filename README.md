@@ -41,9 +41,7 @@ Mit der Platine entfallen in der Stückliste: MOSFET-Modul, Step-down-Wandler, W
 | Einzelader H07V-K 1 × 1,5 mm² (1 Ader), rot + schwarz | je ca. 1 m | LOAD des Reglers → Platine (J1) |
 | Aderendhülsen-Set + Crimpzange | 1 | Für alle Kabelenden an Schraubklemmen, Quetschen statt Löten |
 | Abzweigdose IP65 + WAGO 221 | nach Bedarf | Für Verlängerungsstellen, **außerhalb** des Tanks |
-| Kabelverschraubungen M16 | ca. 10 | Eine pro Kabel ins Gehäuse |
-| Gehäuse Spelsberg TK PS 3625-16-tm (Art.-Nr. 10651201) | 1 | IP66, **transparenter Deckel** (Display sichtbar), außen 361 × 254 × 165 mm, innen ca. 150 mm tief. Akku, Victron, Platine und Sicherungen passen zusammen hinein, siehe [Gehäuse](#gehäuse) |
-| Druckausgleichselement M12 | 1 | Gegen Kondenswasser im dichten Gehäuse, unten einsetzen |
+| Box IKEA SAMLA 22 l, transparent (Art.-Nr. 801.029.76) + Deckel (904.550.86) | 1 | 39 × 28 × 28 cm, ca. 6 €. Akku, Victron, Platine und Sicherungen passen hinein, das Display sieht man durch die Wand. Nicht wasserdicht: **unter ein Dach** stellen, siehe [Gehäuse](#gehäuse) |
 
 ## Verdrahtung
 
@@ -105,7 +103,7 @@ Mit den empfohlenen Pumpen (max. 0,4 A) passen -F1 3 A und -F2 2 A.
 | Akku ↔ Victron (mit -F1) | 2 Einzeladern 1 × 2,5 mm² (rot +, schwarz −) | So kurz wie möglich |
 | Victron LOAD → Platine J1 (mit -F2) | 2 Einzeladern 1 × 1,5 mm² (rot +, schwarz −) | In eine Schraubklemme der Platine passt eine Ader bis 2,5 mm² |
 | Solarmodul → Victron | Solarkabel 2 × 2,5 mm² (2 Adern) oder 2 Einzeladern 1 × 4 mm² (rot +, schwarz −) | Bei MC4-Steckern sind es immer Einzeladern |
-| Display | **nicht verlängern** | Mitgeliefertes Kabel (ca. 20 cm). Über 30–50 cm wird die Datenleitung unzuverlässig, Display in den Gehäusedeckel |
+| Display | **nicht verlängern** | Mitgeliefertes Kabel (ca. 20 cm). Über 30–50 cm wird die Datenleitung unzuverlässig, Display direkt neben der Platine an die Boxwand |
 
 - **Länge:** den echten Kabelweg messen (am Boden, an der Wand), nicht die Luftlinie, plus ca. 0,5 m Reserve.
 - **Verbinden ohne Löten:** Aderendhülsen an alle Enden, Verlängerungen mit WAGO 221 in einer Abzweigdose IP65.
@@ -116,24 +114,34 @@ Mit den empfohlenen Pumpen (max. 0,4 A) passen -F1 3 A und -F2 2 A.
 
 ## Gehäuse
 
-Alles kommt in **ein** Gehäuse: Spelsberg TK PS 3625-16-tm, 361 × 254 × 165 mm, hochkant an die Wand.
+Das System läuft nur **von April bis September**. Dafür reicht eine durchsichtige Kunststoffbox: IKEA SAMLA 22 l mit Deckel (39 × 28 × 28 cm).
 
 ```
-   ┌───────────────────────────┐
-   │ [Victron  ]  [Platine   ] │  oben: Regler 113 × 100 mm, Platine 100 × 80 mm
-   │                           │
-   │  F1   F2                  │
-   │ ┌───────────┐             │
-   │ │   Akku    │             │  unten: Akku stehend, 181 × 77 × 170 mm
-   │ │   18 Ah   │             │
-   │ └───────────┘             │
-   └──o──o──o──o──o──o──o──o───┘  Kabelverschraubungen nur unten
+          Deckel oben
+   ┌──────────────────────────────┐
+   │ [Platine + Display]          │  Platine innen an die Seitenwand,
+   │  Display schaut nach außen   │  Display direkt dahinter (Kabel nur ca. 20 cm)
+   │                              │
+   │ [Victron]       ┌──────────┐ │  Victron an die andere Wand
+   │  F1  F2         │  Akku    │ │  Akku stehend auf dem Boden, 181 × 77 × 170 mm
+   │                 │  18 Ah   │ │
+   └──o──o──o──o─────┴──────────┴─┘
+      Kabellöcher unten in der Seitenwand, 1 Loch im Boden zum Ablaufen
 ```
 
-- **Display** auf Abstandsbolzen dicht hinter den transparenten Deckel setzen. Das Waveshare-Kabel ist nur ca. 20 cm lang, also Platine und Display nah beieinander.
-- **Im Schatten** aufhängen: Im durchsichtigen Gehäuse wird es in der Sonne schnell über 45 °C, das schadet dem Akku.
-- **Frost:** LiFePO4 darf unter 0 °C nicht geladen werden. In VictronConnect die Ladesperre bei niedriger Temperatur prüfen und einschalten.
-- Kabel nur **von unten** einführen, dann läuft kein Wasser an den Kabeln ins Gehäuse.
+- **Regen:** Die Box ist nicht dicht. Sie gehört **unter ein Dach**: Dachüberstand, Gartenhaus, unter eine Bank oder unter ein Brett als Regenschutz.
+  Auf zwei Ziegelsteine stellen, damit sie nicht im Wasser steht.
+- **Kabel** durch gebohrte Löcher **unten** in der Seitenwand führen (Stufenbohrer), dann läuft kein Wasser an den Kabeln hinein.
+  Kabelverschraubungen M16 sind möglich, aber nicht nötig.
+- **Schatten:** In der Sonne wird es in der Box schnell über 45 °C, das schadet dem Akku. Polypropylen wird in der Sonne außerdem spröde.
+- Victron und Platine mit kurzen Schrauben oder doppelseitigem Montageband an die Wand, den Akku mit einem Klettband sichern.
+
+### Winterpause (Oktober bis März)
+
+1. Pumpen aus dem Tank nehmen, Tank leeren (Frost).
+2. **Sicherung -F1 ziehen.** Der Victron braucht sonst weiter ca. 0,45 Ah pro Tag und zieht den Akku über den Winter leer.
+3. Akku ausbauen und **im Haus** lagern, am besten halb voll (ca. 13,2 V). Einmal zur Halbzeit nachmessen.
+4. Im April: Akku einbauen, -F1 einsetzen, Pumpen zurück in die Netzbeutel, Probelauf mit EN-Taste.
 
 ## Wassertank und Pumpen
 
