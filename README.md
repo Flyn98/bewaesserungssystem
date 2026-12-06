@@ -25,7 +25,7 @@ Mit der Platine entfallen in der Stückliste: MOSFET-Modul, Step-down-Wandler, W
 | Waveshare-E-Paper 2,9″ V2 (296×128, s/w) mit SPI-Adapter | 1 | Anderes Modell → `src/display.cpp` anpassen |
 | Solarmodul 20 W | 1 | |
 | Victron SmartSolar MPPT 75/10 | 1 | Der Load-Ausgang schaltet bei leerem Akku automatisch ab |
-| LiFePO4-Akku 12,8 V mit BMS | 1 | z. B. Offgridtec 12/18 (18 Ah, Art.-Nr. 2-01-020670), reicht ohne Sonne ca. 7 Wochen |
+| LiFePO4-Akku 12,8 V mit BMS | 1 | z. B. Offgridtec 12/18 (18 Ah, Art.-Nr. 2-01-020670). Verbrauch ca. 0,8 Ah/Tag (ESP32-Board ~0,35 Ah + Victron-Eigenverbrauch ~0,45 Ah), reicht ohne Sonne ca. 3 Wochen |
 | Step-down-Wandler 12 V → 5 V | 1 | Versorgt den ESP32 über den 5V/VIN-Pin |
 | Widerstände 100 kΩ + 22 kΩ | je 1 | Spannungsteiler für die Akkumessung |
 | Widerstände 10 kΩ | 4 | Pull-down an den MOSFET-Eingängen (falls nicht auf dem Modul) |
