@@ -42,6 +42,8 @@ Mit der Platine entfallen in der Stückliste: MOSFET-Modul, Step-down-Wandler, W
 | Aderendhülsen-Set + Crimpzange | 1 | Für alle Kabelenden an Schraubklemmen, Quetschen statt Löten |
 | Abzweigdose IP65 + WAGO 221 | nach Bedarf | Für Verlängerungsstellen, **außerhalb** des Tanks |
 | Kabelverschraubungen M16 | ca. 10 | Eine pro Kabel ins Gehäuse |
+| Gehäuse Spelsberg TK PS 3625-16-tm (Art.-Nr. 10651201) | 1 | IP66, **transparenter Deckel** (Display sichtbar), außen 361 × 254 × 165 mm, innen ca. 150 mm tief. Akku, Victron, Platine und Sicherungen passen zusammen hinein, siehe [Gehäuse](#gehäuse) |
+| Druckausgleichselement M12 | 1 | Gegen Kondenswasser im dichten Gehäuse, unten einsetzen |
 
 ## Verdrahtung
 
@@ -111,6 +113,27 @@ Mit den empfohlenen Pumpen (max. 0,4 A) passen -F1 3 A und -F2 2 A.
 - Sensor- und Pumpenkabel nicht im selben Mantel führen, sonst stört das Pumpen die Messung.
 - PVC-Kabel (LiYCY) werden in der Sonne mit den Jahren spröde: draußen in ein Kabelschutzrohr oder in den Schatten.
 - Die Sensoren erst **mit** der fertigen Verlängerung kalibrieren (siehe [Sensoren kalibrieren](#sensoren-kalibrieren-einmalig)).
+
+## Gehäuse
+
+Alles kommt in **ein** Gehäuse: Spelsberg TK PS 3625-16-tm, 361 × 254 × 165 mm, hochkant an die Wand.
+
+```
+   ┌───────────────────────────┐
+   │ [Victron  ]  [Platine   ] │  oben: Regler 113 × 100 mm, Platine 100 × 80 mm
+   │                           │
+   │  F1   F2                  │
+   │ ┌───────────┐             │
+   │ │   Akku    │             │  unten: Akku stehend, 181 × 77 × 170 mm
+   │ │   18 Ah   │             │
+   │ └───────────┘             │
+   └──o──o──o──o──o──o──o──o───┘  Kabelverschraubungen nur unten
+```
+
+- **Display** auf Abstandsbolzen dicht hinter den transparenten Deckel setzen. Das Waveshare-Kabel ist nur ca. 20 cm lang, also Platine und Display nah beieinander.
+- **Im Schatten** aufhängen: Im durchsichtigen Gehäuse wird es in der Sonne schnell über 45 °C, das schadet dem Akku.
+- **Frost:** LiFePO4 darf unter 0 °C nicht geladen werden. In VictronConnect die Ladesperre bei niedriger Temperatur prüfen und einschalten.
+- Kabel nur **von unten** einführen, dann läuft kein Wasser an den Kabeln ins Gehäuse.
 
 ## Wassertank und Pumpen
 
