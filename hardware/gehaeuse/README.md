@@ -4,6 +4,11 @@
 
 Links das Unterteil (mit Platine), rechts der Deckel, so wie er gedruckt wird (Innenseite oben).
 
+![Gehäuse mit Platine](vorschau_mit_platine.png)
+
+Unterteil mit eingebauter Platine und aufgestecktem ESP32, links von vorne (Sensoren), rechts von hinten (Pumpen).
+Schraubklemmen und ESP32 sind vereinfacht als Blöcke gezeichnet. Erzeugt mit `vorschau_platine.py`.
+
 | Datei | Inhalt |
 |---|---|
 | `unterteil.stl` | Wanne mit 4 Abstandshaltern für die Platine |
