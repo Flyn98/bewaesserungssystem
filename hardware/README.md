@@ -13,6 +13,7 @@ Sie ersetzt das MOSFET-Modul, den Spannungsregler, die WAGO-Klemmen und die Kabe
 | `jlcpcb/bewaesserung_bom.csv` | Stückliste für die Bestückung (mit LCSC-Nummern) |
 | `jlcpcb/bewaesserung_cpl.csv` | Bestückungsplan (Lage und Drehung der Bauteile) |
 | `vorschau_oben.png`, `vorschau_unten.png` | 3D-Ansicht der fertigen Platine |
+| `gehaeuse/` | Gehäuse zum 3D-Drucken (Unterteil + Deckel mit Display-Fenster), siehe [gehaeuse/README.md](gehaeuse/README.md) |
 
 ![Platine oben](vorschau_oben.png)
 
@@ -22,6 +23,7 @@ Ausführliche Erklärung jedes Bauteils und welches ESP32-Board passt: [BAUTEILE
 
 | Block | Bauteile | Funktion |
 |---|---|---|
+| Schraubklemmen | J1–J9 | Die Kabeleingänge zeigen alle zum Platinenrand: J1–J5 nach oben, J6–J9 nach unten |
 | Eingang 12 V | J1, C10, D5 (SS34) | Akku/Laderegler-LOAD anschließen; D5 schützt die Elektronik vor Verpolung |
 | 5-V-Regler | U1 AP63205WU, L1 4,7 µH, C1–C4 | 12 V → 5 V für den VIN-Pin des DevKit (bis 2 A, Wirkungsgrad ~90 %) |
 | Akkumessung | R13 100k, R14 22k, C5 | 12 V → max. 2,6 V an GPIO36, passt zu `BATTERY_DIVIDER` in `config.h` |

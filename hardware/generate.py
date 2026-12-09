@@ -60,7 +60,8 @@ def R(ref, val, a, b, pos): part(ref, "Device:R", val, R0603, LCSC_R[val], {"1":
 def C(ref, val, a, b, pos, fp=C0603, lcsc="C14663"): part(ref, "Device:C", val, fp, lcsc, {"1": a, "2": b}, pos)
 
 # --- Versorgung -------------------------------------------------------------
-part("J1", "Connector:Screw_Terminal_01x02", "12V IN", TB2, "C474881", {"1": "+12V", "2": "GND"}, (11, 7, 0), "KF301-5.0-2P")
+# Obere Klemmen um 180° gedreht: Kabeleingang zeigt zum Platinenrand (oben). Pin 2 liegt links.
+part("J1", "Connector:Screw_Terminal_01x02", "12V IN", TB2, "C474881", {"1": "GND", "2": "+12V"}, (16, 7, 180), "KF301-5.0-2P")
 C("C10", "10uF", "+12V", "GND", (11, 18, 0), C1206, "C13585")
 part("D5", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA", "C8678", {"1": "VLOGIC", "2": "+12V"}, (12, 24, 180), "SS34")
 C("C1", "10uF", "VLOGIC", "GND", (12, 31, 0), C1206, "C13585")
@@ -81,7 +82,7 @@ for i in range(4):
     n = i + 1
     x0 = 26 + 18 * i
     neg = f"PUMPE{n}_NEG"
-    part(f"J{n+1}", "Connector:Screw_Terminal_01x02", f"PUMPE {n}", TB2, "C474881", {"1": "+12V", "2": neg}, (x0, 7, 0), "KF301-5.0-2P")
+    part(f"J{n+1}", "Connector:Screw_Terminal_01x02", f"PUMPE {n}", TB2, "C474881", {"1": neg, "2": "+12V"}, (x0 + 5, 7, 180), "KF301-5.0-2P")
     part(f"D{n}", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA", "C8678", {"1": "+12V", "2": neg}, (x0 + 2.5, 15, 0), "SS34")
     part(f"Q{n}", "Transistor_FET:AO3400A", "AO3400A", "Package_TO_SOT_SMD:SOT-23", "C20917",
          {"1": f"GATE{n}", "2": "GND", "3": neg}, (x0 + 2.5, 21, 90), "AO3400A")
@@ -397,7 +398,7 @@ def build_pcb():
             if n == "GND" and p["ref"] in ("J10", "J11", "J12", "U1"):  # Masse voll anbinden (Buchsen, Regler)
                 pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
         fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8))); fp.Reference().SetTextThickness(mm(0.12))
-        if p["ref"][0] == "H" or p["ref"] in ("J2", "J3", "J4", "J5", "J10"):
+        if p["ref"][0] == "H" or p["ref"] in ("J1", "J2", "J3", "J4", "J5", "J10"):
             fp.Reference().SetVisible(False)
     # DevKit-Buchsen: Pins müssen nach rechts (+x) laufen
     for ref in ("J11", "J12"):

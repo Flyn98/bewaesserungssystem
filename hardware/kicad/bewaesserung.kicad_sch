@@ -1884,7 +1884,7 @@
 		)
 	)
 	(global_label
-		"+12V"
+		"GND"
 		(shape passive)
 		(at 35.56 50.8 180)
 		(fields_autoplaced yes)
@@ -1898,7 +1898,7 @@
 		)
 	)
 	(global_label
-		"GND"
+		"+12V"
 		(shape passive)
 		(at 35.56 53.34 180)
 		(fields_autoplaced yes)
@@ -2762,7 +2762,7 @@
 		)
 	)
 	(global_label
-		"+12V"
+		"PUMPE1_NEG"
 		(shape passive)
 		(at 147.32 50.8 180)
 		(fields_autoplaced yes)
@@ -2776,7 +2776,7 @@
 		)
 	)
 	(global_label
-		"PUMPE1_NEG"
+		"+12V"
 		(shape passive)
 		(at 147.32 53.34 180)
 		(fields_autoplaced yes)
@@ -3295,7 +3295,7 @@
 		)
 	)
 	(global_label
-		"+12V"
+		"PUMPE2_NEG"
 		(shape passive)
 		(at 203.2 50.8 180)
 		(fields_autoplaced yes)
@@ -3309,7 +3309,7 @@
 		)
 	)
 	(global_label
-		"PUMPE2_NEG"
+		"+12V"
 		(shape passive)
 		(at 203.2 53.34 180)
 		(fields_autoplaced yes)
@@ -3833,7 +3833,7 @@
 		)
 	)
 	(global_label
-		"+12V"
+		"PUMPE3_NEG"
 		(shape passive)
 		(at 259.08 50.8 180)
 		(fields_autoplaced yes)
@@ -3847,7 +3847,7 @@
 		)
 	)
 	(global_label
-		"PUMPE3_NEG"
+		"+12V"
 		(shape passive)
 		(at 259.08 53.34 180)
 		(fields_autoplaced yes)
@@ -4361,7 +4361,7 @@
 		)
 	)
 	(global_label
-		"+12V"
+		"PUMPE4_NEG"
 		(shape passive)
 		(at 314.96 50.8 180)
 		(fields_autoplaced yes)
@@ -4375,7 +4375,7 @@
 		)
 	)
 	(global_label
-		"PUMPE4_NEG"
+		"+12V"
 		(shape passive)
 		(at 314.96 53.34 180)
 		(fields_autoplaced yes)
