@@ -1,8 +1,17 @@
 # Gehäuse-Variante C: belüftet, mit Schnappdeckel
 
+**Empfohlenes Gehäuse.** Diese Variante hat die Bewertung gewonnen ([BEWERTUNG.md](../BEWERTUNG.md)).
+Danach wurden die Verbesserungen aus der Bewertung eingebaut:
+
+- Haken weicher (Nase 1,0 statt 1,3 mm, 2 mm länger, Kehle an der Wurzel): Dehnung ca. 0,8 % statt 1,4 %.
+- 1,5 mm mehr Höhe über der Platine, falls das ESP32 auf höheren Buchsenleisten sitzt.
+- Klarsichtscheibe vor dem Display gehört jetzt fest dazu.
+- Beschriftung auf dem Deckel: 12V, P1–P4 hinten, S1–S4 vorne, USB rechts.
+- Befestigung über 2 Laschen außen statt Löchern unter der Platine; die Schrauben sind auch mit eingebauter Platine erreichbar.
+
 ![Teile](vorschau.png)
 
-Oben links das Unterteil, oben rechts der Deckel in Drucklage, unten links zusammengebaut,
+Oben links das Unterteil, oben rechts der Deckel in Drucklage, unten links zusammengebaut (mit Beschriftung),
 unten rechts ein Schnitt durch die linke Wand (Haken eingerastet, Tropfkante außen).
 
 ![Unterteil mit Platine](vorschau_mit_platine.png)
@@ -24,29 +33,33 @@ Im Gewächshaus sind Kondenswasser und Hitze das Problem, nicht Regen. Deshalb i
 - **Deckel ohne Werkzeug:** 4 Schnapphaken am Deckel rasten in Fenster in der linken und rechten Wand ein.
   Die Haken rechts sitzen unsymmetrisch, der Deckel passt nur richtig herum.
 - **Display** im Deckel hinter einem Fenster von 80 × 33 mm, in einem Halterahmen für das Modul
-  (89,5 × 38 mm). Im Rahmen ist 1 mm Platz für eine Klarsichtscheibe vor dem Display.
+  (89,5 × 38 mm). Davor sitzt eine Klarsichtscheibe (bis 1 mm), damit kein Kondenswasser durchs Fenster läuft.
+- **Beschriftung** vertieft auf dem Deckel über den Kabelaussparungen: „12V“, „P1“–„P4“, „S1“–„S4“, „USB“.
+  Gleiche Nummern wie auf der Platine (PUMPE 1–4 = J2–J5, SENSOR 1–4 = J6–J9).
 
 ## Außenmaße
 
 | Teil | Maß |
 |---|---|
-| Unterteil | 112 × 86 × 35,6 mm |
-| Mit Deckel | 122 × 96 × 37,6 mm |
-| Platz über der Platine | 27 mm bis zur Deckelunterseite |
+| Unterteil | 112 × 86 × 37,1 mm (mit Befestigungslaschen 132 mm breit) |
+| Mit Deckel | 122 × 96 × 39,1 mm |
+| Platz über der Platine | 28,5 mm bis zur Deckelunterseite |
 
 ## Montage
 
 1. Platine mit 4 Blechschrauben 2,9 × 9,5 mm (oder Kunststoffschrauben M3 × 8) auf die Abstandshalter (5 mm hoch) schrauben.
 2. ESP32 aufstecken, Display-Kabel auf J10 stecken.
-3. Display mit der Anzeige nach unten in den Rahmen im Deckel legen, mit doppelseitigem Klebeband oder
-   einem Tropfen Heißkleber sichern. Optional vorher eine Klarsichtscheibe (ca. 90 × 38 mm, bis 1 mm dick,
-   z. B. aus einer Verpackung oder einem Bilderrahmen) in den Rahmen legen. Dann läuft kein Wasser durch das Fenster.
+3. Zuerst die **Klarsichtscheibe** in den Rahmen im Deckel legen: 90 × 38,5 mm, 0,5–1 mm dick, PET oder Acryl
+   (z. B. aus einer Blisterverpackung, einer Prospekthülle aus PET oder dem Kunststoffglas eines Bilderrahmens, mit der Schere
+   bzw. Cutter zuschneiden). Ringsum mit einer dünnen Raupe Silikon oder transparentem Klebeband abdichten.
+   Dann das Display mit der Anzeige nach unten darauflegen und mit doppelseitigem Klebeband oder einem Tropfen Heißkleber sichern.
 4. Kabel anklemmen und von oben in die Aussparungen legen: hinten 12 V und Pumpen, vorne die Sensoren.
    Das USB-Kabel geht rechts hinaus (Aussparung 14 mm breit).
 5. Deckel aufsetzen und andrücken, bis die 4 Haken einrasten. **Abnehmen:** erst eine Seite kräftig nach oben ziehen,
    dann die andere. Die Rastfläche ist 45° schräg, die Haken geben nach.
 6. Das Gehäuse **liegend** aufstellen (Deckel oben), am besten im Schatten, z. B. unter dem Tisch.
-   Für ein Brett gibt es 2 Löcher (4,5 mm) im Boden. Senkrecht an die Wand gehängt wirkt die Belüftung nicht wie gedacht.
+   Zum Festschrauben (z. B. auf ein Brett oder den Boden der SAMLA-Box) gibt es links und rechts je eine Lasche
+   mit 4,5-mm-Loch für Schrauben bis 4 mm, am besten bei abgenommenem Deckel. Senkrecht an die Wand gehängt wirkt die Belüftung nicht wie gedacht.
 
 ## Drucken
 
@@ -65,8 +78,8 @@ Bei JLC3DP einfach beide STL-Dateien hochladen, Material nach Angebot, aber nich
 | Vorteile | Nachteile |
 |---|---|
 | Luft zieht durch, weniger Kondenswasser und Wärmestau | Staub, Insekten und Sprühnebel kommen hinein |
-| Deckel ohne Schrauben, rastet ein | Haken stehen beim Druck senkrecht, sie biegen quer zu den Schichten. Daher lang und weich ausgelegt (Dehnung ca. 1 %) |
-| Wasser von oben tropft am Deckelrand ab | Der Deckel ist flach, Wasser bleibt auf ihm stehen und kann durch das Fenster auf das Display laufen (dagegen hilft die Klarsichtscheibe) |
+| Deckel ohne Schrauben, rastet ein | Haken stehen beim Druck senkrecht, sie biegen quer zu den Schichten. Daher lang und weich ausgelegt (Dehnung ca. 0,8 %, Kehle an der Wurzel) |
+| Wasser von oben tropft am Deckelrand ab | Der Deckel ist flach, Wasser bleibt auf ihm stehen; die eingeklebte Klarsichtscheibe hält es vom Display fern |
 | Kabel liegen locker, nichts zu schrauben oder zu bohren | Größer als das Referenzgehäuse (Deckel 122 × 96 mm) |
 | Nur 2 Teile, keine Stützen | Funktioniert nur liegend wie gedacht |
 
@@ -75,24 +88,26 @@ Bei JLC3DP einfach beide STL-Dateien hochladen, Material nach Angebot, aber nich
 **Geprüft (im Skript):**
 
 - Beide STL-Dateien sind geschlossen (0 offene Kanten).
-- Überhänge: Im Unterteil nur kurze Brücken über den Schlitzen (3 mm) und den Rastfenstern (9 mm).
-  Am Deckel nur die 45°-Rastfläche der Haken (Stufen von 0,2 mm).
+- Überhänge: Im Unterteil nur kurze Brücken über den Schlitzen (3 mm) und den Rastfenstern (9 mm), die Laschen liegen auf dem Bett.
+  Am Deckel nur die 45°-Rastfläche der Haken und die Kehle (Stufen von 0,2 mm); die Schrift liegt auf der Bettseite (Striche 1 mm).
+- Beschriftung in einer Draufsicht geprüft: von vorne lesbar, über den richtigen Klemmen.
 - Freiräume mit den Maßen aus KiCad und den Platzhaltern:
 
 | Stelle | Freiraum |
 |---|---|
-| ESP32-Oberkante bis Display-Stecker (Display 3 mm + Stecker 6 mm angenommen) | 3,5 mm |
-| Höchstes KiCad-Bauteil unter dem Display bis Display-Stecker | 6,9 mm |
-| Dupont-Stecker J10 bis Deckel (für den Kabelbogen) | 10 mm |
-| Schraubklemmen bis Deckel | 17 mm |
-| Haken, ganz eingebogen, bis zum nächsten Bauteil (Dupont J10) | 2,8 mm |
-| USB-Stecker (11 × 8 mm angenommen) bis Aussparung seitlich / unten / Tropfkante | 1,5 / 2,5 / 6,5 mm |
+| ESP32-Oberkante bis Display-Stecker (Display 3 mm + Stecker 6 mm angenommen) | 5,0 mm (auch bei 2 mm höherem ESP32 noch 3 mm) |
+| Höchstes KiCad-Bauteil unter dem Display bis Display-Stecker | 8,4 mm |
+| Dupont-Stecker J10 bis Deckel (für den Kabelbogen) | 11,5 mm |
+| Schraubklemmen bis Deckel | 18,5 mm |
+| Haken, ganz eingebogen, bis zum nächsten Bauteil (Dupont J10) | 3,1 mm |
+| USB-Stecker (11 × 8 mm angenommen) bis Aussparung seitlich / unten / Tropfkante | 1,5 / 2,5 / 8,0 mm |
 | Platine bis Wand links/rechts, vorne/hinten | 4 mm / 1 mm |
 
 **Nicht geprüft:**
 
-- Nicht gedruckt. Ob die Haken mit 1 mm Eingriff gut halten und sich gut lösen, zeigt erst ein Probedruck.
-  Zu stramm: `HK_E` kleiner (z. B. 1,1). Zu locker: `HK_E` größer oder `HK_PLAY` auf 0,1.
+- Nicht gedruckt. **Zuerst nur den Deckel probedrucken** und auf das Unterteil stecken (oder beide, der Deckel ist billig).
+  Ob die Haken mit 0,7 mm Eingriff gut halten und sich gut lösen, zeigt erst der Probedruck.
+  Zu locker: `HK_E` größer (z. B. 1,2) oder `HK_PLAY` auf 0,1. Zu stramm: `HK_E` auf 0,9.
 - Lage der Anzeigefläche auf dem Display-Modul: Das Fenster ist großzügig und mittig. Passt es nicht,
   in `gehaeuse.py` `WIN_DX`, `WIN_DY` (Versatz des Fensters) oder `WIN_W_`, `WIN_H_` ändern.
 - Wo der Stecker auf der Display-Rückseite sitzt. Gerechnet ist mit dem ungünstigsten Fall (über dem ESP32).

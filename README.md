@@ -119,7 +119,7 @@ Mit den empfohlenen Pumpen (max. 0,4 A) passen -F1 3 A und -F2 2 A.
 ## Gehäuse
 
 Das System läuft nur **von April bis September**. Dafür reicht eine durchsichtige Kunststoffbox: IKEA SAMLA 22 l mit Deckel (39 × 28 × 28 cm).
-Für die Platine selbst gibt es zusätzlich ein Gehäuse zum 3D-Drucken, mit dem Display im Deckel: [hardware/gehaeuse](hardware/gehaeuse/README.md).
+Für die Platine selbst gibt es zusätzlich ein Gehäuse zum 3D-Drucken, mit dem Display im Deckel. Empfohlen ist die belüftete Variante mit Schnappdeckel: [hardware/gehaeuse_varianten/c_belueftet](hardware/gehaeuse_varianten/c_belueftet/README.md). Dazu gehört eine Klarsichtscheibe (90 × 38,5 mm, PET oder Acryl bis 1 mm) vor dem Display. Vergleich aller Entwürfe: [BEWERTUNG.md](hardware/gehaeuse_varianten/BEWERTUNG.md).
 Die Box steht **im Gewächshaus**, dort ist sie vor Regen geschützt. Dafür gibt es Kondenswasser und Hitze, siehe [Im Gewächshaus](#im-gewächshaus).
 
 ```

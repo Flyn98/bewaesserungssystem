@@ -110,3 +110,7 @@ D ist solide, aber teurer, und zum Öffnen braucht man jedes Mal einen Schrauben
 6. Optional: **einfache Zugentlastung** aus D oder B, zum Beispiel ein Kabelbinder-Steg unter jeder Aussparung hinten, aus D. Die Kabel sollen aber weiter locker herauskommen.
 
 Bei der Referenz müssten mindestens die USB-Aussparung 2 mm tiefer gesetzt und Ablauflöcher ergänzt werden, falls doch sie gedruckt wird.
+
+## Nachtrag: umgesetzt
+
+Die Punkte 1–5 sind in `c_belueftet` eingebaut: `HK_E` 1,0, `WIN_TOP` 14 mm, Kehle an der Hakenwurzel, `HEADROOM` 28,5 mm, Klarsichtscheibe fest in der Montage, Beschriftung auf dem Deckel, Befestigungslaschen außen statt Bodenlöchern. Punkt 6 (Zugentlastung) nicht, damit die Kabel weiter locker herauskommen. Siehe `c_belueftet/README.md`.

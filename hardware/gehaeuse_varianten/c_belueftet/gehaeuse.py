@@ -43,8 +43,9 @@ GAP_Y = 1.0         # Luft vorne/hinten
 STANDOFF_H = 5.0    # Platine liegt so hoch über dem Boden (Lötstellen ca. 2 mm)
 STANDOFF_D = 6.0
 SCREW_D = 2.5       # Bohrung für Blechschraube 2,9 mm / Kunststoffschraube M3
-HEADROOM = 27.0     # Platine-Oberseite bis Wandoberkante (= Deckelunterseite)
-MOUNT_D = 4.5       # 2 Löcher im Boden zum Festschrauben (z. B. auf ein Brett)
+HEADROOM = 28.5     # Platine-Oberseite bis Wandoberkante (= Deckelunterseite); +1,5 mm Reserve für hohe ESP32-Buchsenleisten
+MOUNT_D = 4.5       # Loch in den 2 Befestigungslaschen außen links/rechts (Schraube bis 4 mm)
+TAB_L, TAB_W, TAB_T = 10.0, 14.0, 2.5   # Laschen: so weit vor der Wand, Breite, Dicke (liegen auf dem Druckbett)
 DRAIN_D = 4.0       # 4 Ablauflöcher im Boden
 
 # Lüftung: senkrechte Schlitze in der linken und rechten Wand
@@ -63,11 +64,12 @@ LUG_T, LUG_H, LUG_CLR = 1.6, 4.0, 0.3   # Zentrierlaschen innen an Vorder- und R
 HK_W = 8.0          # Breite (in y)
 HK_T = 1.8          # Dicke (4 Bahnen à 0,45 mm)
 HK_CLR = 0.3        # Spiel Haken - Wand
-HK_E = 1.3          # Nase steht so weit vor (greift HK_E - HK_CLR = 1,0 mm ins Fenster)
+HK_E = 1.0          # Nase steht so weit vor (greift HK_E - HK_CLR = 0,7 mm ins Fenster)
 HK_PLAY = 0.2       # senkrechtes Spiel im Fenster (Deckel klemmt nicht)
 HK_FLAT = 0.4       # gerades Stück an der Nase
 HK_LEAD = 30.0      # Einführschräge, Grad gegen die Senkrechte (leicht aufstecken)
-WIN_TOP = 12.0      # Fenster-Oberkante unter der Wandoberkante (macht den Haken lang und weich)
+WIN_TOP = 14.0      # Fenster-Oberkante unter der Wandoberkante (macht den Haken lang und weich)
+HK_FILLET = 1.2     # Kehle an der Hakenwurzel (Innenseite, 45-Grad-Treppe), weniger Kerbspannung
 WIN_H = 5.0
 WIN_CLR = 0.5       # seitliches Spiel im Fenster
 DZ = 0.2            # Stufenhöhe der Schrägen (eine Druckschicht)
@@ -78,10 +80,15 @@ EPD_CLEAR = 0.4
 EPD_RIB_W, EPD_RIB_H = 1.6, 3.0
 EPD_T = 3.0         # Annahme: Moduldicke (Platine + Glas)
 EPD_CONN = 6.0      # Stecker auf der Modulrückseite
-COVER_T = 1.0       # Platz für eine optionale Klarsichtscheibe zwischen Deckel und Display
+COVER_T = 1.0       # Platz für die Klarsichtscheibe zwischen Deckel und Display (PET/Acryl bis 1 mm, gehört dazu)
 WIN_W_, WIN_H_ = 80.0, 33.0   # Sichtfenster (großzügig, Lage der Anzeigefläche unbekannt)
 EPD_CX, EPD_CY = None, None   # Mitte des Displays (None: Gehäusemitte)
 WIN_DX, WIN_DY = 0.0, 0.0     # Versatz des Fensters gegenüber der Modulmitte
+
+# Beschriftung auf der Deckeloberseite (vertieft, Pixelschrift 3 x 5)
+TXT_PX = 1.0        # Pixelgröße (Zeichen 3 x 5 mm)
+TXT_DEPTH = 0.6     # Schrifttiefe (Deckel 2 mm, bleiben 1,4 mm)
+TXT_GROW = 0.1      # Pixel je Seite etwas größer: schräg benachbarte Pixel überlappen (sonst Kante mit 4 Flächen)
 
 ROUND = 3           # Koordinaten auf 0,001 mm runden (keine Splitterzellen im Gitter)
 
@@ -117,7 +124,7 @@ NOTCHES = [
 HOOKS = [("links", 16.0), ("links", OY - 16.0), ("rechts", 16.0), ("rechts", OY - 24.0)]
 LUGS = [("vorne", 4.0, 12.0), ("vorne", OX - 20.0, OX - 10.0),
         ("hinten", 4.0, 12.0), ("hinten", OX - 14.0, OX - 6.0)]
-MOUNTS = [(OX / 2, OY * 0.3), (OX / 2, OY * 0.7)]
+MOUNTS = [(-TAB_L / 2 - 0.5, OY / 2), (OX + TAB_L / 2 + 0.5, OY / 2)]   # in den Laschen, mit Platine erreichbar
 DRAINS = [(OFS_X + 20, OFS_Y + 20), (OFS_X + 80, OFS_Y + 20), (OFS_X + 20, OFS_Y + 60), (OFS_X + 80, OFS_Y + 60)]
 
 
@@ -180,8 +187,10 @@ def unterteil(cuts=()):
     for (x, y) in HOLES:
         s.cyl(x, y, STANDOFF_D / 2, FLOOR - 0.01, Z_PCB_BOT)
         s.cyl(x, y, SCREW_D / 2, FLOOR, Z_PCB_BOT + 1, sub=True)
+    s.box(-TAB_L, OY / 2 - TAB_W / 2, 0, 0.01, OY / 2 + TAB_W / 2, TAB_T)          # Befestigungslaschen
+    s.box(OX - 0.01, OY / 2 - TAB_W / 2, 0, OX + TAB_L, OY / 2 + TAB_W / 2, TAB_T)
     for (x, y) in MOUNTS:
-        s.cyl(x, y, MOUNT_D / 2, -1, FLOOR + 1, sub=True)
+        s.cyl(x, y, MOUNT_D / 2, -1, TAB_T + 1, sub=True)
     for (x, y) in DRAINS:
         s.cyl(x, y, DRAIN_D / 2, -1, FLOOR + 1, sub=True)
     for wall, (xa, xb) in (("links", (-1, WALL + 1)), ("rechts", (OX - WALL - 1, OX + 1))):
@@ -201,6 +210,50 @@ def unterteil(cuts=()):
     for c in cuts:                                               # nur für Schnittbilder
         s.box(*c, sub=True)
     return s.mesh()
+
+
+# --- Pixelschrift 3 x 5 (aus Variante D) --------------------------------------------------
+FONT = {
+    "1": [".#.", "##.", ".#.", ".#.", "###"],
+    "2": ["##.", "..#", ".#.", "#..", "###"],
+    "3": ["##.", "..#", ".#.", "..#", "##."],
+    "4": ["#.#", "#.#", "###", "..#", "..#"],
+    "B": ["##.", "#.#", "##.", "#.#", "##."],
+    "P": ["##.", "#.#", "##.", "#..", "#.."],
+    "S": [".##", "#..", ".#.", "..#", "##."],
+    "U": ["#.#", "#.#", "#.#", "#.#", "###"],
+    "V": ["#.#", "#.#", "#.#", "#.#", ".#."],
+}
+
+
+def engrave(s, text, xc, yc, ztop, px=TXT_PX, depth=TXT_DEPTH):
+    """Vertiefte Schrift in der Fläche z = ztop, von vorne lesbar (x nach rechts, Zeichenoberkante nach hinten)."""
+    w, h = (4 * len(text) - 1) * px, 5 * px
+    x0, y0, g = xc - w / 2, yc - h / 2, TXT_GROW
+    for ci, ch in enumerate(text):
+        for r, row in enumerate(FONT[ch]):
+            col = 0
+            while col < 3:
+                if row[col] != "#":
+                    col += 1; continue
+                c1 = col
+                while c1 < 3 and row[c1] == "#":
+                    c1 += 1
+                u0, u1 = (ci * 4 + col) * px, (ci * 4 + c1) * px
+                v0, v1 = (4 - r) * px, (5 - r) * px
+                s.box(x0 + u0 - g, y0 + v0 - g, ztop - depth, x0 + u1 + g, y0 + v1 + g, ztop + 1, sub=True)
+                col = c1
+
+
+def labels():
+    """(Text, x, y) auf der Deckeloberseite über den Kabelaussparungen."""
+    yb = OY - WALL - 4.5                                          # hinten, über J1-J5
+    yf = WALL + 4.5                                               # vorne, über J6-J9
+    out = [("12V", OFS_X + 13.75, yb)]
+    out += [(f"P{i + 1}", OFS_X + x0 + 2.75, yb) for i, x0 in enumerate((26, 44, 62, 80))]
+    out += [(f"S{i + 1}", OFS_X + x0 + 4.75, yf) for i, x0 in enumerate((11, 28.5, 46, 63.5))]
+    out.append(("USB", OX - WALL - 3.0, USB_Y))
+    return out
 
 
 # --- Deckel (eingebaute Lage, Deckelunterseite bei z = 0) ------------------------------------
@@ -244,6 +297,8 @@ def deckel(cuts=()):
             s.box(a, OY - WALL - LUG_CLR - LUG_T, -LUG_H, b, OY - WALL - LUG_CLR, 0)
     # Schnapphaken
     prof, z_tip = barb_profile()
+    n_f = int(round(HK_FILLET / DZ))
+    fillet = [(-(k + 1) * DZ, -k * DZ, HK_FILLET - k * DZ) for k in range(n_f)]   # 45 Grad, breit an der Wurzel
     for wall, yc in HOOKS:
         ya, yb = yc - HK_W / 2, yc + HK_W / 2
         if wall == "links":
@@ -251,11 +306,17 @@ def deckel(cuts=()):
             s.box(xo, ya, z_tip, xo + HK_T, yb, 0)
             for za, zb, p in prof:
                 s.box(xo - p, ya, za, xo, yb, zb)
+            for za, zb, f in fillet:
+                s.box(xo + HK_T, ya, za, xo + HK_T + f, yb, zb)
         else:
             xo = OX - WALL - HK_CLR
             s.box(xo - HK_T, ya, z_tip, xo, yb, 0)
             for za, zb, p in prof:
                 s.box(xo, ya, za, xo + p, yb, zb)
+            for za, zb, f in fillet:
+                s.box(xo - HK_T - f, ya, za, xo - HK_T, yb, zb)
+    for text, xc, yc in labels():                                 # Beschriftung oben, vertieft
+        engrave(s, text, xc, yc, LID_T)
     for c in cuts:                                               # nur für Schnittbilder (z relativ)
         s.box(*c, sub=True)
     return s.mesh()
@@ -441,8 +502,9 @@ if __name__ == "__main__":
     print(f"Außenmaß Unterteil: {OX:.1f} x {OY:.1f} x {OZ:.1f} mm")
     print(f"Außenmaß mit Deckel: {OX + 2 * OVH:.1f} x {OY + 2 * OVH:.1f} x {OZ + LID_T:.1f} mm")
     _, z_tip = barb_profile()
-    L = -z_tip
-    print(f"Haken: Länge {L:.2f} mm, Biegung {HK_E - HK_CLR:.2f} mm, Dehnung ca. {150 * HK_T * (HK_E - HK_CLR) / L**2:.2f} %")
+    L = WIN_TOP + HK_PLAY + HK_E + HK_FLAT / 2                    # Wurzel bis Mitte der breitesten Stelle der Nase
+    print(f"Haken: Länge {-z_tip:.2f} mm, Hebel bis Nase {L:.2f} mm, Biegung {HK_E - HK_CLR:.2f} mm, "
+          f"Dehnung ca. {150 * HK_T * (HK_E - HK_CLR) / L**2:.2f} %")
     lueftung()
     T, C = platine_glb()
     pruefung(T)

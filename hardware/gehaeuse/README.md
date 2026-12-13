@@ -1,5 +1,7 @@
 # Gehäuse für die Trägerplatine (3D-Druck)
 
+> **Hinweis:** Das ist das erste, einfache Gehäuse. Empfohlen ist inzwischen die belüftete Variante mit Schnappdeckel, Ablauflöchern und Beschriftung: [../gehaeuse_varianten/c_belueftet](../gehaeuse_varianten/c_belueftet/README.md) (Vergleich: [BEWERTUNG.md](../gehaeuse_varianten/BEWERTUNG.md)). Hier liegt die USB-Aussparung knapp (0,6 mm unter dem Stecker) und es fehlen Ablauflöcher.
+
 ![Gehäuse](vorschau.png)
 
 Links das Unterteil (mit Platine), rechts der Deckel, so wie er gedruckt wird (Innenseite oben).
