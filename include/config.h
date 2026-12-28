@@ -70,6 +70,11 @@ constexpr uint32_t SOAK_MINUTES = 10;
 constexpr uint8_t MAX_CYCLES_IN_A_ROW   = 4;
 constexpr uint8_t MAX_WATERINGS_PER_DAY = 8;
 
+// Startet der ESP32 mitten im Gießen ungeplant neu (Absturz, Spannung weg),
+// setzt er eine Stunde aus. Passiert das so oft hintereinander, sperrt er
+// alle Kübel für 24 h. EN-Taste drücken hebt die Sperre auf.
+constexpr uint8_t MAX_INTERRUPTED_ROUNDS = 2;
+
 // Pause zwischen zwei Pumpen (immer nur eine Pumpe gleichzeitig)
 constexpr uint16_t PUMP_PAUSE_MS = 2000;
 

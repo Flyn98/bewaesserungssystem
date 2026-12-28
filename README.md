@@ -23,9 +23,9 @@ Mit der Platine entfallen in der Stückliste: MOSFET-Modul, Step-down-Wandler, W
 | Freilaufdiode 1N5819 (bedrahtet) | 4 | Je eine an jede Pumpe, in die WAGO-Klemmen geklemmt (Strich an +) |
 | WAGO 221-413 (3 Leiter) | 8 | 2 pro Pumpe: Zuleitung + Pumpenader + Diodenbein, kein Löten |
 | Waveshare 2,9″ e-Paper Module V2 (296×128, s/w), Art.-Nr. 12956 | 1 | Nicht „(B)“ (dreifarbig), nicht „Raw“. Anderes Modell → `src/display.cpp` anpassen |
-| Solarmodul 20 W mono, 12 V | 1 | z. B. Offgridtec 20 W MONO (Art.-Nr. 3-01-001560): Vmp 20 V, Voc 24 V, 42 × 36 cm. Nach Süden, steil (~60°), schattenfrei. Im Dezember/Januar kann das System bei langem Grau pausieren, es läuft danach von selbst wieder an |
+| Solarmodul 20 W mono, 12 V | 1 | z. B. Offgridtec 20 W MONO (Art.-Nr. 3-01-001560): Vmp 20 V, Voc 24 V, 42 × 36 cm. Nach Süden, ca. 30° geneigt (passt für April bis September), schattenfrei |
 | Solarkabel 2 × 2,5 mm² (2 Adern in einem Mantel) | 1 | Falls am Modul kein Kabel dran ist, z. B. mit Aderendhülsen für den Regler. Hat das Modul MC4-Stecker: MC4-Verlängerung mit einem offenen Ende |
-| Victron SmartSolar MPPT 75/10 | 1 | Der Load-Ausgang schaltet bei leerem Akku automatisch ab |
+| Victron SmartSolar MPPT 75/10 | 1 | Der Load-Ausgang schaltet bei leerem Akku automatisch ab. Vorher per App einstellen, siehe [Laderegler einstellen](#laderegler-einstellen) |
 | LiFePO4-Akku 12,8 V mit BMS | 1 | z. B. Offgridtec 12/18 (18 Ah, Art.-Nr. 2-01-020670). Verbrauch ca. 0,8 Ah/Tag (ESP32-Board ~0,35 Ah + Victron-Eigenverbrauch ~0,45 Ah), reicht ohne Sonne ca. 3 Wochen |
 | Step-down-Wandler 12 V → 5 V | 1 | Versorgt den ESP32 über den 5V/VIN-Pin |
 | Widerstände 100 kΩ + 22 kΩ | je 1 | Spannungsteiler für die Akkumessung |
@@ -92,6 +92,24 @@ Solarmodul ──> Victron MPPT ──[-F1 3 A]──> Akku +
 - Es läuft immer nur eine Pumpe gleichzeitig, deshalb zählt nur der Strom **einer** Pumpe plus etwa 0,1 A für die Elektronik.
 
 Mit den empfohlenen Pumpen (max. 0,4 A) passen -F1 3 A und -F2 2 A.
+
+### Anschlussreihenfolge
+
+1. **Akku** an den Victron (dann -F1 einsetzen). Er erkennt so die 12 V, ca. 10 s warten.
+2. Laderegler in der App einstellen (nächster Abschnitt).
+3. **Platine** an LOAD (dann -F2 einsetzen).
+4. **Zuletzt das Solarmodul.**
+
+Beim Abbauen genau andersherum: zuerst das Solarmodul abklemmen.
+
+### Laderegler einstellen
+
+Ab Werk lädt der Victron mit 14,4 V / 13,8 V, das passt nicht zum LiFePO4-Akku. Einmal per Bluetooth mit der App **VictronConnect** ändern:
+
+| Einstellung | Wert | Warum |
+|---|---|---|
+| Batterievoreinstellung | **LiFePO4** | Lädt mit 14,2 V, Erhaltung 13,5 V, Temperaturkompensation aus. Die Werte mit dem Datenblatt des Akkus vergleichen |
+| Lastausgang | **Benutzerdefinierter Algorithmus 1:** aus unter **12,0 V**, ein über **13,0 V** | Ab Werk steht er auf „BatteryLife“. Dann verschiebt der Regler die Abschaltgrenze selbst und kann den ESP32 zu früh ausschalten |
 
 **Wichtig:**
 - Die Masse (GND) von ESP32, Step-down, MOSFET-Modul und Akku muss verbunden sein.
@@ -178,9 +196,9 @@ Die Box steht **im Gewächshaus**, dort ist sie vor Regen geschützt. Dafür gib
 ### Winterpause (Oktober bis März)
 
 1. Pumpen aus dem Tank nehmen, Tank leeren (Frost).
-2. **Sicherung -F1 ziehen.** Der Victron braucht sonst weiter ca. 0,45 Ah pro Tag und zieht den Akku über den Winter leer.
+2. Zuerst das Solarmodul abklemmen, dann die **Sicherung -F1 ziehen.** Der Victron braucht sonst weiter ca. 0,45 Ah pro Tag und zieht den Akku über den Winter leer.
 3. Akku ausbauen und **im Haus** lagern, am besten halb voll (ca. 13,2 V). Einmal zur Halbzeit nachmessen.
-4. Im April: Akku einbauen, -F1 einsetzen, Pumpen zurück in die Netzbeutel, Probelauf mit EN-Taste.
+4. Im April: Akku einbauen, -F1 einsetzen, danach das Solarmodul anklemmen, Pumpen zurück in die Netzbeutel, Probelauf mit EN-Taste.
 
 ## Wassertank und Pumpen
 
@@ -232,6 +250,14 @@ z. B. mit einem Schrumpfschlauch oder einer kleinen Kappe, oder mit klarem Nagel
    - Sensor **bis zur Markierung in einem Glas Wasser** → Wert bei `SENSOR_WET` eintragen
 3. `CALIBRATION_MODE = false` setzen und wieder hochladen.
 
+### Akkumessung abgleichen (einmalig)
+
+Der ESP32 misst Spannungen nur auf einige Prozent genau. Bei LiFePO4 machen schon 0,2 V viel aus, denn unter 12,8 V wird nicht gegossen.
+
+1. Mit dem Multimeter an J1 zwischen + und − messen, zum Beispiel 13,30 V.
+2. Den Wert auf dem Display oder im Serial Monitor ablesen, zum Beispiel 13,05 V.
+3. In `config.h` `BATTERY_CORRECTION` = Multimeter ÷ Anzeige eintragen, hier 13,30 ÷ 13,05 = `1.019f`, und neu hochladen.
+
 ### Testen nur am USB-Kabel
 
 Ohne Akku misst der ESP32 0 V und lässt die Pumpen deshalb aus. Zum Testen `BATTERY_MONITOR_ENABLED = false` setzen. Zum Schluss wieder auf `true` stellen.
@@ -264,7 +290,7 @@ Kuebel 4     21%  [██    |        ]  !  4x
 - Der senkrechte Strich im Balken markiert die Gießschwelle.
 - 💧 bedeutet, dass der Kübel in dieser Runde gegossen wurde. `1x` zählt die Gießvorgänge der letzten 24 h.
 - `!` hinter dem Balken: Der Kübel ist gesperrt (siehe Gießregel).
-- „Fehler“ statt Prozentwert: Der Sensor liefert unplausible Werte.
+- „Fehler“ statt Prozentwert: Der Sensor liefert unplausible Werte oder sein Kabel ist ab (ab Platine v1.1).
 - `!` hinter der Akkuspannung bedeutet, dass der Akku zu schwach ist. Dann laufen keine Pumpen.
 
 ## Sicherheitsfunktionen
@@ -273,6 +299,8 @@ Kuebel 4     21%  [██    |        ]  !  4x
 - Pro Kübel wird höchstens `MAX_CYCLES_IN_A_ROW`-mal am Stück (4) und `MAX_WATERINGS_PER_DAY`-mal am Tag (8) gegossen.
 - Liefert ein Sensor einen unplausiblen Wert, wird der Kübel nicht gegossen und das Display zeigt „Fehler“.
 - Bei schwachem Akku wird nicht gegossen.
+- Startet der ESP32 mitten in einer Gießrunde ungeplant neu, setzt er eine Stunde aus. Passiert das zweimal hintereinander, sind alle Kübel für 24 h gesperrt (`!`), damit der Tank nicht leerläuft. Dann die Stromversorgung prüfen und die EN-Taste drücken.
+  Wer selbst mitten im Gießen EN drückt oder den Strom abzieht, löst die Pause auch aus. Nochmal EN drücken, nachdem das Display neu gezeichnet ist.
 - Die Pumpen-Pins werden im Deep Sleep fest auf LOW gehalten.
 
 ## Ideen für später

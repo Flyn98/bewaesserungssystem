@@ -9,7 +9,6 @@ Die Reihenfolge folgt dem Platinenbild ([vorschau_oben.png](vorschau_oben.png)) 
 | **J1** | Schraubklemme 12 V | Kabel vom LOAD-Ausgang des Victron (mit Sicherung F2 im Plus) |
 | **C10** (10 µF) | Kondensator | Puffer: fängt den Spannungseinbruch ab, wenn eine Pumpe anläuft |
 | **D5** (SS34) | Diode | Verpolschutz für die Elektronik, lässt Strom nur in richtiger Richtung durch |
-| **C1** (10 µF) | Kondensator | Puffer direkt vor dem Spannungsregler |
 
 Werden + und − vertauscht, bleibt der ESP32 heil. Über die Pumpenkanäle fließt dann aber Strom, und die Sicherung F2 brennt durch.
 Das ist gewollt: Danach muss nur die Sicherung getauscht werden.
@@ -19,6 +18,7 @@ Das ist gewollt: Danach muss nur die Sicherung getauscht werden.
 | Teil | Was es ist | Wofür |
 |---|---|---|
 | **U1** (AP63205) | Schaltregler | 12 V → 5 V mit ca. 90 % Wirkungsgrad (ein Linearregler würde den Rest verheizen) |
+| **C1** (10 µF) | Kondensator | Puffer am Eingang, sitzt direkt an U1 (Vorgabe im Datenblatt) |
 | **L1** (4,7 µH) | Spule | Energiespeicher des Schaltreglers, glättet den Strom |
 | **C2** (100 nF) | Kondensator | „Bootstrap“: Hilfsspannung für den inneren Schalter von U1 (Datenblatt) |
 | **C3, C4** (22 µF) | Kondensatoren | Glätten die 5 V für den ESP32 |
@@ -51,6 +51,7 @@ Beispiel Kanal 1, die Kanäle 2–4 sind identisch aufgebaut:
 |---|---|---|
 | **J6** | Schraubklemme 3-polig | **V** Versorgung, **G** Masse, **S** Signal |
 | **R15** (1 kΩ) + **C6** (100 nF) | Filter | Glättet das Sensorsignal, schützt den ESP32-Eingang vor Spitzen aus dem Kabel |
+| **R19** (1 MΩ) | Pull-down | Zieht das Signal auf 0, wenn das Sensorkabel ab ist. Das Display zeigt dann „Fehler“, und der Kübel wird nicht gegossen |
 
 Die Versorgung **V** kommt von GPIO21. Die Sensoren sind also nur während der Messung eingeschaltet, das spart Strom.
 
@@ -69,7 +70,7 @@ Die Versorgung **V** kommt von GPIO21. Die Sensoren sind also nur während der M
 | GND-Fläche oben/unten | Verbindet alle Minus-Anschlüsse großflächig, gut gegen Störungen |
 | Leiterbahnen | 1 mm für 12 V/Pumpen (≈ 2,5 A), 0,5 mm für 5 V, 0,3 mm für Signale |
 
-## Alle 18 Widerstände auf einen Blick
+## Alle 22 Widerstände auf einen Blick
 
 | Widerstände | Wert | Anzahl | Aufgabe |
 |---|---|---|---|
@@ -78,6 +79,7 @@ Die Versorgung **V** kommt von GPIO21. Die Sensoren sind also nur während der M
 | R9–R12 | 4,7 kΩ | 4 | Strom für die Kontroll-LEDs begrenzen |
 | R13, R14 | 100 kΩ / 22 kΩ | 2 | Akkuspannung messbar machen |
 | R15–R18 | 1 kΩ | 4 | Sensorsignal filtern, Eingang schützen |
+| R19–R22 | 1 MΩ | 4 | Loses Sensorkabel erkennen |
 
 ---
 

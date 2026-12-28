@@ -48,7 +48,7 @@ R0603 = "Resistor_SMD:R_0603_1608Metric"
 C0603 = "Capacitor_SMD:C_0603_1608Metric"
 C0805 = "Capacitor_SMD:C_0805_2012Metric"
 C1206 = "Capacitor_SMD:C_1206_3216Metric"
-LCSC_R = {"100": "C22775", "1k": "C21190", "4.7k": "C23162", "10k": "C25804", "22k": "C31850", "100k": "C25803"}
+LCSC_R = {"100": "C22775", "1k": "C21190", "4.7k": "C23162", "10k": "C25804", "22k": "C31850", "100k": "C25803", "1M": "C22935"}
 TB2 = "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
 TB3 = "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-03P_1x03_P5.00mm"
 
@@ -64,10 +64,11 @@ def C(ref, val, a, b, pos, fp=C0603, lcsc="C14663"): part(ref, "Device:C", val, 
 part("J1", "Connector:Screw_Terminal_01x02", "12V IN", TB2, "C474881", {"1": "GND", "2": "+12V"}, (16, 7, 180), "KF301-5.0-2P")
 C("C10", "10uF", "+12V", "GND", (11, 18, 0), C1206, "C13585")
 part("D5", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA", "C8678", {"1": "VLOGIC", "2": "+12V"}, (12, 24, 180), "SS34")
-C("C1", "10uF", "VLOGIC", "GND", (12, 31, 0), C1206, "C13585")
+# C1 direkt an VIN/GND von U1 (Datenblatt: so nah wie möglich)
+C("C1", "10uF", "VLOGIC", "GND", (21, 37.4, 0), C1206, "C13585")
 part("U1", "Regulator_Switching:AP63205WU", "AP63205WU-7", "Package_TO_SOT_SMD:TSOT-23-6", "C2071056",
      {"1": "+5V", "2": "VLOGIC", "3": "VLOGIC", "4": "GND", "5": "SW", "6": "BST"}, (21, 34, 0), "AP63205WU-7")
-C("C2", "100nF", "BST", "SW", (21, 39.5, 0))
+C("C2", "100nF", "BST", "SW", (24.6, 32.4, 270))
 part("L1", "Device:L", "4.7uH", "Inductor_SMD:L_Abracon_ASPI-0630LR", "C167294", {"1": "SW", "2": "+5V"}, (31, 35, 0), "0630CDMCCDS-4R7MC")
 C("C3", "22uF", "+5V", "GND", (39, 31, 90), C0805, "C45783")
 C("C4", "22uF", "+5V", "GND", (42, 31, 90), C0805, "C45783")
@@ -99,12 +100,14 @@ for i in range(4):
          {"1": "SENS_VCC", "2": "GND", "3": f"S{n}_RAW"}, (x0, 73, 0), "KF301-5.0-3P")
     R(f"R{n+14}", "1k", f"S{n}_RAW", f"FEUCHTE_{n}", (x0 + 4, 64.5, 0))
     C(f"C{n+5}", "100nF", f"FEUCHTE_{n}", "GND", (x0 + 8, 64.5, 0))
+    # Zieht den Eingang auf 0, wenn das Sensorkabel ab ist -> Firmware meldet "Fehler"
+    R(f"R{n+18}", "1M", f"S{n}_RAW", "GND", (x0 + 0.4, 64.5, 180))
 
 # --- Display ------------------------------------------------------------------
 # Pin 9 = PWR (neuere Waveshare-Module, Rev 2.3): laut Waveshare fest an 3,3 V. Bei 8-adrigem Kabel bleibt er frei.
 EPD = ["+3V3", "GND", "EPD_DIN", "EPD_CLK", "EPD_CS", "EPD_DC", "EPD_RST", "EPD_BUSY", "+3V3"]
-part("J10", "Connector_Generic:Conn_01x09", "DISPLAY", "Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical", "",
-     {str(k + 1): EPD[k] for k in range(9)}, (J10_X, 66, 90), "Stiftleiste 1x9 2,54 mm")
+part("J10", "Connector_Generic:Conn_01x09", "DISPLAY", "Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical", "C492408",
+     {str(k + 1): EPD[k] for k in range(9)}, (J10_X, 66, 90), "PZ254V-11-09P")
 
 # --- ESP32 DevKit V1 (30 Pins), USB zeigt nach rechts ---------------------------
 # J11 = Pinreihe EN ... VIN, J12 = Pinreihe D23 ... 3V3 (jeweils von der Antenne zum USB)
@@ -113,8 +116,8 @@ J11N = ["EN", "VP/36", "VN/39", "D34", "D35", "D32", "D33", "D25", "D26", "D27",
 J12 = ["EPD_DIN", "", "", "", "SENS_VCC", "", "EPD_CLK", "EPD_CS", "EPD_DC", "EPD_RST", "EPD_BUSY", "", "", "GND", "+3V3"]
 J12N = ["D23", "D22", "TX0", "RX0", "D21", "D19", "D18", "D5", "TX2/17", "RX2/16", "D4", "D2", "D15", "GND", "3V3"]
 SOCK = "Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical"
-part("J12", "Connector_Generic:Conn_01x15", "ESP32 D23..3V3", SOCK, "", {str(k + 1): J12[k] for k in range(15) if J12[k]}, (55, 30, 90), "Buchsenleiste 1x15 2,54 mm")
-part("J11", "Connector_Generic:Conn_01x15", "ESP32 EN..VIN", SOCK, "", {str(k + 1): J11[k] for k in range(15) if J11[k]}, (55, 30 + DEVKIT_ROW_SPACING, 90), "Buchsenleiste 1x15 2,54 mm")
+part("J12", "Connector_Generic:Conn_01x15", "ESP32 D23..3V3", SOCK, "C2897378", {str(k + 1): J12[k] for k in range(15) if J12[k]}, (55, 30, 90), "PM254-1-15-Z-8.5")
+part("J11", "Connector_Generic:Conn_01x15", "ESP32 EN..VIN", SOCK, "C2897378", {str(k + 1): J11[k] for k in range(15) if J11[k]}, (55, 30 + DEVKIT_ROW_SPACING, 90), "PM254-1-15-Z-8.5")
 
 # --- Befestigungslöcher ---------------------------------------------------------
 for k, (x, y) in enumerate([(3.5, 3.5), (96.5, 3.5), (3.5, 76.5), (96.5, 76.5)]):
@@ -224,7 +227,7 @@ for i in range(4):
     grid([f"J{n+1}", f"D{n}", f"Q{n}", f"R{n}", f"R{n+4}", f"R{n+8}", f"D{n+5}"], 152.4 + 55.88 * i, 50.8, 27.94, 30.48, 4)
 for i in range(4):
     n = i + 1
-    grid([f"J{n+5}", f"R{n+14}", f"C{n+5}"], 152.4 + 55.88 * i, 190.5, 27.94, 30.48, 2)
+    grid([f"J{n+5}", f"R{n+14}", f"C{n+5}", f"R{n+18}"], 152.4 + 55.88 * i, 190.5, 27.94, 30.48, 2)
 SCH_POS["J11"] = (419.1, 50.8)
 SCH_POS["J12"] = (500.38, 50.8)
 SCH_POS["J10"] = (419.1, 190.5)
@@ -300,7 +303,7 @@ def build_schematic():
     notes = [
         (40.64, 38.1, "Versorgung 12 V -> 5 V (AP63205), Verpolschutz D5, Akkumessung R13/R14"),
         (152.4, 38.1, "4 Pumpenkanäle: AO3400A Low-Side, SS34 Freilaufdiode, LED zeigt 'Pumpe an'"),
-        (152.4, 180.34, "4 Bodenfeuchtesensoren (kapazitiv), 1k/100nF Filter"),
+        (152.4, 180.34, "4 Bodenfeuchtesensoren (kapazitiv), 1k/100nF Filter, 1M zieht bei losem Kabel auf 0"),
         (419.1, 38.1, "ESP32 DevKit V1 (30 Pins), gesteckt. J11: EN..VIN, J12: D23..3V3"),
         (419.1, 180.34, "E-Paper Waveshare 2,9 Zoll V2 (VCC GND DIN CLK CS DC RST BUSY PWR), PWR an 3V3"),
     ]
@@ -317,7 +320,7 @@ def build_schematic():
 
     doc = ["kicad_sch", ["version", "20231120"], ["generator", q("eeschema")], ["generator_version", q("8.0")],
            ["uuid", q(ROOT_UUID)], ["paper", q("A2")],
-           ["title_block", ["title", q("Bewässerung – Trägerplatine")], ["date", q("2026-12-06")], ["rev", q("1.0")],
+           ["title_block", ["title", q("Bewässerung – Trägerplatine")], ["date", q("2026-12-28")], ["rev", q("1.1")],
             ["comment", 1, q("ESP32 DevKit V1, 4 Pumpen, 4 Sensoren, E-Paper, 12 V")]],
            ["lib_symbols"] + [defs[l] for l in lib_ids]] + body + [["sheet_instances", ["path", q("/"), ["page", q("1")]]]]
     os.makedirs(OUT, exist_ok=True)
@@ -398,6 +401,8 @@ def build_pcb():
             if n == "GND" and p["ref"] in ("J10", "J11", "J12", "U1"):  # Masse voll anbinden (Buchsen, Regler)
                 pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
         fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8))); fp.Reference().SetTextThickness(mm(0.12))
+        if p["ref"] == "C1":  # Beschriftung darunter, darüber sitzt U1
+            fp.Reference().SetPosition(V(x, y + 2.3))
         if p["ref"][0] == "H" or p["ref"] in ("J1", "J2", "J3", "J4", "J5", "J10"):
             fp.Reference().SetVisible(False)
     # DevKit-Buchsen: Pins müssen nach rechts (+x) laufen
@@ -425,7 +430,7 @@ def build_pcb():
     for k, t in enumerate(["VCC", "GND", "DIN", "CLK", "CS", "DC", "RST", "BUSY", "PWR"]):
         txt(t, J10_X + 2.54 * k, 61.3, 0.8, rot=90)
     txt("ESP32 DevKit V1 hier aufstecken  (USB ->)", 73, 42.7, 1.0)
-    txt("Bewaesserung v1.0", 22, 50, 1.2)
+    txt("Bewaesserung v1.1", 22, 50, 1.2)
     # GND-Flächen oben und unten
     for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
         z = pcbnew.ZONE(board); z.SetLayer(layer); z.SetNet(nets["GND"])
@@ -439,6 +444,49 @@ def build_pcb():
     board.GetDesignSettings().SetAuxOrigin(V(0, BOARD_H))  # Nullpunkt unten links
     pcbnew.SaveBoard(PCB, board)
     return board
+
+def add_gnd_vias(board):
+    """Verbindet die GND-Flächen oben und unten: an Regler und Kondensatoren
+    (Datenblatt AP63205) und als Raster über die Platine. Nur an freien Stellen."""
+    import pcbnew
+    mm = pcbnew.FromMM
+    D, H, GAP = 0.8, 0.4, 0.25
+    net = board.FindNet("GND")
+    items = [(o, o.GetNetname() == "GND") for o in board.GetTracks()]
+    pads = [(p, p.GetNetname() == "GND") for p in board.GetPads()]
+    texts = [d for d in board.GetDrawings() if d.GetLayer() == pcbnew.F_SilkS]
+    placed = []
+
+    def free(x, y):
+        if not (1.5 < x < BOARD_W - 1.5 and 1.5 < y < BOARD_H - 1.5): return False
+        pt = pcbnew.VECTOR2I(mm(BX + x), mm(BY + y))
+        if any((x - a) ** 2 + (y - b) ** 2 < 1.2 ** 2 for a, b in placed): return False
+        # nie in ein Pad setzen (Lot würde abfließen), auch nicht in ein GND-Pad
+        if any(p.HitTest(pt, mm(D / 2 + GAP)) for p, _ in pads): return False
+        if any(t.HitTest(pt, mm(D / 2 + GAP)) for t, gnd in items if not gnd or t.GetClass() == "PCB_VIA"): return False
+        return not any(t.HitTest(pt, mm(D / 2)) for t in texts)
+
+    def put(x, y):
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(pcbnew.VECTOR2I(mm(BX + x), mm(BY + y)))
+        v.SetWidth(mm(D)); v.SetDrill(mm(H)); v.SetNet(net); board.Add(v)
+        placed.append((x, y))
+
+    near = {}
+    for ref, num, count in (("U1", "4", 2), ("C1", "2", 3), ("C3", "2", 2), ("C4", "2", 2),
+                            ("C6", "2", 1), ("C7", "2", 1), ("C8", "2", 1), ("C9", "2", 1)):
+        pos = [p for p in board.FindFootprintByReference(ref).Pads() if p.GetNumber() == num][0].GetPosition()
+        px, py = pcbnew.ToMM(pos.x) - BX, pcbnew.ToMM(pos.y) - BY
+        cand = sorted((dx * dx + dy * dy, px + dx, py + dy) for dx in [k * 0.2 for k in range(-15, 16)] for dy in [k * 0.2 for k in range(-15, 16)])
+        near[ref] = 0
+        for _, x, y in cand:
+            if near[ref] == count: break
+            if free(x, y): put(x, y); near[ref] += 1
+        assert near[ref] == count, f"zu wenig Platz für GND-Vias an {ref}"
+    for gx in range(5, 100, 10):
+        for gy in range(5, 80, 10):
+            if free(gx, gy): put(gx, gy)
+    print("GND-Vias:", len(placed), near)
 
 def autoroute():
     import pcbnew
@@ -462,6 +510,7 @@ def autoroute():
             t.SetWidth(pcbnew.FromMM(d)); t.SetDrill(pcbnew.FromMM(h))
         else:
             t.SetWidth(pcbnew.FromMM(1.0 if net in POWER_NETS else 0.5 if net in REG_NETS else 0.6 if net == "GND" else 0.3))
+    add_gnd_vias(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(PCB, board)
     shutil.rmtree(tmp, ignore_errors=True)
@@ -518,6 +567,14 @@ def fabrication():
     with open(pos, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     bomrefs = {p["ref"] for p in PARTS if p["bom"]}
+    # KiCad gibt bei Klemmen und Steckleisten die Lage von Pin 1 aus, JLCPCB erwartet die Bauteilmitte
+    import pcbnew
+    board = pcbnew.LoadBoard(PCB)
+    for r in rows:
+        if r["Ref"] in bomrefs and r["Ref"][0] == "J":
+            pp = [p.GetPosition() for p in board.FindFootprintByReference(r["Ref"]).Pads()]
+            r["PosX"] = "%.6f" % (pcbnew.ToMM(min(p.x for p in pp) + max(p.x for p in pp)) / 2 - BX)
+            r["PosY"] = "%.6f" % (BY + BOARD_H - pcbnew.ToMM(min(p.y for p in pp) + max(p.y for p in pp)) / 2)
     with open(os.path.join(FAB, NAME + "_cpl.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for r in rows:

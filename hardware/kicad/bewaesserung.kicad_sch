@@ -6,8 +6,8 @@
 	(paper "A2")
 	(title_block
 		(title "Bewässerung – Trägerplatine")
-		(date "2026-12-06")
-		(rev "1.0")
+		(date "2026-12-28")
+		(rev "1.1")
 		(comment 1 "ESP32 DevKit V1, 4 Pumpen, 4 Sensoren, E-Paper, 12 V")
 	)
 	(lib_symbols
@@ -5086,6 +5086,78 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 180.34 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "686df062-c741-5b4d-8969-bd8ad334344d")
+		(property "Reference" "R19" (at 182.88 214.63 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1M" (at 182.88 227.33 0) (effects (font (size 1.27 1.27))))
+		(property
+			"Footprint"
+			"Resistor_SMD:R_0603_1608Metric"
+			(at 180.34 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"Datasheet"
+			"~"
+			(at 180.34 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"Description"
+			""
+			(at 180.34 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"LCSC"
+			"C22935"
+			(at 180.34 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "bd537df1-5760-5f70-810c-3be15b0118ca"))
+		(pin "2" (uuid "6cb511ef-12e3-592a-b072-8fa5fd11f4d6"))
+		(instances
+			(project
+				"bewaesserung"
+				(path "/6f3c2a10-1b2c-4d5e-8f90-0a1b2c3d4e5f" (reference "R19") (unit 1))
+			)
+		)
+	)
+	(global_label
+		"S1_RAW"
+		(shape passive)
+		(at 180.34 217.17 90)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "1edb3353-746c-559f-a87d-bdeabc006a1c")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 180.34 217.17 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 180.34 224.79 270)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "209c3596-23ee-53c4-872e-79098d0cce26")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 180.34 224.79 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(symbol
 		(lib_id "Connector:Screw_Terminal_01x03")
 		(at 208.28 190.5 0)
 		(unit 1)
@@ -5319,6 +5391,78 @@
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
 			(at 236.22 194.31 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 236.22 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d138d40a-a382-519b-94c1-2be0fabacb3f")
+		(property "Reference" "R20" (at 238.76 214.63 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1M" (at 238.76 227.33 0) (effects (font (size 1.27 1.27))))
+		(property
+			"Footprint"
+			"Resistor_SMD:R_0603_1608Metric"
+			(at 236.22 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"Datasheet"
+			"~"
+			(at 236.22 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"Description"
+			""
+			(at 236.22 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"LCSC"
+			"C22935"
+			(at 236.22 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "6fa40e65-c55b-510d-b842-35ae8bc01d9e"))
+		(pin "2" (uuid "b9caaa25-d061-535d-bbd3-79a2ca4a9bc6"))
+		(instances
+			(project
+				"bewaesserung"
+				(path "/6f3c2a10-1b2c-4d5e-8f90-0a1b2c3d4e5f" (reference "R20") (unit 1))
+			)
+		)
+	)
+	(global_label
+		"S2_RAW"
+		(shape passive)
+		(at 236.22 217.17 90)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "f2bb6ca2-f429-5d3a-906b-e356371fac74")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 236.22 217.17 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 236.22 224.79 270)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "0593a87e-2959-5942-a3ad-e89e744d13ff")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 236.22 224.79 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 	)
@@ -5560,6 +5704,78 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 292.1 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a6f78be6-16ef-5f8e-affc-1d9e56ab863a")
+		(property "Reference" "R21" (at 294.64 214.63 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1M" (at 294.64 227.33 0) (effects (font (size 1.27 1.27))))
+		(property
+			"Footprint"
+			"Resistor_SMD:R_0603_1608Metric"
+			(at 292.1 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"Datasheet"
+			"~"
+			(at 292.1 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"Description"
+			""
+			(at 292.1 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"LCSC"
+			"C22935"
+			(at 292.1 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "d06b3c30-da18-5b05-b1e5-3b968a8c6322"))
+		(pin "2" (uuid "a199135a-00b6-56f5-9a4a-17fc4d8daa77"))
+		(instances
+			(project
+				"bewaesserung"
+				(path "/6f3c2a10-1b2c-4d5e-8f90-0a1b2c3d4e5f" (reference "R21") (unit 1))
+			)
+		)
+	)
+	(global_label
+		"S3_RAW"
+		(shape passive)
+		(at 292.1 217.17 90)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "e570a599-4793-576e-8e50-17136c9cfa10")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 292.1 217.17 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 292.1 224.79 270)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "d0a71eb9-3ee2-5e9d-88e7-f86240fa0641")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 292.1 224.79 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(symbol
 		(lib_id "Connector:Screw_Terminal_01x03")
 		(at 320.04 190.5 0)
 		(unit 1)
@@ -5797,6 +6013,78 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 347.98 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a6a8e1fa-7778-52e5-b70c-882f2a69c1c3")
+		(property "Reference" "R22" (at 350.52 214.63 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1M" (at 350.52 227.33 0) (effects (font (size 1.27 1.27))))
+		(property
+			"Footprint"
+			"Resistor_SMD:R_0603_1608Metric"
+			(at 347.98 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"Datasheet"
+			"~"
+			(at 347.98 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"Description"
+			""
+			(at 347.98 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
+			"LCSC"
+			"C22935"
+			(at 347.98 220.98 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "3c8c1d60-17f1-5d8d-90f3-ad0bee64b3a4"))
+		(pin "2" (uuid "884260db-67c7-5a53-9943-8a5f3bbf4fa8"))
+		(instances
+			(project
+				"bewaesserung"
+				(path "/6f3c2a10-1b2c-4d5e-8f90-0a1b2c3d4e5f" (reference "R22") (unit 1))
+			)
+		)
+	)
+	(global_label
+		"S4_RAW"
+		(shape passive)
+		(at 347.98 217.17 90)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "7f5c207c-8a20-56a1-a00e-30b393483e04")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 347.98 217.17 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 347.98 224.79 270)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "f093eed7-d226-5574-812e-fbb508680814")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 347.98 224.79 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic:Conn_01x09")
 		(at 419.1 190.5 0)
 		(unit 1)
@@ -5826,8 +6114,14 @@
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property
+			"LCSC"
+			"C492408"
+			(at 419.1 190.5 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
 			"MPN"
-			"Stiftleiste 1x9 2,54 mm"
+			"PZ254V-11-09P"
 			(at 419.1 190.5 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6003,8 +6297,14 @@
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property
+			"LCSC"
+			"C2897378"
+			(at 500.38 50.8 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
 			"MPN"
-			"Buchsenleiste 1x15 2,54 mm"
+			"PM254-1-15-Z-8.5"
 			(at 500.38 50.8 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6187,8 +6487,14 @@
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property
+			"LCSC"
+			"C2897378"
+			(at 419.1 50.8 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property
 			"MPN"
-			"Buchsenleiste 1x15 2,54 mm"
+			"PM254-1-15-Z-8.5"
 			(at 419.1 50.8 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6638,11 +6944,11 @@
 		(uuid "69b44fd9-d081-5793-8f4e-a0eedca15896")
 	)
 	(text
-		"4 Bodenfeuchtesensoren (kapazitiv), 1k/100nF Filter"
+		"4 Bodenfeuchtesensoren (kapazitiv), 1k/100nF Filter, 1M zieht bei losem Kabel auf 0"
 		(exclude_from_sim no)
 		(at 152.4 180.34 0)
 		(effects (font (size 2 2)) (justify left bottom))
-		(uuid "065c17b0-ab51-5726-a100-80c81a2c916d")
+		(uuid "00d77680-4c39-5f20-aa0b-4f02b6b9a2da")
 	)
 	(text
 		"ESP32 DevKit V1 (30 Pins), gesteckt. J11: EN..VIN, J12: D23..3V3"

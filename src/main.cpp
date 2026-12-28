@@ -11,8 +11,10 @@
 //  die ganze Zeit. So reicht ein kleines Solarmodul.
 // =====================================================================
 #include <Arduino.h>
+#include <Preferences.h>
 #include <driver/gpio.h>
 #include <esp_sleep.h>
+#include <esp_system.h>
 
 #include "config.h"
 #include "display.h"
@@ -29,6 +31,46 @@ static void resetDay() {
   memset(wateringsToday, 0, sizeof wateringsToday);
   memset(cyclesInRow, 0, sizeof cyclesInRow);
   memset(blocked, 0, sizeof blocked);
+}
+
+// ---------------------------------------------------------------------
+//  Schutz bei Absturz oder Stromausfall mitten im Gießen
+//
+//  Ein ungeplanter Neustart löscht die Zähler im RTC-Speicher. Ohne diesen
+//  Schutz würde der ESP32 danach sofort wieder gießen, bei jedem Absturz
+//  neu, bis der Tank leer ist. Deshalb steht im Flash, ob eine Gießrunde
+//  begonnen und nicht beendet wurde, und wie oft das hintereinander war.
+// ---------------------------------------------------------------------
+static void wateringRoundBegin() {
+  Preferences p;
+  p.begin("giessen", false);
+  p.putBool("offen", true);
+  p.end();
+}
+
+// Runde ohne Neustart zu Ende. Gezählt wird erst wieder ab 0, wenn dabei
+// auch gegossen wurde. Eine reine Messrunde beweist noch nichts.
+static void wateringRoundEnd(bool wateredOk) {
+  Preferences p;
+  p.begin("giessen", false);
+  p.putBool("offen", false);
+  if (wateredOk) p.putUChar("abbrueche", 0);
+  p.end();
+}
+
+// Nach einem Kaltstart: Wie viele Gießrunden wurden hintereinander
+// abgebrochen? 0 = alles normal, die letzte Runde lief bis zum Ende.
+static uint8_t interruptedRounds() {
+  Preferences p;
+  p.begin("giessen", false);
+  uint8_t n = 0;
+  if (p.getBool("offen", false)) {
+    n = p.getUChar("abbrueche", 0);
+    if (n < 255) n++;
+    p.putUChar("abbrueche", n);  // "offen" bleibt, bis eine Runde zu Ende läuft
+  }
+  p.end();
+  return n;
 }
 
 // ---------------------------------------------------------------------
@@ -131,11 +173,22 @@ void setup() {
   if (CALIBRATION_MODE) calibrationLoop();
 
   // Kaltstart (Strom an / Reset) -> Zähler zurücksetzen
-  if (esp_sleep_get_wakeup_cause() != ESP_SLEEP_WAKEUP_TIMER) {
+  bool pauseWatering = false;
+  if (esp_reset_reason() != ESP_RST_DEEPSLEEP) {
     bootCount = 0;
     minutesToday = 0;
     lastSleepMinutes = 0;
     resetDay();
+
+    const uint8_t n = interruptedRounds();
+    if (n > 0) {
+      Serial.printf("\nLetzte Gießrunde wurde abgebrochen (%u-mal in Folge)\n", n);
+      pauseWatering = true;  // diese Runde nur messen
+    }
+    if (n >= MAX_INTERRUPTED_ROUNDS) {
+      Serial.println("-> alle Kuebel fuer 24 h gesperrt (Stromversorgung pruefen)");
+      for (uint8_t i = 0; i < NUM_POTS; i++) blocked[i] = true;
+    }
   }
   bootCount++;
 
@@ -163,6 +216,10 @@ void setup() {
       Serial.println("  Sensorfehler -> nicht gießen");
       continue;
     }
+    if (pauseWatering) {
+      Serial.println("  Pause nach Abbruch -> nicht gießen");
+      continue;
+    }
     if (percent[i] >= MOISTURE_THRESHOLD[i]) {
       cyclesInRow[i] = 0;  // feucht genug -> Serie beendet
       blocked[i] = false;
@@ -183,6 +240,7 @@ void setup() {
     }
 
     if (cyclesInRow[i] > 0) Serial.println("  nach Wartezeit immer noch zu trocken");
+    if (!anyWatered) wateringRoundBegin();
     runPump(i);
     cyclesInRow[i]++;
     wateringsToday[i]++;
@@ -203,6 +261,7 @@ void setup() {
     d.wateringsToday[i] = wateringsToday[i];
   }
   displayShow(d);
+  if (anyWatered || pauseWatering) wateringRoundEnd(anyWatered);
 
   // Nach dem Gießen kurz warten und nachmessen, sonst normaler Abstand
   const uint32_t sleepMinutes = anyWatered ? SOAK_MINUTES : SLEEP_MINUTES;
