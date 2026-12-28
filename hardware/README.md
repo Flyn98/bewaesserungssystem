@@ -50,33 +50,21 @@ Die Sicherungen F1 (3 A) und F2 (2 A) bleiben wie im Schaltplan **außerhalb** d
 
 1. Auf jlcpcb.com → *Order now* → `jlcpcb/bewaesserung_gerber.zip` hochladen.
    Einstellungen: 2 Lagen, 1,6 mm, HASL bleifrei, Farbe nach Wunsch. Der Rest bleibt auf Standard.
-2. *PCB Assembly* einschalten: Top Side, *Standard* oder *Economic*.
+2. *PCB Assembly* einschalten: Top Side, *Economic* (günstiger, alle Teile sind dafür zugelassen, Stand Dezember 2026).
 3. `bewaesserung_bom.csv` als BOM und `bewaesserung_cpl.csv` als CPL hochladen.
-4. Im BOM-Schritt sind alle LCSC-Nummern schon eingetragen. **J1–J12 abwählen und selbst löten**, das spart den Aufpreis für Durchsteckteile.
-   Alles andere (SMD) bestückt JLCPCB. Willst du gar nicht löten, lass J1–J12 einfach angewählt.
+4. Im BOM-Schritt sind alle LCSC-Nummern schon eingetragen. **Alle Teile angewählt lassen**, auch J1–J12 (Klemmen und Steckleisten).
+   Das sind Durchsteckteile, JLCPCB lötet sie gegen etwas Aufpreis mit ein.
+   Steht irgendwo „nicht auf Lager“, dort ein gleiches Ersatzteil auswählen.
 5. **In der Bestückungs-Vorschau die Drehung kontrollieren**, vor allem bei D1–D5 (Strich = Kathode), den LEDs D6–D9, Q1–Q4 und U1.
    Steht ein Teil falsch, kannst du es dort direkt drehen.
-   Sind J1–J12 angewählt: auch prüfen, ob ihre Stifte genau auf den Löchern liegen.
+   Bei J1–J12 auch prüfen, ob die Stifte genau auf den Löchern liegen und die Kabeleingänge der Klemmen J1–J9 zum Platinenrand zeigen.
 6. Bezahlen und bestellen machst du selbst.
 
-## Selbst löten: J1–J12
+## Vor dem ersten Einschalten
 
-| Teil | Anzahl | Was | LCSC |
-|---|---|---|---|
-| J1–J5 | 5 | Schraubklemme 2-polig, Raster 5,0 mm (KF301-5.0-2P) | C474881 |
-| J6–J9 | 4 | Schraubklemme 3-polig, Raster 5,0 mm (KF301-5.0-3P) | C474882 |
-| J10 | 1 | Stiftleiste 1×9, 2,54 mm | C492408 |
-| J11, J12 | 2 | Buchsenleiste 1×15, 2,54 mm, 8,5 mm hoch | C2897378 |
-
-Normale Ware aus dem Elektronikhandel passt genauso. Klemmen mit 5,08 mm Raster passen auch.
-
-1. **J11 und J12 zuerst.** Beide Leisten auf das ESP32-Board stecken, zusammen in die Platine setzen und so festlöten. Dann stehen sie gerade und im richtigen Abstand.
-   Erst je einen Stift an den Enden löten, Sitz prüfen, dann den Rest. USB zeigt nach rechts.
-2. **J10**, das kurze Ende in die Platine.
-3. **Klemmen J1–J9**, die Kabeleingänge zum Platinenrand.
-4. Die Masse-Stifte (−, G, GND) brauchen etwas länger Hitze, weil die große Kupferfläche sie kühlt.
-5. **Vor dem ersten Einschalten** ohne ESP32: mit dem Multimeter prüfen, dass zwischen + und − an J1 kein Kurzschluss ist. Dann 12 V anlegen,
-   an J11 zwischen VIN und GND müssen ca. 5 V anliegen. Erst danach den ESP32 aufstecken.
+1. Noch **ohne ESP32**: mit dem Multimeter prüfen, dass zwischen + und − an J1 kein Kurzschluss ist.
+2. 12 V anlegen. An J11 müssen zwischen VIN und GND ca. 5 V anliegen.
+3. 12 V wieder abklemmen, ESP32 aufstecken (USB zeigt nach rechts), dann erst einschalten.
 
 ## Neu erzeugen
 
