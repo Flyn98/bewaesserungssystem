@@ -69,7 +69,7 @@ C("C1", "10uF", "VLOGIC", "GND", (21, 37.4, 0), C1206, "C13585")
 part("U1", "Regulator_Switching:AP63205WU", "AP63205WU-7", "Package_TO_SOT_SMD:TSOT-23-6", "C2071056",
      {"1": "+5V", "2": "VLOGIC", "3": "VLOGIC", "4": "GND", "5": "SW", "6": "BST"}, (21, 34, 0), "AP63205WU-7")
 C("C2", "100nF", "BST", "SW", (24.6, 32.4, 270))
-part("L1", "Device:L", "4.7uH", "Inductor_SMD:L_Abracon_ASPI-0630LR", "C167294", {"1": "SW", "2": "+5V"}, (31, 35, 0), "0630CDMCCDS-4R7MC")
+part("L1", "Device:L", "4.7uH", "Inductor_SMD:L_Abracon_ASPI-0630LR", "C167220", {"1": "SW", "2": "+5V"}, (31, 35, 0), "FXL0630-4R7-M")
 C("C3", "22uF", "+5V", "GND", (39, 31, 90), C0805, "C45783")
 C("C4", "22uF", "+5V", "GND", (42, 31, 90), C0805, "C45783")
 # Akkumessung
