@@ -36,7 +36,7 @@ So klein wie möglich und ohne Werkzeug zu öffnen:
 
 1. Optional das Unterteil an die Wand schrauben: 2 Löcher mit 4,5 mm im Boden. Sie liegen unter der Platine an Stellen
    ohne Lötstellen. Die Schraubenköpfe dürfen höchstens 3 mm hoch sein.
-2. Die Platine mit 4 Blechschrauben 2,9 × 9,5 mm (oder Kunststoffschrauben M3 × 8) auf die Abstandshalter schrauben, dann das ESP32 aufstecken.
+2. Die Platine mit 4 Blechschrauben 2,9 × 6,5 mm (nicht länger, die Bohrung ist 5 mm tief) auf die Abstandshalter schrauben, dann das ESP32 aufstecken.
 3. Die Kabel anklemmen und in die Aussparungen legen.
 4. Das Display mit doppelseitigem Klebeband in den Rahmen unter dem Deckel kleben: Anzeige zum Fenster, Modul hinten an die Schürze.
    Das Dupont-Kabel von J10 aufs Display stecken.

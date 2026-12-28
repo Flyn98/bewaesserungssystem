@@ -35,7 +35,7 @@ Die dunkle Schrift zeigt nur, wo die Beschriftung eingetieft ist. Gedruckt ist s
 
 | Teil | Anzahl |
 |---|---|
-| Schraube für die Platine: Blechschraube 2,9 × 9,5 mm oder Kunststoffschraube 3 × 8 mm | 4 |
+| Schraube für die Platine: Blechschraube 2,9 × 6,5 mm (nicht länger, die Bohrung ist 6 mm tief) | 4 |
 | Schraube für den Deckel: Blechschraube 2,9 × 13 mm oder Kunststoffschraube 3 × 12 mm, Flach- oder Linsenkopf | 4 |
 | Kabelbinder bis 3,6 mm breit, UV-beständig (schwarz) | 9 |
 | Doppelseitiges Klebeband | 1 Streifen |

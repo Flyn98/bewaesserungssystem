@@ -47,7 +47,7 @@ Im Gewächshaus sind Kondenswasser und Hitze das Problem, nicht Regen. Deshalb i
 
 ## Montage
 
-1. Platine mit 4 Blechschrauben 2,9 × 9,5 mm (oder Kunststoffschrauben M3 × 8) auf die Abstandshalter (5 mm hoch) schrauben.
+1. Platine mit 4 Blechschrauben 2,9 × 6,5 mm (nicht länger, die Bohrung ist 5 mm tief) auf die Abstandshalter (5 mm hoch) schrauben.
 2. ESP32 aufstecken, Display-Kabel auf J10 stecken.
 3. Zuerst die **Klarsichtscheibe** in den Rahmen im Deckel legen: 90 × 38,5 mm, 0,5–1 mm dick, PET oder Acryl
    (z. B. aus einer Blisterverpackung, einer Prospekthülle aus PET oder dem Kunststoffglas eines Bilderrahmens, mit der Schere

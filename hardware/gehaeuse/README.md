@@ -50,7 +50,7 @@ Das geht im selben Konto wie die Platine. Material nach Angebot wählen, aber ni
 
 | Teil | Anzahl |
 |---|---|
-| Blechschraube 2,9 × 9,5 mm (oder Kunststoffschraube M3 × 8 für Thermoplaste) | 4, Platine festschrauben |
+| Blechschraube 2,9 × 6,5 mm (nicht länger, die Bohrung ist 5 mm tief) | 4, Platine festschrauben |
 | Doppelseitiges Klebeband | 1 Streifen, Display im Deckel |
 | Schrauben + Dübel für die Wand | 2, optional |
 
