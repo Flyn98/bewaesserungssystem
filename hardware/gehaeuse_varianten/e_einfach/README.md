@@ -1,4 +1,4 @@
-# Gehäuse-Variante E: einfache Box mit geschlossenem Deckel
+# Gehäuse für die Platine: einfache Box mit geschlossenem Deckel
 
 ![Teile](vorschau.png)
 
@@ -45,8 +45,8 @@ Hebt sich eine Ecke vom Bett ab: Brim von 5 mm einschalten.
 | vorne | 86 × 10 mm | 4 Sensoren und das Displaykabel |
 | rechts | 14 × 13 mm | USB-Stecker des ESP32 |
 
-Das **Display** sitzt nicht im Deckel. Sein Kabel geht vorne rechts hinaus, das Display kommt dann z. B. außen an oder auf die SAMLA-Box.
-Soll es im Gehäusedeckel sitzen, die [Variante C](../c_belueftet/README.md) nehmen.
+Das **Display** sitzt nicht im Deckel. Sein Kabel (ca. 20 cm) geht vorne rechts hinaus, das Display kommt direkt neben dem Gehäuse
+an die Seitenwand der SAMLA-Box und schaut nach außen.
 
 ## Zusammenbauen
 

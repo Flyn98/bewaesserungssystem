@@ -13,7 +13,7 @@ Sie ersetzt das MOSFET-Modul, den Spannungsregler, die WAGO-Klemmen und die Kabe
 | `jlcpcb/bewaesserung_bom.csv` | Stückliste für die Bestückung (mit LCSC-Nummern) |
 | `jlcpcb/bewaesserung_cpl.csv` | Bestückungsplan (Lage und Drehung der Bauteile) |
 | `vorschau_oben.png`, `vorschau_unten.png` | 3D-Ansicht der fertigen Platine |
-| `gehaeuse/` | Gehäuse zum 3D-Drucken (Unterteil + Deckel mit Display-Fenster), siehe [gehaeuse/README.md](gehaeuse/README.md) |
+| `gehaeuse_varianten/e_einfach/` | Gehäuse zum 3D-Drucken (Unterteil + Deckel, STEP und STL), siehe [README](gehaeuse_varianten/e_einfach/README.md) |
 
 ![Platine oben](vorschau_oben.png)
 

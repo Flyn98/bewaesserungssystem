@@ -1,5 +1,5 @@
 """
-Gehäuse-Variante E "einfache Box": Wanne + glatter, geschlossener Deckel, zum 3D-Drucken.
+Gehäuse für die Trägerplatine: einfache Box, Wanne + glatter, geschlossener Deckel, zum 3D-Drucken.
 
 - Unterteil: Wanne mit 4 Abstandshaltern. Die Kabelöffnungen sind nach oben offen (keine Brücken beim Druck).
 - Deckel: geschlossene Platte ohne Displayfenster. Drei Laschen füllen die Kabelöffnungen von oben,
@@ -13,7 +13,7 @@ vorschau.png, vorschau_mit_platine.png.
 
     & "$env:LOCALAPPDATA\\Programs\\KiCad\\10.0\\bin\\python.exe" -X utf8 hardware\\gehaeuse_varianten\\e_einfach\\box.py
 
-Koordinaten wie im ersten Gehäuse: x nach rechts, y nach hinten (Pumpen-Seite), z nach oben, in mm.
+Koordinaten: x nach rechts, y nach hinten (Pumpen-Seite), z nach oben, in mm.
 """
 import os
 import subprocess
@@ -24,9 +24,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "gehaeuse"))
-import gehaeuse as G                       # noqa: E402
-import vorschau_platine as VP              # noqa: E402
+sys.path.insert(0, HERE)
+import hilfen as G                         # noqa: E402
 from step_export import schreibe_step      # noqa: E402
 
 # --- Maße (hier anpassen) -----------------------------------------------------------------
@@ -293,9 +292,9 @@ def panel(parts, size, az, el, text):
 
 def platine():
     tmp = os.path.join(tempfile.mkdtemp(prefix="bew_glb_"), "platine.glb")
-    subprocess.run([VP.CLI, "pcb", "export", "glb", "--force", "--subst-models", "--include-pads", "--include-silkscreen",
-                    "--include-soldermask", "--drill-origin", "-o", tmp, VP.PCB_FILE], check=True, capture_output=True)
-    T, C = VP.load_glb(tmp)
+    subprocess.run([G.CLI, "pcb", "export", "glb", "--force", "--subst-models", "--include-pads", "--include-silkscreen",
+                    "--include-soldermask", "--drill-origin", "-o", tmp, G.PCB_FILE], check=True, capture_output=True)
+    T, C = G.load_glb(tmp)
     T = T * 1000.0
     T = np.stack([OFS + T[:, :, 0], OFS - T[:, :, 2], Z_PCB_TOP + T[:, :, 1]], axis=2)
     q = np.concatenate([T, T[:, 2:3]], axis=1)
